@@ -11,5 +11,5 @@ func _on_expiry_timer_timeout() -> void:
 		area.global_position = global_position
 		area.attacking_group = attacking_group
 		area.damage = dot_damage
-		get_tree().root.call_deferred("add_child",area)
+		get_tree().current_scene.call_deferred("add_child",area)
 	super()

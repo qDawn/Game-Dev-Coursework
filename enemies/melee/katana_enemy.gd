@@ -22,8 +22,8 @@ func _process(delta: float) -> void:
 	if attacking and not effects.has("silence"):
 		for body: Node2D in $weapon_collision/melee_collision_area.get_overlapping_bodies():
 			if body.is_in_group("ally") and is_in_group("enemy") or body.is_in_group("enemy") and is_in_group("ally"):
-				if body.has_signal("take_effect"):
-					body.emit_signal("take_effect","bleed",5)
+				#if body.has_signal("take_effect"):
+					#body.emit_signal("take_effect","bleed",5)
 				if not $ability_active.is_stopped():
 					if body.state == "dead":
 						reset_ability = true
