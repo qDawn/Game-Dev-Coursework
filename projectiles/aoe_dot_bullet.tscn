@@ -2,9 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://mq4hucp4nyfe" path="res://projectiles/basic_bullet.tscn" id="1_50225"]
 [ext_resource type="Script" uid="uid://b062sbjc4cwpi" path="res://projectiles/aoe_dot_bullet.gd" id="2_mw36c"]
+[ext_resource type="Texture2D" uid="uid://ce6cofhfv0ub6" path="res://assets/sprites/projectiles/holy_water.png" id="3_mw36c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lpr87"]
+size = Vector2(17, 22)
 
 [node name="aoe_dot_bullet" unique_id=2096292205 instance=ExtResource("1_50225")]
 script = ExtResource("2_mw36c")
+
+[node name="sprite" parent="." index="0" unique_id=1491523117]
+texture = ExtResource("3_mw36c")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=310515303]
+position = Vector2(0.5, 3)
+shape = SubResource("RectangleShape2D_lpr87")
 
 [node name="expiry_timer" parent="." index="2" unique_id=292093934]
 wait_time = 0.5

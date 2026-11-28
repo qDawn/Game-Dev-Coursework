@@ -1,19 +1,17 @@
 [gd_scene format=3 uid="uid://dyfqojoljvqhi"]
 
 [ext_resource type="Script" uid="uid://2stwbgdb60wu" path="res://spawnables/aoe_dot.gd" id="1_y77n8"]
-[ext_resource type="Texture2D" uid="uid://crlxsrafem6n4" path="res://assets/sprites/projectiles/bullet.png" id="2_ccwvn"]
+[ext_resource type="Texture2D" uid="uid://bn6yt7d6rhjpq" path="res://assets/sprites/ui/aoe_dot.png" id="2_y77n8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_40x2b"]
-radius = 112.0
+radius = 128.0
 
 [node name="aoe_dot" type="Area2D" unique_id=2080872794]
 z_index = -1
 script = ExtResource("1_y77n8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=41009106]
-position = Vector2(0, -3.8146973e-06)
-scale = Vector2(8, 8)
-texture = ExtResource("2_ccwvn")
+texture = ExtResource("2_y77n8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1071270797]
 shape = SubResource("CircleShape2D_40x2b")
