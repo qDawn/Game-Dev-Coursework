@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://du2inxiio7ejs"]
+
+[ext_resource type="PackedScene" uid="uid://dhvcl8f06upfi" path="res://enemies/superclasses/enemy.tscn" id="1_sqtb1"]
+[ext_resource type="Script" uid="uid://bwvihpp3hn2pa" path="res://summoner_boss.gd" id="2_brsc6"]
+
+[node name="summoner_boss" unique_id=1378295628 instance=ExtResource("1_sqtb1")]
+script = ExtResource("2_brsc6")

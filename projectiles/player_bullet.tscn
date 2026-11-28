@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://3ly6jrkrfrb3"]
+
+[ext_resource type="Script" uid="uid://brdpclvvagky" path="res://projectiles/player_bullet.gd" id="1_vrhen"]
+[ext_resource type="PackedScene" uid="uid://mq4hucp4nyfe" path="res://projectiles/basic_bullet.tscn" id="1_w78yr"]
+[ext_resource type="Texture2D" uid="uid://70idi36ajdlx" path="res://assets/sprites/icon.svg" id="2_vrhen"]
+
+[node name="player_bullet" unique_id=2096292205 instance=ExtResource("1_w78yr")]
+script = ExtResource("1_vrhen")
+
+[node name="sprite" parent="." index="1" unique_id=1491523117]
+position = Vector2(-0.99999875, 1.0000008)
+scale = Vector2(0.21875, 0.203125)
+texture = ExtResource("2_vrhen")
