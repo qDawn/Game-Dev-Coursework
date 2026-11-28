@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 		$ui.emit_signal("ability_changed",PlayerInfo.possession_target.get_ability_cooldown())
 
 	#possession logic
-	if Input.is_action_just_pressed('possess') and not PlayerInfo.possession_target:
+	if Input.is_action_just_pressed('possess') and not PlayerInfo.possession_target and not PlayerInfo.possession_locked:
 		var available_hosts: Array[Node2D] = []
 
 		for body in $possession_range.get_overlapping_bodies():
