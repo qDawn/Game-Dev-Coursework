@@ -3,8 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://cctu3opvidee6" path="res://enemies/superclasses/melee_enemy.tscn" id="1_0tjqc"]
 [ext_resource type="Texture2D" uid="uid://b4vr7b6gj55fp" path="res://assets/kenney_ui-pack-rpg-expansion/PNG/cursorSword_silver.png" id="2_y3l8l"]
 [ext_resource type="Script" uid="uid://bgfx5is1ulxcd" path="res://enemies/melee/paladin_enemy.gd" id="2_ybtxm"]
-[ext_resource type="Texture2D" uid="uid://crlxsrafem6n4" path="res://assets/sprites/bullet.png" id="4_0gwwa"]
+[ext_resource type="Texture2D" uid="uid://crlxsrafem6n4" path="res://assets/sprites/projectiles/bullet.png" id="4_0gwwa"]
 [ext_resource type="Texture2D" uid="uid://dr36lvqrg6ckd" path="res://assets/kenney_ui-pack-rpg-expansion/PNG/cursorSword_gold.png" id="4_hcasi"]
+
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0gwwa"]
 size = Vector2(79, 56)

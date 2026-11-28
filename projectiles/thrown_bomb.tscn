@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bfc88fugdgfwu"]
 
 [ext_resource type="Script" uid="uid://26pmo2aavw5" path="res://projectiles/thrown_bomb.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://d4jsvegv0bi83" path="res://assets/sprites/bomb.png" id="2_jkmy7"]
+[ext_resource type="Texture2D" uid="uid://d4jsvegv0bi83" path="res://assets/sprites/projectiles/bomb.png" id="2_jkmy7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bomb"]
 radius = 17.0

@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bn26uw2a530px" path="res://enemies/melee/jump_melee.tscn" id="1_b3igr"]
 [ext_resource type="Script" uid="uid://dcbu04yqdu0i5" path="res://enemies/bosses/party_hero.gd" id="2_6qga5"]
-[ext_resource type="Texture2D" uid="uid://3ydx37cjoa67" path="res://assets/sprites/hero.png" id="3_6qga5"]
-[ext_resource type="Texture2D" uid="uid://4r85jatr6hw4" path="res://assets/sprites/hero_sword.png" id="4_ch217"]
+[ext_resource type="Texture2D" uid="uid://byarxf785rwg2" path="res://assets/sprites/enemies/hero.png" id="3_5rgb7"]
+[ext_resource type="Texture2D" uid="uid://4r85jatr6hw4" path="res://assets/sprites/weapons/hero_sword.png" id="4_ch217"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_74gmm"]
 size = Vector2(35, 112)
@@ -16,7 +16,7 @@ collision_layer = 1
 script = ExtResource("2_6qga5")
 
 [node name="sprite" parent="." index="1" unique_id=1078032425]
-texture = ExtResource("3_6qga5")
+texture = ExtResource("3_5rgb7")
 
 [node name="exclamation" parent="." index="2" unique_id=1048159492]
 position = Vector2(38, -94)

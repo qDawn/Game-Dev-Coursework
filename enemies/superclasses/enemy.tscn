@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dhvcl8f06upfi"]
 
 [ext_resource type="Script" uid="uid://c7l4xaih7l2dv" path="res://enemies/superclasses/enemy.gd" id="1_orwns"]
-[ext_resource type="Texture2D" uid="uid://dfvijsnvphgg1" path="res://assets/sprites/basic_shooter.png" id="2_a6vjd"]
-[ext_resource type="Texture2D" uid="uid://c1n4af2p7rja0" path="res://assets/sprites/salt_shaker.png" id="3_07tka"]
-[ext_resource type="Texture2D" uid="uid://byynjc3bypen4" path="res://assets/sprites/exclamation.png" id="3_a6vjd"]
+[ext_resource type="Texture2D" uid="uid://dfvijsnvphgg1" path="res://assets/sprites/enemies/basic_shooter.png" id="2_a6vjd"]
+[ext_resource type="Texture2D" uid="uid://c1n4af2p7rja0" path="res://assets/sprites/weapons/salt_shaker.png" id="3_07tka"]
+[ext_resource type="Texture2D" uid="uid://byynjc3bypen4" path="res://assets/sprites/ui/exclamation.png" id="3_a6vjd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_we58l"]
 size = Vector2(59, 66)

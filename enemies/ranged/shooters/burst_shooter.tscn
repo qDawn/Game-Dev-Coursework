@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://dl7fp1ijpp6r" path="res://enemies/superclasses/enemy_shooter.tscn" id="1_s6bwl"]
 [ext_resource type="Script" uid="uid://bas77bi1acgrn" path="res://enemies/ranged/shooters/burst_shooter.gd" id="2_sr42r"]
-[ext_resource type="Texture2D" uid="uid://rnyqkfb2tyjo" path="res://assets/sprites/smg_shooter_body.png" id="3_ohgwe"]
-[ext_resource type="Texture2D" uid="uid://bnp50fm48o5ov" path="res://assets/sprites/smg_shooter_gun.png" id="4_efqmw"]
+[ext_resource type="Texture2D" uid="uid://rnyqkfb2tyjo" path="res://assets/sprites/enemies/smg_shooter_body.png" id="3_ohgwe"]
+[ext_resource type="Texture2D" uid="uid://bnp50fm48o5ov" path="res://assets/sprites/weapons/smg_shooter_gun.png" id="4_efqmw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_843cg"]
 size = Vector2(38, 55)

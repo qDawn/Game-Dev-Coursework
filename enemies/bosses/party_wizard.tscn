@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bj6iw06pnx22b" path="res://enemies/ranged/shooters/smite_shooter.tscn" id="1_eym8g"]
 [ext_resource type="Script" uid="uid://bkkuecd838rdu" path="res://enemies/bosses/party_wizard.gd" id="2_jemdq"]
-[ext_resource type="Texture2D" uid="uid://btioquh67v3j5" path="res://assets/sprites/wizard.png" id="3_7s5jl"]
-[ext_resource type="Texture2D" uid="uid://wbqb2qarbwl5" path="res://assets/sprites/staff.png" id="4_rkbre"]
+[ext_resource type="Texture2D" uid="uid://btioquh67v3j5" path="res://assets/sprites/enemies/wizard.png" id="3_7s5jl"]
+[ext_resource type="Texture2D" uid="uid://wbqb2qarbwl5" path="res://assets/sprites/weapons/staff.png" id="4_rkbre"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7s5jl"]
 load_path = "res://.godot/imported/halo.png-639dfc2dd5f7a4f12a46de1cefd78c06.ctex"

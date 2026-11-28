@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dhvcl8f06upfi" path="res://enemies/superclasses/enemy.tscn" id="1_2quno"]
 [ext_resource type="Script" uid="uid://c1xkqaw6uj8j0" path="res://enemies/melee/spike_enemy.gd" id="2_jxsrh"]
-[ext_resource type="Texture2D" uid="uid://b6qe1gurf6sbp" path="res://assets/sprites/spiky_ball.png" id="3_xfsss"]
+[ext_resource type="Texture2D" uid="uid://b6qe1gurf6sbp" path="res://assets/sprites/enemies/spiky_ball.png" id="3_xfsss"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xfsss"]
 radius = 52.009613
