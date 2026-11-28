@@ -131,6 +131,6 @@ func _touch_damage() -> void:
 			return
 
 func _on_take_damage(d: float) -> void:
-	if state == 'possessed':
+	if state == 'possessed' and d < max_health:
 		d *= 1.0 - (ability_armour if ability_active() else armour)
 	super(d)
