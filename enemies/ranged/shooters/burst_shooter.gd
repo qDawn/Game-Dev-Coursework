@@ -51,14 +51,14 @@ func enhance() -> void:
 	enhance_count += 1
 	burst_max_count += 1
 	attack_cooldown -= 0.5
-	#$halo.visible = true
+	$aura.visible = true
 
 func _on_ability_active_timeout() -> void:
 	super()
 	burst_max_count = BASE_BURST_MAX_COUNT
 	attack_cooldown = BASE_ATTACK_COOLDOWN
 	inaccuracy = BASE_INACCURACY
-	#$halo.visible = false
+	$aura.visible = false
 
 func _on_take_damage(d: float) -> void:
 	super(d)
