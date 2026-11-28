@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bfc88fugdgfwu"]
 
 [ext_resource type="Script" uid="uid://26pmo2aavw5" path="res://projectiles/thrown_bomb.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://d4jsvegv0bi83" path="res://assets/sprites/projectiles/bomb.png" id="2_jkmy7"]
+[ext_resource type="Texture2D" uid="uid://bv3kx7un0j77i" path="res://assets/sprites/projectiles/talisman.png" id="2_jkmy7"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_bomb"]
-radius = 17.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyqph"]
+size = Vector2(15, 31)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ncer4"]
 radius = 39.012817
@@ -14,13 +14,12 @@ z_index = 1
 script = ExtResource("1_script")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=456266118]
-position = Vector2(0.49999934, -2.0000007)
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_jkmy7")
 
 [node name="bomb_collision" type="CollisionShape2D" parent="." unique_id=1524619905]
-position = Vector2(0, 4)
-shape = SubResource("CircleShape2D_bomb")
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_jyqph")
 
 [node name="fuse_timer" type="Timer" parent="." unique_id=35022105]
 
