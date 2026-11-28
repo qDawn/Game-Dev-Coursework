@@ -32,10 +32,10 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 
 func _on_take_damage(d: float) -> void:
-	super(d)
-	if state == 'dead':
-		$corpse_timer.hide()
-		_explode.call_deferred()
+	if current_health - d <=0:
+		_explode()
+	else:
+		super(d)
 
 func _start_fuse() -> void:
 	$fuse_timer.start(fuse_time)
@@ -53,7 +53,7 @@ func _explode() -> void:
 	_spawn_blast_effect()
 	var entities: Array[Node2D] = $explosion_area.get_overlapping_bodies()
 	for entity in entities:
-		if entity.has_signal("take_damage"):
+		if entity.has_signal("take_damage") and entity != self:
 			entity.emit_signal("take_damage", damage)
 	queue_free()
 
@@ -69,3 +69,6 @@ func _spawn_blast_effect() -> void:
 	var tween_fade: Tween = flash.create_tween()
 	tween_fade.tween_property(flash, "modulate:a", 0.0, 0.3)
 	tween_fade.tween_callback(flash.queue_free)
+
+func _on_natural_timer_timeout() -> void:
+	emit_signal("take_damage",self.max_health*0.1)

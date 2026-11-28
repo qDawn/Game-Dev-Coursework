@@ -149,7 +149,6 @@ func shoot_bullets(count : int, min_speed: int, max_speed: int) -> void:
 
 func shoot_basic_bullet(direction : Vector2, bullet_speed : int) -> void:
 	var b = BASIC_BULLET.instantiate()
-	b.expiry_time = 7
 	b.global_position = $weapon/spr/origin.global_position
 	b.direction = direction
 	b.damage = 10
