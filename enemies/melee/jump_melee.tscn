@@ -3,9 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://cctu3opvidee6" path="res://enemies/superclasses/melee_enemy.tscn" id="1_xkchc"]
 [ext_resource type="Script" uid="uid://c2brw6tkcfgap" path="res://enemies/melee/jump_melee.gd" id="2_dc5pk"]
 [ext_resource type="Texture2D" uid="uid://crlxsrafem6n4" path="res://assets/sprites/projectiles/bullet.png" id="3_dc5pk"]
+[ext_resource type="Texture2D" uid="uid://dmk0dfqmjbxbo" path="res://assets/sprites/enemies/greek_soldier.png" id="4_gnc3i"]
+[ext_resource type="Texture2D" uid="uid://cmq57ea7n0mmn" path="res://assets/sprites/weapons/basic_sword.png" id="5_1br5d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ncer4"]
 radius = 158.38245
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m4fy7"]
+size = Vector2(34, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gnc3i"]
+size = Vector2(107.5, 77)
 
 [node name="jump_melee" unique_id=107408206 instance=ExtResource("1_xkchc")]
 collision_layer = 0
@@ -21,3 +29,23 @@ self_modulate = Color(1, 1, 1, 0)
 position = Vector2(4.5000057, 0.5000143)
 scale = Vector2(10.21875, 10.468751)
 texture = ExtResource("3_dc5pk")
+
+[node name="sprite" parent="." index="1" unique_id=1078032425]
+texture = ExtResource("4_gnc3i")
+
+[node name="collision_shape" parent="." index="3" unique_id=1561700062]
+position = Vector2(-2, -2.5)
+shape = SubResource("RectangleShape2D_m4fy7")
+
+[node name="CollisionShape2D" parent="weapon_collision/melee_collision_area" parent_id_path=PackedInt32Array(1046232765) index="0" unique_id=733389090]
+position = Vector2(-1.0000012, -25)
+shape = SubResource("RectangleShape2D_gnc3i")
+
+[node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]
+position = Vector2(59, 0.99999994)
+rotation = 0.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_1br5d")
+
+[node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
+position = Vector2(-29.999998, -9.536743e-07)
