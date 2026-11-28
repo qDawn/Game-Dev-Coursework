@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b7ceu17gomesd"]
+
+[ext_resource type="PackedScene" uid="uid://mq4hucp4nyfe" path="res://projectiles/basic_bullet.tscn" id="1_ksvp1"]
+[ext_resource type="Texture2D" uid="uid://dg017drtjueee" path="res://assets/sprites/projectiles/salt.png" id="2_k7hbd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efqmw"]
+size = Vector2(16, 16)
+
+[node name="basic_bullet_salt" unique_id=2096292205 instance=ExtResource("1_ksvp1")]
+
+[node name="sprite" parent="." index="0" unique_id=1491523117]
+texture = ExtResource("2_k7hbd")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=310515303]
+shape = SubResource("RectangleShape2D_efqmw")
