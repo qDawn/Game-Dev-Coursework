@@ -162,6 +162,7 @@ func _spawn_minion(scene: PackedScene, position: Vector2) -> void:
 	minion.possessable = minions_possessable
 	PlayerInfo.mark_enemy_seen(minion.scene_file_path.get_file().get_basename())
 	get_parent().add_child(minion)
+	minion.difficulty_scale()
 	round_minions.append(minion)
 
 func _pick_spawn_points(count: int) -> Array[Vector2]:

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://o081a2w788tq"]
+
+[ext_resource type="PackedScene" uid="uid://ccyp3ra11vl6l" path="res://spawnables/smite_area.tscn" id="1_2yvmf"]
+[ext_resource type="Texture2D" uid="uid://c0t0mlj6igrah" path="res://assets/sprites/ui/smite_miko.png" id="2_sqase"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pg3c0"]
+radius = 136.0
+
+[node name="smite_area_miko" unique_id=1431378648 instance=ExtResource("1_2yvmf")]
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1769368306]
+shape = SubResource("CircleShape2D_pg3c0")
+
+[node name="Sprite2D" parent="." index="1" unique_id=496195671]
+modulate = Color(0.9254902, 0.972549, 1, 1)
+scale = Vector2(1, 1)
+texture = ExtResource("2_sqase")

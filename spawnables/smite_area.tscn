@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ccyp3ra11vl6l"]
 
 [ext_resource type="Script" uid="uid://bxbab5en3ib34" path="res://spawnables/smite_area.gd" id="1_mg4d8"]
-[ext_resource type="Texture2D" uid="uid://crlxsrafem6n4" path="res://assets/sprites/bullet.png" id="2_g8xqg"]
+[ext_resource type="Texture2D" uid="uid://be1kwf3plehoh" path="res://assets/sprites/ui/smite_area.png" id="2_mg4d8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5hio4"]
 radius = 128.0
@@ -14,10 +14,8 @@ script = ExtResource("1_mg4d8")
 shape = SubResource("CircleShape2D_5hio4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=496195671]
-modulate = Color(0.9270015, 0.9739658, 0, 1)
 self_modulate = Color(1, 1, 1, 0)
-scale = Vector2(8.5, 8.5)
-texture = ExtResource("2_g8xqg")
+texture = ExtResource("2_mg4d8")
 
 [node name="timer" type="Timer" parent="." unique_id=965433023]
 wait_time = 1.5

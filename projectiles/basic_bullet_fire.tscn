@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://nkiaknfpp7mb"]
+
+[ext_resource type="PackedScene" uid="uid://mq4hucp4nyfe" path="res://projectiles/basic_bullet.tscn" id="1_yc0jo"]
+[ext_resource type="Texture2D" uid="uid://cle4i88auy75i" path="res://assets/sprites/projectiles/fire.png" id="2_8p5n3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_it4cr"]
+radius = 12.0
+
+[node name="basic_bullet_fire" unique_id=2096292205 instance=ExtResource("1_yc0jo")]
+
+[node name="sprite" parent="." index="0" unique_id=1491523117]
+texture = ExtResource("2_8p5n3")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=310515303]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_it4cr")

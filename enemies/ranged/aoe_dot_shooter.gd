@@ -25,6 +25,7 @@ func _on_attack(direction: Vector2) -> bool:
 	if not super(direction): return false
 	var b: Area2D = fire_bullet(direction, bullet_speed, damage, AOE_DOT_BULLET)
 	b.dot_damage = dot_damage
+	$weapon.visible = false
 	return true
 
 func _on_ability() -> bool:
@@ -38,3 +39,6 @@ func _on_ability() -> bool:
 func _on_possession() -> void:
 	super()
 	dot_damage = 1
+
+func _on_attack_cooldown_timeout() -> void:
+	$weapon.visible = true

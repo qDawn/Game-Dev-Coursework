@@ -38,7 +38,7 @@ func _on_attack(direction: Vector2) -> bool:
 func _on_ability() -> bool:
 	if super():
 		ability_on = true
-		var rand = randi_range(1,1) # 5 ability patterns
+		var rand = randi_range(1,5) # 5 ability patterns
 		while !$ability_active.is_stopped():
 			var smite_gap : int = max(256,320 / difficulty)
 			match rand:
@@ -149,7 +149,6 @@ func shoot_bullets(count : int, min_speed: int, max_speed: int) -> void:
 
 func shoot_basic_bullet(direction : Vector2, bullet_speed : int) -> void:
 	var b = BASIC_BULLET.instantiate()
-	b.expiry_time = 7
 	b.global_position = $weapon/spr/origin.global_position
 	b.direction = direction
 	b.damage = 10

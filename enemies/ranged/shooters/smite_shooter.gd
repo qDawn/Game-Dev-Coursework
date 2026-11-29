@@ -1,6 +1,6 @@
 extends "res://enemies/superclasses/enemy_shooter.gd"
 
-const SMITE_AREA = preload("uid://ccyp3ra11vl6l")
+const SMITE_AREA = preload("uid://o081a2w788tq")
 var smite_damage: int = 15
 var smite_range : int = 700
 var smite_scale: Vector2 = Vector2.ONE
@@ -21,6 +21,7 @@ func _ready() -> void:
 	bullet_speed = 500
 	#how much damage the projectiles do
 	damage = 3
+	default_bullet = load("res://projectiles/basic_bullet_paper_doll.tscn")
 
 func _process(delta : float) -> void:
 	super(delta)
@@ -49,6 +50,6 @@ func _on_ability() -> bool:
 	_on_take_effect("stun", 1)
 	#halo
 	var tween_flash: Tween = create_tween()
-	tween_flash.tween_property($halo,"self_modulate",Color(1,1,1,1),0.5)
-	tween_flash.tween_property($halo,"self_modulate",Color(1,1,1,0),0.5)
+	tween_flash.tween_property($spell_circle,"self_modulate",Color(1,1,1,1),0.5)
+	tween_flash.tween_property($spell_circle,"self_modulate",Color(1,1,1,0),0.5)
 	return true

@@ -28,6 +28,7 @@ func _on_difficulty_button_item_selected(index: int) -> void:
 			PlayerInfo.difficulty = 1.0 # normal
 		2:
 			PlayerInfo.difficulty = 1.25 # hard
+	PlayerInfo.difficulty_scale()
 
 func difficulty_to_index(difficulty : float) -> int:
 	match difficulty:

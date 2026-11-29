@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dhvcl8f06upfi" path="res://enemies/superclasses/enemy.tscn" id="1_556hm"]
 [ext_resource type="Script" uid="uid://b3lhbf17s4eja" path="res://enemies/superclasses/enemy_shooter.gd" id="2_mq5kd"]
-[ext_resource type="Texture2D" uid="uid://4quce3p51xe4" path="res://assets/sprites/halo.png" id="3_c02pt"]
+[ext_resource type="Texture2D" uid="uid://4quce3p51xe4" path="res://assets/sprites/ui/halo.png" id="3_c02pt"]
 
 [node name="enemy_shooter" unique_id=107408206 instance=ExtResource("1_556hm")]
 script = ExtResource("2_mq5kd")

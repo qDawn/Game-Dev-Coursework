@@ -12,9 +12,19 @@ func fire_bullet(direction: Vector2, b_speed: float, b_damage: float, bullet_typ
 	var b: BasicBullet = bullet_type.instantiate()
 	b.global_position = $weapon/spr/origin.global_position
 	b.direction = Vector2.from_angle(direction.angle() + randf_range(-PI/36*inaccuracy, PI/36*inaccuracy))
-	b.damage = b_damage
-	b.speed = b_speed
-	if state == 'possessed': b.attacking_group = "enemy"
-	else: b.attacking_group = "ally"
+	
+	if is_in_group("ally"): 
+		b.attacking_group = "enemy"
+		# Harder difficulty doesn't decrease bullet damage and speed
+		b.damage = max(b_damage, b_damage / difficulty)
+		b.speed = max(b_speed, b_speed / difficulty)
+	else: 
+		b.attacking_group = "ally"
+		b.damage = b_damage * difficulty
+		b.speed = b_speed * difficulty
 	get_tree().current_scene.add_child(b)
 	return b
+
+func difficulty_scale() -> void:
+	super()
+	inaccuracy = inaccuracy / difficulty

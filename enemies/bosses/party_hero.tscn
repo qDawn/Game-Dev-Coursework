@@ -2,8 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bn26uw2a530px" path="res://enemies/melee/jump_melee.tscn" id="1_b3igr"]
 [ext_resource type="Script" uid="uid://dcbu04yqdu0i5" path="res://enemies/bosses/party_hero.gd" id="2_6qga5"]
-[ext_resource type="Texture2D" uid="uid://3ydx37cjoa67" path="res://assets/sprites/hero.png" id="3_6qga5"]
-[ext_resource type="Texture2D" uid="uid://4r85jatr6hw4" path="res://assets/sprites/hero_sword.png" id="4_ch217"]
+[ext_resource type="Texture2D" uid="uid://byarxf785rwg2" path="res://assets/sprites/enemies/hero.png" id="3_5rgb7"]
+[ext_resource type="Texture2D" uid="uid://b55g3s7t6510y" path="res://assets/sprites/ui/blue_circle.png" id="3_bpjof"]
+[ext_resource type="Texture2D" uid="uid://4r85jatr6hw4" path="res://assets/sprites/weapons/hero_sword.png" id="4_ch217"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_74gmm"]
 size = Vector2(35, 112)
@@ -15,8 +16,12 @@ size = Vector2(111, 110)
 collision_layer = 1
 script = ExtResource("2_6qga5")
 
+[node name="Sprite2D" parent="aoe" parent_id_path=PackedInt32Array(54055773) index="0" unique_id=1749691410]
+scale = Vector2(1, 1)
+texture = ExtResource("3_bpjof")
+
 [node name="sprite" parent="." index="1" unique_id=1078032425]
-texture = ExtResource("3_6qga5")
+texture = ExtResource("3_5rgb7")
 
 [node name="exclamation" parent="." index="2" unique_id=1048159492]
 position = Vector2(38, -94)
@@ -37,7 +42,6 @@ position = Vector2(0, -33)
 
 [node name="spr" parent="weapon" index="0" unique_id=2048158550]
 position = Vector2(72, 2)
-rotation = 0.0
 texture = ExtResource("4_ch217")
 
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
