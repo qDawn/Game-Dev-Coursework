@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cd3maxas6ov8l" path="res://menus/compendium_stage.gd" id="1_w0xom"]
 [ext_resource type="Script" uid="uid://b4fkdrim8jy3g" path="res://menus/compendium_dummy.gd" id="2_p2r60"]
-[ext_resource type="Texture2D" uid="uid://fsj5kmc2awui" path="res://assets/sprites/enemies/dummy.png" id="3_p2r60"]
+[ext_resource type="Texture2D" uid="uid://fsj5kmc2awui" path="res://assets/sprites/dummy.png" id="3_p2r60"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5xxlj"]
 radius = 18.0
