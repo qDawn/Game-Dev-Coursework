@@ -65,7 +65,7 @@ var boss: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	spawn_enemy(SUICIDE_BOMBER)
+	spawn_enemy(preload("uid://cpl57oxxurp1r"))
 	#3 second buffer before starting to spawn
 	start(300)
 

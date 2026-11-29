@@ -20,5 +20,8 @@ shape = SubResource("RectangleShape2D_3gces")
 [node name="ability_cooldown" parent="." index="4" unique_id=286294713]
 wait_time = 8.0
 
-[node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]
+[node name="weapon" parent="." index="11" unique_id=911033185]
+visible = false
+
+[node name="spr" parent="weapon" index="0" unique_id=2048158550]
 position = Vector2(68, 0)
