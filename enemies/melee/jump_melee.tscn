@@ -2,12 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://cctu3opvidee6" path="res://enemies/superclasses/melee_enemy.tscn" id="1_xkchc"]
 [ext_resource type="Script" uid="uid://c2brw6tkcfgap" path="res://enemies/melee/jump_melee.gd" id="2_dc5pk"]
-[ext_resource type="Texture2D" uid="uid://crlxsrafem6n4" path="res://assets/sprites/projectiles/bullet.png" id="3_dc5pk"]
+[ext_resource type="Texture2D" uid="uid://bmj26dgkalkfi" path="res://assets/sprites/ui/roman_circle.png" id="3_gnc3i"]
 [ext_resource type="Texture2D" uid="uid://dmk0dfqmjbxbo" path="res://assets/sprites/enemies/greek_soldier.png" id="4_gnc3i"]
 [ext_resource type="Texture2D" uid="uid://cmq57ea7n0mmn" path="res://assets/sprites/weapons/basic_sword.png" id="5_1br5d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ncer4"]
-radius = 158.38245
+radius = 160.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m4fy7"]
 size = Vector2(34, 95)
@@ -21,14 +21,13 @@ script = ExtResource("2_dc5pk")
 
 [node name="aoe" type="Area2D" parent="." index="0" unique_id=54055773]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="aoe" index="0" unique_id=1939297899]
-shape = SubResource("CircleShape2D_ncer4")
-
-[node name="Sprite2D" type="Sprite2D" parent="aoe" index="1" unique_id=1749691410]
+[node name="Sprite2D" type="Sprite2D" parent="aoe" index="0" unique_id=1749691410]
 self_modulate = Color(1, 1, 1, 0)
-position = Vector2(4.5000057, 0.5000143)
-scale = Vector2(10.21875, 10.468751)
-texture = ExtResource("3_dc5pk")
+scale = Vector2(2, 2)
+texture = ExtResource("3_gnc3i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="aoe" index="1" unique_id=1939297899]
+shape = SubResource("CircleShape2D_ncer4")
 
 [node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("4_gnc3i")
