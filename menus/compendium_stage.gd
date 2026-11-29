@@ -3,35 +3,40 @@ extends Node2D
 const ENEMIES: Dictionary = {
 	"basic_shooter": {
 		"scene": preload("res://enemies/ranged/shooters/basic_shooter.tscn"),
-		"title": "Basic shooter",
+		"title": "Devout follower",
+		"weapon": "Salt shaker- fires a single shot from medium range.",
 		"ability": "Increases firing speed, movement speed and grants death immunity for a period.",
-		"description": "",
+		"description": "'Stop calling me a newbie!' says the Devout follower who only joined the faith a couple of days ago. 'See? I'm using salt splashes to cleanse evil, it totally works!'",
 		"melee": false
 	},
 	"spread_shooter": {
 		"scene": preload("res://enemies/ranged/shooters/spread_shooter.tscn"),
-		"title": "Spread shooter",
+		"title": "Flame carrier",
+		"weapon": "Candle- fires a spread of shots.",
 		"ability": "Every third shot, the bullet split into more bullets.",
 		"description": "",
 		"melee": false
 	},
 	"sniper_shooter": {
 		"scene": preload("res://enemies/ranged/shooters/sniper_shooter.tscn"),
-		"title": "Sniper",
+		"title": "Priest",
+		"weapon": "Silver cross- fires a single powerful shot from long range",
 		"ability": "Increased piercing and homing bullets.",
 		"description": "",
 		"melee": false
 	},
 	"burst_shooter": {
 		"scene": preload("res://enemies/ranged/shooters/burst_shooter.tscn"),
-		"title": "Burst shooter",
+		"title": "Monk",
+		"weapon": "Mala beads- fires a burst of shots from a medium range.",
 		"ability": "Increases burst count, and attack speed. Can stack up to 3 times. Passive: Every attack has a 10% chance to activate the ability.",
 		"description": "",
 		"melee": false
 	},
 	"smite_shooter": {
 		"scene": preload("res://enemies/ranged/shooters/smite_shooter.tscn"),
-		"title": "Smite shooter",
+		"title": "Miko",
+		"weapon": "Talisman wand- fires a single shot from a medium range.",
 		"ability": "Marks the ground. after a short delay, all entities caught in the area take big damage.",
 		"description": "",
 		"melee": false
@@ -39,55 +44,63 @@ const ENEMIES: Dictionary = {
 	"lazer_enemy": {
 		"scene": preload("res://enemies/ranged/lazer_enemy.tscn"),
 		"title": "Lazer",
+		"weapon": "Lazer- aims a beam along its weapon. The beam hits whatever is in that line.",
 		"ability": "",
-		"description": "Aims a beam along its weapon. The beam hits whatever is in that line.",
+		"description": "",
 		"melee": false
 	},
 	"aoe_dot_shooter": {
 		"scene": preload("res://enemies/ranged/aoe_dot_shooter.tscn"),
-		"title": "Pool shooter",
+		"title": "Holy water peddler",
+		"weapon": "Holy water bottle- fires shots that leave a pool of damage over time.",
 		"ability": "Throws an extra large pool of holy water.",
-		"description": "Throws a shot that leaves a damaging pool where it lands.",
+		"description": "",
 		"melee": false
 	},
 	"bomber": {
 		"scene": preload("res://enemies/ranged/bomber.tscn"),
-		"title": "Bomber",
-		"ability": "Throws an extra large bomb with a fuse.",
+		"title": "Taoist",
+		"weapon": "Paper talisman- throws explosive paper talismans.",
+		"ability": "Throws an extra large talisman that explodes after a delay (if not touched).",
 		"description": "",
 		"melee": false
 	},
 	"suicide_bomber": {
 		"scene": preload("res://enemies/special/suicide_bomber.tscn"),
 		"title": "Suicide bomber",
-		"ability": "",
-		"description": "Runs in and explodes. It cannot be possessed.",
+		"weapon": "N/A- gets close before exploding.",
+		"ability": "Holy flames- cannot be possessed.",
+		"description": "",
 		"melee": true
 	},
 	"hammer_enemy": {
 		"scene": preload("res://enemies/melee/hammer_enemy.tscn"),
 		"title": "Hammer",
+		"weapon": "Hammer- A slow, but powerful melee weapon.",
 		"ability": "After charging up, slams the ground, stunning anyone within range.",
-		"description": "Swings a hammer. Its ability ",
+		"description": "",
 		"melee": true
 	},
 	"katana_enemy": {
 		"scene": preload("res://enemies/melee/katana_enemy.tscn"),
 		"title": "Katana",
+		"weapon": "Katana- a fast melee weapon.",
 		"ability": "Enhances the next attack to deal double damage. On kill: instantly refreshes ability.",
 		"description": "",
 		"melee": true
 	},
 	"jump_melee": {
 		"scene": preload("res://enemies/melee/jump_melee.tscn"),
-		"title": "Jumper",
+		"title": "Soldier",
+		"weapon": "Sword- A well-balanced melee weapon.",
 		"ability": "Leaps into the air and slams down, stunning whoever it lands on and dealing damage.",
-		"description": "Swings up close. Its ability ",
+		"description": "",
 		"melee": true
 	},
 	"reflect_enemy": {
 		"scene": preload("res://enemies/melee/reflect_enemy.tscn"),
 		"title": "Reflector",
+		"weapon": "",
 		"ability": "Reflects and buffs projectiles within range for a period.",
 		"description": "",
 		"melee": true
@@ -95,6 +108,7 @@ const ENEMIES: Dictionary = {
 	"spike_enemy": {
 		"scene": preload("res://enemies/melee/spike_enemy.tscn"),
 		"title": "Spike ball",
+		"weapon": "Spikes- damages entities that touch it.",
 		"ability": "Increases movement speed.",
 		"description": "",
 		"melee": false
@@ -102,6 +116,7 @@ const ENEMIES: Dictionary = {
 	"boulder_enemy": {
 		"scene": preload("res://enemies/ranged/boulder_enemy.tscn"),
 		"title": "Boulder thrower",
+		"weapon": "",
 		"ability": "Charges for a brief delay before launching a larger boulder.",
 		"description": "",
 		"melee": false
@@ -109,6 +124,7 @@ const ENEMIES: Dictionary = {
 	"clone_enemy": {
 		"scene": preload("res://enemies/melee/clone_enemy.tscn"),
 		"title": "Clone",
+		"weapon": "",
 		"ability": "Creates a copy of itself (maximum of 2)",
 		"description": "",
 		"melee": true
@@ -116,13 +132,15 @@ const ENEMIES: Dictionary = {
 	"mage_enemy": {
 		"scene": preload("res://enemies/special/mage_enemy.tscn"),
 		"title": "Mage",
+		"weapon": "",
 		"ability": "Summons a low-hp minion.",
 		"description": "",
 		"melee": false
 	},
 	"paladin_enemy": {
 		"scene": preload("res://enemies/melee/paladin_enemy.tscn"),
-		"title": "Paladin",
+		"title": "Knight",
+		"weapon": "Spear- a long-ranged melee weapon.",
 		"ability": "Gives itself a barrier and switches to a heavier blade.",
 		"description": "",
 		"melee": true
@@ -157,7 +175,7 @@ func _ready() -> void:
 
 func _on_enemy_selected(index: int) -> void:
 	current_id = enemy_list.get_item_metadata(index)
-	var desc: String = "%s\nAbility: %s\n\n%s" % [ENEMIES[current_id]["title"], ENEMIES[current_id]["ability"], ENEMIES[current_id]["description"]]
+	var desc: String = "%s\nWeapon: %s\nAbility: %s\n\n%s" % [ENEMIES[current_id]["title"], ENEMIES[current_id]["weapon"], ENEMIES[current_id]["ability"], ENEMIES[current_id]["description"]]
 	description.text = desc
 	_spawn_preview(ENEMIES[current_id]["scene"])
 
