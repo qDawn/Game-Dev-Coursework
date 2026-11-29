@@ -32,8 +32,8 @@ var state: String = 'alive'
 var possessable: bool = true
 ##How much the enemy is worth, score-wise
 var score: int = 10
-
-var difficulty : float
+##How difficult the enemy is
+var difficulty : float = 1
 
 ## Stores effects of the enemy. Format: {name: duration}
 ## current effects include: slow, bleed, stun, silence.

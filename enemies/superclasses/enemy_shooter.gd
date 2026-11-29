@@ -13,7 +13,7 @@ func fire_bullet(direction: Vector2, b_speed: float, b_damage: float, bullet_typ
 	b.global_position = $weapon/spr/origin.global_position
 	b.direction = Vector2.from_angle(direction.angle() + randf_range(-PI/36*inaccuracy, PI/36*inaccuracy))
 	
-	if state == 'possessed': 
+	if is_in_group("ally"): 
 		b.attacking_group = "enemy"
 		# Harder difficulty doesn't decrease bullet damage and speed
 		b.damage = max(b_damage, b_damage / difficulty)
