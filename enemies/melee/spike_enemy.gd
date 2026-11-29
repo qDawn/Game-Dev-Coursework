@@ -62,6 +62,7 @@ func _ignore_enemy(other: Node) -> void:
 
 func _on_possession() -> void:
 	super()
+	set_collision_mask_value(1, true)
 	if get_tree().node_added.is_connected(_ignore_enemy):
 		get_tree().node_added.disconnect(_ignore_enemy)
 	for other in get_tree().get_nodes_in_group("enemy"):
@@ -131,6 +132,6 @@ func _touch_damage() -> void:
 			return
 
 func _on_take_damage(d: float) -> void:
-	if state == 'possessed':
+	if state == 'possessed' and d < max_health:
 		d *= 1.0 - (ability_armour if ability_active() else armour)
 	super(d)

@@ -5,6 +5,7 @@ const base_max_health : float = 4
 var max_health: float = 4
 var current_health: float = max_health
 var possession_target: Enemy = null
+var possession_locked: bool = false
 
 var score: int = 0
 var wave: int = 1
@@ -34,6 +35,7 @@ func add_score(amount: int) -> void:
 	score += amount
 
 func start_new_run() -> void:
+	possession_locked = false
 	keep_seen_enemies()
 	current_health = max_health
 	score = 0
