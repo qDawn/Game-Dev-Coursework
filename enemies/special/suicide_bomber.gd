@@ -55,7 +55,7 @@ func _explode() -> void:
 	_spawn_blast_effect()
 	var entities: Array[Node2D] = $explosion_area.get_overlapping_bodies()
 	for entity in entities:
-		if entity.has_signal("take_damage") and not entity.is_in_group("enemy"):
+		if entity.has_signal("take_damage") and entity != self:
 			entity.emit_signal("take_damage", damage)
 	queue_free()
 
