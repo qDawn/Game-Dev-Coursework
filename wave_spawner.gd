@@ -92,12 +92,9 @@ var prep_lines_shown: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	one_shot = true
-	PlayerInfo.possession_locked = false
-	#3 second buffer before starting to spawn
-	_begin_intermission(first_wave_delay)
-	for x in range(10):
-		spawn_enemy(SUICIDE_BOMBER)
+	spawn_enemy(MAGE_ENEMY)
+	#_begin_intermission(first_wave_delay)
+	
 
 func _exit_tree() -> void:
 	PlayerInfo.possession_locked = false

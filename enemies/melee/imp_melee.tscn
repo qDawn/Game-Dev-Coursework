@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://deejfa80m1uu0"]
+
+[ext_resource type="PackedScene" uid="uid://cctu3opvidee6" path="res://enemies/superclasses/melee_enemy.tscn" id="1_dcn2p"]
+[ext_resource type="Script" uid="uid://xbkgepcqwutp" path="res://enemies/melee/imp_melee.gd" id="2_dcn2p"]
+[ext_resource type="Texture2D" uid="uid://c3uyl0p5eosgx" path="res://assets/sprites/enemies/wisp.png" id="3_l4su5"]
+[ext_resource type="Texture2D" uid="uid://b7ef4e8e31get" path="res://assets/sprites/weapons/knife.png" id="4_hsk0x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y63fh"]
+size = Vector2(23, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_73xmv"]
+size = Vector2(56, 47.5)
+
+[node name="imp_melee" unique_id=107408206 instance=ExtResource("1_dcn2p")]
+script = ExtResource("2_dcn2p")
+
+[node name="sprite" parent="." index="0" unique_id=1078032425]
+position = Vector2(4, -9)
+texture = ExtResource("3_l4su5")
+
+[node name="collision_shape" parent="." index="2" unique_id=1561700062]
+position = Vector2(1.5, -1)
+shape = SubResource("RectangleShape2D_y63fh")
+
+[node name="CollisionShape2D" parent="weapon_collision/melee_collision_area" parent_id_path=PackedInt32Array(1046232765) index="0" unique_id=733389090]
+position = Vector2(5.9604645e-08, -4.25)
+shape = SubResource("RectangleShape2D_73xmv")
+
+[node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]
+position = Vector2(35, 0)
+rotation = 0.0
+scale = Vector2(1, 0.7)
+texture = ExtResource("4_hsk0x")
+
+[node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
+position = Vector2(-17, 1.4285717)
