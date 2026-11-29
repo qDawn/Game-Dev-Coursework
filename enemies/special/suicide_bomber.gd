@@ -71,4 +71,5 @@ func _spawn_blast_effect() -> void:
 	tween_fade.tween_callback(flash.queue_free)
 
 func _on_natural_timer_timeout() -> void:
-	emit_signal("take_damage",self.max_health*0.1)
+	pass
+	#emit_signal("take_damage",self.max_health*0.1)

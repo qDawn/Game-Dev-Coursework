@@ -96,6 +96,8 @@ func _ready() -> void:
 	PlayerInfo.possession_locked = false
 	#3 second buffer before starting to spawn
 	_begin_intermission(first_wave_delay)
+	for x in range(10):
+		spawn_enemy(SUICIDE_BOMBER)
 
 func _exit_tree() -> void:
 	PlayerInfo.possession_locked = false
