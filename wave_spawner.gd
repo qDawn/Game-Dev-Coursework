@@ -44,6 +44,7 @@ const enemies: Array[Dictionary] = [{"resource": BASIC_SHOOTER, "weight": 1},
 									{"resource": SPIKE_ENEMY, "weight": 1},
 									{"resource": BOULDER_ENEMY, "weight": 1},
 									{"resource": CLONE_ENEMY, "weight": 1},
+									{"resource": PALADIN_ENEMY, "weight": 1},
 									{"resource": MAGE_ENEMY, "weight": 1}]
 
 									
@@ -92,6 +93,7 @@ func spawn_enemy(enemy_resource : Resource) -> void:
 	PlayerInfo.mark_enemy_seen(enemy.scene_file_path.get_file().get_basename()) #Get just the enemy name from tscn file name
 	enemy.global_position = get_valid_enemy_spawn_position()
 	add_child(enemy)
+	enemy.difficulty_scale()
 	
 ##method for getting a valid coord to spawn an enemy
 func get_valid_enemy_spawn_position() -> Vector2:
