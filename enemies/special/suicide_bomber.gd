@@ -6,6 +6,7 @@ var trigger_range: float = 90
 var fuse_time: float = 0.4
 ##radius of the explosion
 var blast_radius: float = 120
+var exploded : bool = false
 
 func _ready() -> void:
 	super()
@@ -32,7 +33,8 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 
 func _on_take_damage(d: float) -> void:
-	if current_health - d <=0:
+	if !exploded and current_health - d <=0:
+		exploded = true
 		_explode()
 	else:
 		super(d)
@@ -71,5 +73,4 @@ func _spawn_blast_effect() -> void:
 	tween_fade.tween_callback(flash.queue_free)
 
 func _on_natural_timer_timeout() -> void:
-	pass
-	#emit_signal("take_damage",self.max_health*0.1)
+	emit_signal("take_damage",self.max_health*0.1)
