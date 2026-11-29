@@ -16,7 +16,7 @@ script = ExtResource("1_w0xom")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1370820133]
 
 [node name="dummy" type="CharacterBody2D" parent="." unique_id=1812992924 groups=["ally"]]
-position = Vector2(140, 0)
+position = Vector2(160, 128)
 disable_mode = 2
 collision_layer = 129
 collision_mask = 128
@@ -31,41 +31,37 @@ shape = SubResource("CircleShape2D_5xxlj")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1123139295]
 
-[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=826865118]
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 340.0
-grow_vertical = 2
+[node name="enemy_list" type="ItemList" parent="CanvasLayer" unique_id=908669041]
+offset_right = 320.0
+offset_bottom = 256.0
 
-[node name="enemy_list" type="ItemList" parent="CanvasLayer/Panel" unique_id=908669041]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 324.0
-offset_bottom = 380.0
-
-[node name="ability_button" type="Button" parent="CanvasLayer/Panel" unique_id=1082269692]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 556.0
-offset_right = 324.0
-offset_bottom = 596.0
+[node name="ability_button" type="Button" parent="CanvasLayer" unique_id=1082269692]
+offset_top = 256.0
+offset_right = 320.0
+offset_bottom = 304.0
 text = "Play ability"
 
-[node name="back_button" type="Button" parent="CanvasLayer/Panel" unique_id=1781315709]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 608.0
-offset_right = 324.0
+[node name="back_button" type="Button" parent="CanvasLayer" unique_id=1781315709]
+offset_top = 600.0
+offset_right = 128.0
 offset_bottom = 648.0
 text = "Back"
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=826865118]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -256.0
+offset_right = 576.0
+offset_bottom = 192.0
+grow_horizontal = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Panel" unique_id=1071015224]
 layout_mode = 0
 offset_left = 16.0
-offset_top = 400.0
-offset_right = 320.0
-offset_bottom = 560.0
+offset_top = 16.0
+offset_right = 816.0
+offset_bottom = 176.0
 
 [node name="description" type="Label" parent="CanvasLayer/Panel/ScrollContainer" unique_id=129769018]
 custom_minimum_size = Vector2(288, 0)
@@ -118,6 +114,6 @@ collision_mask = 255
 scale = Vector2(11.52, 1)
 shape = SubResource("RectangleShape2D_5xxlj")
 
-[connection signal="item_selected" from="CanvasLayer/Panel/enemy_list" to="." method="_on_enemy_selected"]
-[connection signal="pressed" from="CanvasLayer/Panel/ability_button" to="." method="_on_ability_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Panel/back_button" to="." method="_on_back_button_pressed"]
+[connection signal="item_selected" from="CanvasLayer/enemy_list" to="." method="_on_enemy_selected"]
+[connection signal="pressed" from="CanvasLayer/ability_button" to="." method="_on_ability_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/back_button" to="." method="_on_back_button_pressed"]
