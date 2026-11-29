@@ -1,11 +1,11 @@
 extends "res://projectiles/basic_bullet.gd"
 
-const BASIC_BULLET = preload("uid://mq4hucp4nyfe")
+const BASIC_BULLET_FIRE = preload("uid://nkiaknfpp7mb")
 var split_qty = 3
 
 func _on_expiry_timer_timeout() -> void:
 	for i in range(int(-split_qty/2.0),int((split_qty+1)/2.0)):
-		var b: BasicBullet = BASIC_BULLET.instantiate()
+		var b: BasicBullet = BASIC_BULLET_FIRE.instantiate()
 		b.global_position = global_position
 		b.direction = direction.rotated(PI/18*i)
 		b.damage = damage/2

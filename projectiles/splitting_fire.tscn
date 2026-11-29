@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dgxgxbtio3xw"]
+
+[ext_resource type="PackedScene" uid="uid://nkiaknfpp7mb" path="res://projectiles/basic_bullet_fire.tscn" id="1_0qupi"]
+[ext_resource type="Script" uid="uid://ilo65trlmu0o" path="res://projectiles/splitting_bullet.gd" id="2_73j2t"]
+
+[node name="splitting_fire" unique_id=2096292205 instance=ExtResource("1_0qupi")]
+script = ExtResource("2_73j2t")
+
+[node name="expiry_timer" parent="." index="2" unique_id=292093934]
+wait_time = 0.1

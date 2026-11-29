@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dwf0gy302g21s"]
+
+[ext_resource type="PackedScene" uid="uid://mq4hucp4nyfe" path="res://projectiles/basic_bullet.tscn" id="1_5kd1r"]
+[ext_resource type="Texture2D" uid="uid://bxi0upmqjeupk" path="res://assets/sprites/projectiles/bead.png" id="2_ahisf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lbtab"]
+radius = 7.071068
+
+[node name="basic_bullet_bead" unique_id=2096292205 instance=ExtResource("1_5kd1r")]
+
+[node name="sprite" parent="." index="0" unique_id=1491523117]
+texture = ExtResource("2_ahisf")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=310515303]
+shape = SubResource("CircleShape2D_lbtab")

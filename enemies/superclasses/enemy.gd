@@ -32,8 +32,8 @@ var state: String = 'alive'
 var possessable: bool = true
 ##How much the enemy is worth, score-wise
 var score: int = 10
-
-var difficulty : float
+##How difficult the enemy is
+var difficulty : float = 1
 
 ## Stores effects of the enemy. Format: {name: duration}
 ## current effects include: slow, bleed, stun, silence.
@@ -173,7 +173,7 @@ func _on_possession() -> void:
 	#bleed tints modulate and leaves it on the corpse
 	$sprite.modulate = Color.WHITE
 	#recover hp + bonus hp
-	max_health *= 1.5
+	max_health *= 1.5 / difficulty
 	current_health = max_health
 	#reset movement
 	effects.clear()
@@ -238,3 +238,14 @@ func _on_retarget_cooldown_timeout() -> void:
 		if d < best:
 			best = d
 			target = t
+			
+func difficulty_scale() -> void:
+	#changes some stats of the enemy to scale with difficulty
+	difficulty = PlayerInfo.difficulty
+	max_health *= difficulty
+	current_health = max_health
+	# Enemy speed capped at player speed
+	speed = min(speed * difficulty, 400)
+	
+	# Increased score with difficulty
+	score *= difficulty

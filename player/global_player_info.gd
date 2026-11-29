@@ -1,7 +1,8 @@
 extends Node
 
 ##This is a global script. EVERYTHING in the scene can access it.
-const max_health: float = 4
+const base_max_health : float = 4
+var max_health: float = 4
 var current_health: float = max_health
 var possession_target: Enemy = null
 var possession_locked: bool = false
@@ -50,3 +51,7 @@ func get_player_direction() -> Vector2:
 	if Input.is_action_pressed("move_up"): direction.y -= 1
 	elif Input.is_action_pressed("move_down"): direction.y += 1
 	return direction.normalized()
+	
+func difficulty_scale() -> void:
+	max_health = round(base_max_health / difficulty)
+	current_health = max_health

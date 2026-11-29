@@ -18,6 +18,7 @@ func _ready() -> void:
 	connect("add_effect",_on_add_effect)
 	$expiry_timer.start(expiry_time)
 
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	global_position += speed * delta * direction
