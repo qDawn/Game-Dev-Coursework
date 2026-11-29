@@ -4,109 +4,127 @@ const ENEMIES: Dictionary = {
 	"basic_shooter": {
 		"scene": preload("res://enemies/ranged/shooters/basic_shooter.tscn"),
 		"title": "Basic shooter",
-		"description": "Fires a single bullet. Its ability increases firing speed, movement speed and grants death immunity",
+		"ability": "Increases firing speed, movement speed and grants death immunity for a period.",
+		"description": "",
 		"melee": false
 	},
 	"spread_shooter": {
 		"scene": preload("res://enemies/ranged/shooters/spread_shooter.tscn"),
 		"title": "Spread shooter",
-		"description": "Fires a fan of bullets. Every third shot, the bullet split into more bullets!",
+		"ability": "Every third shot, the bullet split into more bullets.",
+		"description": "",
 		"melee": false
 	},
 	"sniper_shooter": {
 		"scene": preload("res://enemies/ranged/shooters/sniper_shooter.tscn"),
 		"title": "Sniper",
-		"description": "Fires a slow, heavy shot. Its ability makes the shots home and pierce.",
+		"ability": "Increased piercing and homing bullets.",
+		"description": "",
 		"melee": false
 	},
 	"burst_shooter": {
 		"scene": preload("res://enemies/ranged/shooters/burst_shooter.tscn"),
 		"title": "Burst shooter",
-		"description": "Fires a short burst. Its ability adds another shot to the burst, every attack has a 10% chance to activate the ability.",
+		"ability": "Increases burst count, and attack speed. Can stack up to 3 times. Passive: Every attack has a 10% chance to activate the ability.",
+		"description": "",
 		"melee": false
 	},
 	"smite_shooter": {
 		"scene": preload("res://enemies/ranged/shooters/smite_shooter.tscn"),
 		"title": "Smite shooter",
-		"description": "Fires bullets, then marks the ground. The mark explodes after a short delay.",
+		"ability": "Marks the ground. after a short delay, all entities caught in the area take big damage.",
+		"description": "",
 		"melee": false
 	},
 	"lazer_enemy": {
 		"scene": preload("res://enemies/ranged/lazer_enemy.tscn"),
 		"title": "Lazer",
+		"ability": "",
 		"description": "Aims a beam along its weapon. The beam hits whatever is in that line.",
 		"melee": false
 	},
 	"aoe_dot_shooter": {
 		"scene": preload("res://enemies/ranged/aoe_dot_shooter.tscn"),
 		"title": "Pool shooter",
+		"ability": "Throws an extra large pool of holy water.",
 		"description": "Throws a shot that leaves a damaging pool where it lands.",
 		"melee": false
 	},
 	"bomber": {
 		"scene": preload("res://enemies/ranged/bomber.tscn"),
 		"title": "Bomber",
-		"description": "Lobs a bomb that grows and shrinks in flight, then explodes. Its ability is a larger bomb with a one second fuse.",
+		"ability": "Throws an extra large bomb with a fuse.",
+		"description": "",
 		"melee": false
 	},
 	"suicide_bomber": {
 		"scene": preload("res://enemies/special/suicide_bomber.tscn"),
 		"title": "Suicide bomber",
+		"ability": "",
 		"description": "Runs in and explodes. It cannot be possessed.",
 		"melee": true
 	},
 	"hammer_enemy": {
 		"scene": preload("res://enemies/melee/hammer_enemy.tscn"),
 		"title": "Hammer",
-		"description": "Swings a hammer. Its ability raises the hammer and slams, stunning anyone in the yellow circle.",
+		"ability": "After charging up, slams the ground, stunning anyone within range.",
+		"description": "Swings a hammer. Its ability ",
 		"melee": true
 	},
 	"katana_enemy": {
 		"scene": preload("res://enemies/melee/katana_enemy.tscn"),
 		"title": "Katana",
-		"description": "A fast sword swing that causes bleeding. It's ability enhances the next attack to deal double damage. On kill: instantly refreshes ability.",
+		"ability": "Enhances the next attack to deal double damage. On kill: instantly refreshes ability.",
+		"description": "",
 		"melee": true
 	},
 	"jump_melee": {
 		"scene": preload("res://enemies/melee/jump_melee.tscn"),
 		"title": "Jumper",
-		"description": "Swings up close. Its ability leaps into the air and slams down, stunning whoever it lands on.",
+		"ability": "Leaps into the air and slams down, stunning whoever it lands on and dealing damage.",
+		"description": "Swings up close. Its ability ",
 		"melee": true
 	},
 	"reflect_enemy": {
 		"scene": preload("res://enemies/melee/reflect_enemy.tscn"),
 		"title": "Reflector",
-		"description": "A melee fighter. Its ability turns incoming shots around.",
+		"ability": "Reflects and buffs projectiles within range for a period.",
+		"description": "",
 		"melee": true
 	},
 	"spike_enemy": {
 		"scene": preload("res://enemies/melee/spike_enemy.tscn"),
 		"title": "Spike ball",
-		"description": "Rolls across the room and bounces off walls. Touching it hurts.",
+		"ability": "Increases movement speed.",
+		"description": "",
 		"melee": false
 	},
 	"boulder_enemy": {
 		"scene": preload("res://enemies/ranged/boulder_enemy.tscn"),
 		"title": "Boulder thrower",
-		"description": "Throws a slow rock that knocks the target back. Its ability charges a larger rock that rolls through a whole crowd.",
+		"ability": "Charges for a brief delay before launching a larger boulder.",
+		"description": "",
 		"melee": false
 	},
 	"clone_enemy": {
 		"scene": preload("res://enemies/melee/clone_enemy.tscn"),
 		"title": "Clone",
-		"description": "Swings in melee. Its ability splits off a copy of itself.",
+		"ability": "Creates a copy of itself (maximum of 2)",
+		"description": "",
 		"melee": true
 	},
 	"mage_enemy": {
 		"scene": preload("res://enemies/special/mage_enemy.tscn"),
 		"title": "Mage",
-		"description": "Keeps its distance and summons imps.",
+		"ability": "Summons a low-hp minion.",
+		"description": "",
 		"melee": false
 	},
 	"paladin_enemy": {
 		"scene": preload("res://enemies/melee/paladin_enemy.tscn"),
 		"title": "Paladin",
-		"description": "Swings a sword. Its ability raises a barrier and switches to a heavier blade.",
+		"ability": "Gives itself a barrier and switches to a heavier blade.",
+		"description": "",
 		"melee": true
 	}
 }
@@ -139,7 +157,8 @@ func _ready() -> void:
 
 func _on_enemy_selected(index: int) -> void:
 	current_id = enemy_list.get_item_metadata(index)
-	description.text = ENEMIES[current_id]["title"] + "\n\n" + ENEMIES[current_id]["description"]
+	var desc: String = "%s\nAbility: %s\n\n%s" % [ENEMIES[current_id]["title"], ENEMIES[current_id]["ability"], ENEMIES[current_id]["description"]]
+	description.text = desc
 	_spawn_preview(ENEMIES[current_id]["scene"])
 
 func _spawn_preview(packed: PackedScene) -> void:
