@@ -21,6 +21,7 @@ func _ready() -> void:
 	bullet_speed = 500
 	#how much damage the projectiles do
 	damage = 3
+	default_bullet = load("res://projectiles/basic_bullet_paper_doll.tscn")
 
 func _process(delta : float) -> void:
 	super(delta)
