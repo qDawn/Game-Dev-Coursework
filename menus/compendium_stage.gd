@@ -115,7 +115,7 @@ var current_enemy: Enemy
 var current_id: String = ""
 
 @onready var enemy_list: ItemList = $CanvasLayer/Panel/enemy_list
-@onready var description: Label = $CanvasLayer/Panel/description
+@onready var description: Label = $CanvasLayer/Panel/ScrollContainer/description
 
 func _ready() -> void:
 	var shown: Array[String] = []
