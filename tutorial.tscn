@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://2xw46ms6io6n" path="res://player/player.tscn" id="1_ehuit"]
 [ext_resource type="Texture2D" uid="uid://b2jjlhr4s660m" path="res://assets/kenny_dungeon/Tilemap/tilemap_packed.png" id="2_5mrt3"]
 [ext_resource type="PackedScene" uid="uid://cqavnj68bppr0" path="res://menus/pause_menu.tscn" id="3_rwowx"]
-[ext_resource type="PackedScene" uid="uid://blq87xi7r5nir" path="res://ui/ui.tscn" id="5_rwowx"]
+[ext_resource type="PackedScene" uid="uid://bxifbt4gou7g4" path="res://ui/tutorial_ui.tscn" id="5_rwowx"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_7jktm"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
@@ -207,4 +207,11 @@ tile_set = SubResource("TileSet_0cr88")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1580433698]
 
-[node name="ui" parent="Camera2D" unique_id=1116760094 instance=ExtResource("5_rwowx")]
+[node name="tutorial_ui" parent="Camera2D" unique_id=1116760094 instance=ExtResource("5_rwowx")]
+
+[node name="progress2" type="ProgressBar" parent="Camera2D/tutorial_ui" unique_id=2042885857]
+offset_left = 222.0
+offset_top = 92.0
+offset_right = 921.0
+offset_bottom = 139.0
+show_percentage = false

@@ -26,7 +26,6 @@ func _ready() -> void:
 	connect("possession_health_changed", _on_possession_health_changed)
 	connect("score_changed",_on_score_changed)
 	connect("ability_changed",_on_ability_changed)
-	
 	emit_signal("health_changed")
 	emit_signal("score_changed")
 
