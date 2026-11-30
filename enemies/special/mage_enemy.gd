@@ -2,11 +2,12 @@
 extends "res://enemies/superclasses/summoner_enemy.gd"
 
 const IMP_MELEE = preload("uid://deejfa80m1uu0")
-
+const IMP_SHOOTER = preload("uid://dgecsvfkngttb")
  
 func _ready() -> void:
 	super()
 	summon_types.append(IMP_MELEE)
+	summon_types.append(IMP_SHOOTER)
 	max_health = 25
 	current_health = 25
 	speed = 240
