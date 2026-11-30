@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://hkx6dakqtgub" path="res://wave_spawner.gd" id="4_j5wjh"]
 [ext_resource type="Texture2D" uid="uid://b2jjlhr4s660m" path="res://assets/kenny_dungeon/Tilemap/tilemap_packed.png" id="5_vef74"]
 [ext_resource type="PackedScene" uid="uid://cqavnj68bppr0" path="res://menus/pause_menu.tscn" id="6_ryrav"]
+[ext_resource type="Script" uid="uid://bx3wi726gg1nk" path="res://cam.gd" id="7_j5wjh"]
+[ext_resource type="PackedScene" uid="uid://blq87xi7r5nir" path="res://ui/ui.tscn" id="8_vef74"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_7jktm"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
@@ -43,7 +45,7 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
 agent_radius = 0.0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i6g32"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hve3p"]
 texture = ExtResource("5_vef74")
 0:0/0 = 0
 1:0/0 = 0
@@ -189,7 +191,7 @@ texture = ExtResource("5_vef74")
 physics_layer_0/collision_layer = 255
 physics_layer_0/collision_mask = 255
 navigation_layer_0/layers = 1
-sources/0 = SubResource("TileSetAtlasSource_i6g32")
+sources/0 = SubResource("TileSetAtlasSource_hve3p")
 
 [node name="Game" type="Node2D" unique_id=642842692]
 script = ExtResource("1_7jktm")
@@ -214,5 +216,10 @@ tile_map_data = PackedByteArray("AAD1//z/AAABAAQAAAD2//z/AAABAAQAAAD3//z/AAABAAQ
 tile_set = SubResource("TileSet_4iwvc")
 
 [node name="PauseMenu" parent="." unique_id=1681441348 instance=ExtResource("6_ryrav")]
+
+[node name="cam" type="Camera2D" parent="." unique_id=142558398]
+script = ExtResource("7_j5wjh")
+
+[node name="ui" parent="cam" unique_id=1116760094 instance=ExtResource("8_vef74")]
 
 [connection signal="timeout" from="wave_spawner" to="wave_spawner" method="_on_timeout"]

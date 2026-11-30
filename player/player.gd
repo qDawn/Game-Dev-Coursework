@@ -17,7 +17,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if not PlayerInfo.possession_target: #if there is currently no possession target
+	#movement logic
+	if not PlayerInfo.possession_target: 
 		velocity = PlayerInfo.get_player_direction()*speed*delta
 		move_and_collide(velocity)
 	else: 
@@ -34,7 +35,7 @@ func _physics_process(delta: float) -> void:
 			bullet.global_position = global_position
 			bullet.direction = direction
 			bullet.speed = 500
-			get_tree().root.get_node("Game").add_child(bullet)
+			get_tree().current_scene.add_child(bullet)
 			$attack_cooldown.start()
 	
 	#ability logic
@@ -45,16 +46,6 @@ func _physics_process(delta: float) -> void:
 			_on_start_invincibility(3)
 			$ability_active.start(3)
 			
-	if not PlayerInfo.possession_target:
-		if not $ability_active.is_stopped():
-			$ui.emit_signal("ability_changed", $ability_active.time_left/$ability_active.wait_time)
-		elif not $ability_cooldown.is_stopped():
-			$ui.emit_signal("ability_changed", 1-$ability_cooldown.time_left/$ability_cooldown.wait_time)
-		else:
-			$ui.emit_signal("ability_changed", 1)
-	else:
-		$ui.emit_signal("ability_changed",PlayerInfo.possession_target.get_ability_cooldown())
-
 	#possession logic
 	if Input.is_action_just_pressed('possess') and not PlayerInfo.possession_target and not PlayerInfo.possession_locked:
 		var available_hosts: Array[Node2D] = []
@@ -104,8 +95,8 @@ func hurt(amount: float) -> void:
 		return
 	_on_start_invincibility(1)
 	#send a signal to the HUD
-	$ui.emit_signal("health_changed")
-	
+	$'../cam/ui'.emit_signal("health_changed")
+
 
 func _on_invincible_timer_timeout() -> void:
 	speed = BASE_SPEED
@@ -134,3 +125,11 @@ func _on_cancel_possession() -> void:
 
 func _on_ability_active_timeout() -> void:
 	$ability_cooldown.start(ability_cooldown)
+	
+#Method to get the current ability cooldown/active remaining time.
+func get_ability_cooldown() -> float:
+	if not $ability_active.is_stopped():
+		return $ability_active.time_left/$ability_active.wait_time
+	elif not $ability_cooldown.is_stopped():
+		return 1-$ability_cooldown.time_left/$ability_cooldown.wait_time
+	return 1

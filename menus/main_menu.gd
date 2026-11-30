@@ -39,3 +39,6 @@ func difficulty_to_index(difficulty : float) -> int:
 		1.25:
 			return 2
 	return -1
+
+func _on_tutorial_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://tutorial.tscn")

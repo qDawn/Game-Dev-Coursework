@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 signal health_changed
+signal possession_health_changed
 signal score_changed
 signal ability_changed
 
@@ -22,6 +23,7 @@ func _ready() -> void:
 	add_to_group("hud")
 	_build_warning_nodes()
 	connect("health_changed",_on_health_changed)
+	connect("possession_health_changed", _on_possession_health_changed)
 	connect("score_changed",_on_score_changed)
 	connect("ability_changed",_on_ability_changed)
 	
@@ -29,14 +31,21 @@ func _ready() -> void:
 	emit_signal("score_changed")
 
 func _process(_delta: float) -> void:
-	#Possession health stats
-	if PlayerInfo.possession_target:
-		possession_health_bar.visible = true
-		possession_health_bar.value = possession_health_bar.max_value * (PlayerInfo.possession_target.current_health/PlayerInfo.possession_target.max_health)
-	else:
-		possession_health_bar.visible = false
-
 	score_label.text = "Score  %d" % PlayerInfo.score
+	
+	if PlayerInfo.possession_target:
+		$possession_health_bar.visible = true
+		_on_possession_health_changed()
+	else:
+		$possession_health_bar.visible = false
+		
+	if not PlayerInfo.possession_target:
+		_on_ability_changed($"../../Player".get_ability_cooldown())
+	else:
+		_on_ability_changed(PlayerInfo.possession_target.get_ability_cooldown())
+	
+
+	
 	if PlayerInfo.possession_locked and Input.is_action_just_pressed("possess"):
 		show_warning("POSSESSION SEALED", "the dead will not answer", 1.5)
 	var boss: Enemy = get_tree().get_first_node_in_group("boss")
@@ -147,6 +156,11 @@ func show_warning(title: String, subtitle: String = "", duration: float = 3.0) -
 
 func _on_health_changed() -> void:
 	player_health_bar.value = player_health_bar.max_value * (PlayerInfo.current_health / PlayerInfo.max_health)
+
+func _on_possession_health_changed() -> void:
+	var target: Enemy = PlayerInfo.possession_target
+	if target:
+		possession_health_bar.value = possession_health_bar.max_value * (target.current_health/target.max_health)
 
 func _on_score_changed() -> void:
 	score_label.text = "Score  %d" % PlayerInfo.score

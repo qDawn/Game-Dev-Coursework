@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://0yh7pvmgbkgh" path="res://player/player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://d4ghovyrccuu8" path="res://assets/sprites/player_proto.png" id="2_e41v5"]
-[ext_resource type="PackedScene" uid="uid://blq87xi7r5nir" path="res://ui/ui.tscn" id="2_mxepk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i8dmy"]
 radius = 13.999808
@@ -15,8 +14,6 @@ radius = 96.0
 collision_mask = 128
 slide_on_ceiling = false
 script = ExtResource("1_4flbx")
-
-[node name="cam" type="Camera2D" parent="." unique_id=1528579824]
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=2132191185]
 scale = Vector2(0.5, 0.5)
@@ -47,8 +44,6 @@ one_shot = true
 [node name="ability_active" type="Timer" parent="." unique_id=1997904286]
 wait_time = 3.0
 one_shot = true
-
-[node name="ui" parent="." unique_id=1116760094 instance=ExtResource("2_mxepk")]
 
 [connection signal="timeout" from="invincible_timer" to="." method="_on_invincible_timer_timeout"]
 [connection signal="timeout" from="attack_cooldown" to="." method="_on_attack_cooldown_timeout"]

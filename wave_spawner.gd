@@ -92,8 +92,7 @@ var prep_lines_shown: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	spawn_enemy(preload("uid://wkxmxu5x27w3"))
-	#_begin_intermission(first_wave_delay)
+	_begin_intermission(first_wave_delay)
 
 
 func _exit_tree() -> void:
