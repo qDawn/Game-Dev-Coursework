@@ -44,6 +44,7 @@ func _process(_delta: float) -> void:
 	
 	if PlayerInfo.possession_locked and Input.is_action_just_pressed("possess"):
 		show_warning("POSSESSION SEALED", "the dead will not answer", 1.5)
+		
 	var boss: Enemy = get_tree().get_first_node_in_group("boss")
 	if not boss:
 		wave_label.text = "Wave: %s" % PlayerInfo.wave

@@ -89,7 +89,7 @@ func break_shield() -> void:
 	$sprite.modulate = Color.WHITE
 	shield_changed.emit(false)
 	queue_redraw()
-	_on_shield_broken(segment)
+	_on_shield_broken()
 
 func _on_shield_raised(index: int) -> void:
 	spiraling = false
@@ -97,7 +97,7 @@ func _on_shield_raised(index: int) -> void:
 	get_tree().call_group("boss_bullet", "queue_free")
 	_begin_round(index)
 
-func _on_shield_broken(index: int) -> void:
+func _on_shield_broken() -> void:
 	status_text = "SHIELD DOWN - ATTACK!"
 	hud_warning("THE SHIELD SHATTERS", "strike now", 2.0)
 	spiraling = true

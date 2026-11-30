@@ -204,14 +204,14 @@ tile_map_data = PackedByteArray("AAD1//z/AAABAAQAAAD2//z/AAABAAQAAAD3//z/AAABAAQ
 tile_set = SubResource("TileSet_0cr88")
 
 [node name="PauseMenu" parent="." unique_id=308968707 instance=ExtResource("3_rwowx")]
+visible = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1580433698]
 
 [node name="tutorial_ui" parent="Camera2D" unique_id=1116760094 instance=ExtResource("5_rwowx")]
 
-[node name="progress2" type="ProgressBar" parent="Camera2D/tutorial_ui" unique_id=2042885857]
-offset_left = 222.0
-offset_top = 92.0
-offset_right = 921.0
-offset_bottom = 139.0
-show_percentage = false
+[node name="next_action_timer" type="Timer" parent="." unique_id=45875876]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="next_action_timer" to="." method="_on_next_action_timer_timeout"]

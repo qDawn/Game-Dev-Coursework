@@ -10,7 +10,6 @@ const BASE_SPEED: float = 400
 var speed: float = BASE_SPEED
 var ability_cooldown: float = 5
 
-
 func _ready() -> void:
 	connect("take_damage",_on_take_damage)
 	connect("cancel_possession",_on_cancel_possession)
@@ -28,24 +27,12 @@ func _physics_process(delta: float) -> void:
 	#attacking logic
 	if Input.is_action_pressed('shoot'):
 		var direction: Vector2 = global_position.direction_to(get_global_mouse_position())
-		if PlayerInfo.possession_target:
-			PlayerInfo.possession_target.emit_signal('attack', direction)
-		elif $attack_cooldown.is_stopped():
-			var bullet: Area2D = PLAYER_BULLET.instantiate()
-			bullet.global_position = global_position
-			bullet.direction = direction
-			bullet.speed = 500
-			get_tree().current_scene.add_child(bullet)
-			$attack_cooldown.start()
+		_on_attack(direction)
 	
 	#ability logic
 	if Input.is_action_just_pressed('ability'):
-		if PlayerInfo.possession_target:
-			PlayerInfo.possession_target.emit_signal('ability')
-		elif $ability_cooldown.is_stopped() and $ability_active.is_stopped():
-			_on_start_invincibility(3)
-			$ability_active.start(3)
-			
+		_on_ability()
+
 	#possession logic
 	if Input.is_action_just_pressed('possess') and not PlayerInfo.possession_target and not PlayerInfo.possession_locked:
 		var available_hosts: Array[Node2D] = []
@@ -81,15 +68,8 @@ func _physics_process(delta: float) -> void:
 		$ability_cooldown.stop()
 
 func _on_take_damage(_damage: int) -> void:
-	hurt(1)
-
-		
-func take_percent_damage(fraction: float) -> void:
-	hurt(PlayerInfo.max_health * fraction)
-	
-func hurt(amount: float) -> void:
 	if not $invincible_timer.is_stopped(): return
-	PlayerInfo.take_damage(amount)
+	PlayerInfo.take_damage(1)
 	if PlayerInfo.current_health <= 0:
 		$"..".emit_signal("gameover")
 		return
@@ -97,6 +77,31 @@ func hurt(amount: float) -> void:
 	#send a signal to the HUD
 	$'../cam/ui'.emit_signal("health_changed")
 
+func _on_attack(direction: Vector2) -> bool:
+	if $attack_cooldown.is_stopped(): 
+		$attack_cooldown.start()
+		if PlayerInfo.possession_target:
+			PlayerInfo.possession_target.emit_signal('attack', direction)
+		elif $attack_cooldown.is_stopped():
+			var bullet: Area2D = PLAYER_BULLET.instantiate()
+			bullet.global_position = global_position
+			bullet.direction = direction
+			bullet.speed = 500
+			get_tree().current_scene.add_child(bullet)
+			$attack_cooldown.start()
+		return true
+	return false
+	
+func _on_ability() -> bool: 
+	if $ability_cooldown.is_stopped() and $ability_active.is_stopped(): 
+		$ability_active.start()
+		if PlayerInfo.possession_target:
+			PlayerInfo.possession_target.emit_signal('ability')
+		elif $ability_cooldown.is_stopped() and $ability_active.is_stopped():
+			_on_start_invincibility(3)
+			$ability_active.start(3)
+		return true
+	return false
 
 func _on_invincible_timer_timeout() -> void:
 	speed = BASE_SPEED
