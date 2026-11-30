@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://cv370e1lwb6f2"]
 
 [ext_resource type="Script" uid="uid://d1rk4qye7od73" path="res://tutorial.gd" id="1_5mrt3"]
-[ext_resource type="PackedScene" uid="uid://2xw46ms6io6n" path="res://player/player.tscn" id="1_ehuit"]
 [ext_resource type="Texture2D" uid="uid://b2jjlhr4s660m" path="res://assets/kenny_dungeon/Tilemap/tilemap_packed.png" id="2_5mrt3"]
+[ext_resource type="PackedScene" uid="uid://g8f30hjwwn83" path="res://player/player_tutorial.tscn" id="2_rwowx"]
 [ext_resource type="PackedScene" uid="uid://cqavnj68bppr0" path="res://menus/pause_menu.tscn" id="3_rwowx"]
 [ext_resource type="PackedScene" uid="uid://bxifbt4gou7g4" path="res://ui/tutorial_ui.tscn" id="5_rwowx"]
 
@@ -193,8 +193,7 @@ sources/0 = SubResource("TileSetAtlasSource_hu44a")
 [node name="tutorial" type="Node2D" unique_id=1067552630]
 script = ExtResource("1_5mrt3")
 
-[node name="Player" parent="." unique_id=737089679 instance=ExtResource("1_ehuit")]
-scale = Vector2(0.99999994, 0.99999994)
+[node name="Player" parent="." unique_id=737089679 instance=ExtResource("2_rwowx")]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1725293176]
 show_behind_parent = true

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://g8f30hjwwn83"]
+
+[ext_resource type="PackedScene" uid="uid://2xw46ms6io6n" path="res://player/player.tscn" id="1_fwckv"]
+[ext_resource type="Script" uid="uid://8m04pme3v50e" path="res://player/player_tutorial.gd" id="2_oxmph"]
+
+[node name="Player_tutorial" unique_id=737089679 instance=ExtResource("1_fwckv")]
+script = ExtResource("2_oxmph")

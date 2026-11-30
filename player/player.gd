@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 signal take_damage
-signal cancel_possession
+signal break_possession
 
 const PLAYER_BULLET = preload("uid://3ly6jrkrfrb3")
 
@@ -12,7 +12,7 @@ var ability_cooldown: float = 5
 
 func _ready() -> void:
 	connect("take_damage",_on_take_damage)
-	connect("cancel_possession",_on_cancel_possession)
+	connect("break_possession",_on_break_possession)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -35,37 +35,11 @@ func _physics_process(delta: float) -> void:
 
 	#possession logic
 	if Input.is_action_just_pressed('possess') and not PlayerInfo.possession_target and not PlayerInfo.possession_locked:
-		var available_hosts: Array[Node2D] = []
-
-		for body in $possession_range.get_overlapping_bodies():
-			if body.get("state") == "dead" and body.get("possessable"):
-				available_hosts.append(body)
-
-		if available_hosts:
-			var selected_host: Node2D = available_hosts[0]
-			for host in available_hosts:
-				if get_global_mouse_position().distance_to(host.global_position) < get_global_mouse_position().distance_to(selected_host.global_position):
-					selected_host = host
-			#make player invisible and disable hitbox
-			$sprite.visible = false
-			$hitbox.disabled = true
-			#set the possession target
-			PlayerInfo.possession_target = selected_host
-			#send a signal to the target to let it know that it is possessed.
-			selected_host.emit_signal('possession')
-			#if the player was using ability
-			_on_invincible_timer_timeout()
+		_on_possession()
 
 	#possession cancel logic
 	if Input.is_action_just_pressed('cancel_possession') and PlayerInfo.possession_target:
-		PlayerInfo.possession_target.emit_signal("take_damage",PlayerInfo.possession_target.max_health)
-		#reset the possession target
-		PlayerInfo.possession_target = null
-		#reset visibility and hitbox
-		$sprite.visible = true
-		$hitbox.disabled = false
-		#reset ability cooldown immediately
-		$ability_cooldown.stop()
+		_on_cancel_possession()
 
 func _on_take_damage(_damage: int) -> void:
 	if not $invincible_timer.is_stopped(): return
@@ -82,7 +56,7 @@ func _on_attack(direction: Vector2) -> bool:
 		$attack_cooldown.start()
 		if PlayerInfo.possession_target:
 			PlayerInfo.possession_target.emit_signal('attack', direction)
-		elif $attack_cooldown.is_stopped():
+		else:
 			var bullet: Area2D = PLAYER_BULLET.instantiate()
 			bullet.global_position = global_position
 			bullet.direction = direction
@@ -103,6 +77,37 @@ func _on_ability() -> bool:
 		return true
 	return false
 
+func _on_possession():
+	var available_hosts: Array[Node2D] = []
+	for body in $possession_range.get_overlapping_bodies():
+		if body.get("state") == "dead" and body.get("possessable"):
+			available_hosts.append(body)
+
+	if available_hosts:
+		var selected_host: Node2D = available_hosts[0]
+		for host in available_hosts:
+			if get_global_mouse_position().distance_to(host.global_position) < get_global_mouse_position().distance_to(selected_host.global_position):
+				selected_host = host
+		#make player invisible and disable hitbox
+		$sprite.visible = false
+		$hitbox.disabled = true
+		#set the possession target
+		PlayerInfo.possession_target = selected_host
+		#send a signal to the target to let it know that it is possessed.
+		selected_host.emit_signal('possession')
+		#if the player was using ability
+		_on_invincible_timer_timeout()
+
+func _on_cancel_possession():
+	PlayerInfo.possession_target.emit_signal("take_damage",PlayerInfo.possession_target.max_health)
+	#reset the possession target
+	PlayerInfo.possession_target = null
+	#reset visibility and hitbox
+	$sprite.visible = true
+	$hitbox.disabled = false
+	#reset ability cooldown immediately
+	$ability_cooldown.stop()
+
 func _on_invincible_timer_timeout() -> void:
 	speed = BASE_SPEED
 	$sprite.self_modulate = Color(1,1,1,1)
@@ -118,7 +123,7 @@ func _on_start_invincibility(duration: float) -> void:
 	set_collision_mask_value(5,true)
 	$invincible_timer.start(duration)
 
-func _on_cancel_possession() -> void:
+func _on_break_possession() -> void:
 	#brief invincibility
 	_on_start_invincibility(0.5)
 	$ability_cooldown.start(ability_cooldown)

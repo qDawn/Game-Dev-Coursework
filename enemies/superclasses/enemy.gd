@@ -94,6 +94,7 @@ func _physics_process(delta: float) -> void:
 		velocity = PlayerInfo.get_player_direction()*speed*delta
 
 	if effects.has("slow"): velocity *= 0.5
+	
 	move_and_collide(velocity)
 
 ##This method describes how the enemy attacks. Returns true if successful. False otherwise.
@@ -128,7 +129,7 @@ func _on_take_damage(d: float) -> void:
 			$sprite.self_modulate = Color(1,1,1,0.5)
 		elif state == 'possessed':
 			#send signal to player that the possessed vessel has died.
-			get_tree().get_first_node_in_group('player').emit_signal('cancel_possession')
+			get_tree().get_first_node_in_group('player').emit_signal('break_possession')
 			queue_free()
 			
 	#damage indication
@@ -195,7 +196,7 @@ func _on_decay_timer_timeout() -> void:
 	current_health -= int(max_health*0.05)
 	if current_health <= 0: 
 		#send signal to player that the possessed vessel has died.
-		get_tree().get_first_node_in_group('player').emit_signal('cancel_possession')
+		get_tree().get_first_node_in_group('player').emit_signal('break_possession')
 		queue_free()
 
 func _on_effect_timer_timeout() -> void:
