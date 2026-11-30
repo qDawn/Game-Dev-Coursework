@@ -33,18 +33,15 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	score_label.text = "Score  %d" % PlayerInfo.score
 	
+	#possession health ui
 	if PlayerInfo.possession_target:
 		$possession_health_bar.visible = true
 		_on_possession_health_changed()
-	else:
-		$possession_health_bar.visible = false
+	else: $possession_health_bar.visible = false
 		
-	if not PlayerInfo.possession_target:
-		_on_ability_changed($"../../Player".get_ability_cooldown())
-	else:
-		_on_ability_changed(PlayerInfo.possession_target.get_ability_cooldown())
-	
-
+	#ability ui
+	if not PlayerInfo.possession_target: _on_ability_changed($"../../Player".get_ability_cooldown())
+	else: _on_ability_changed(PlayerInfo.possession_target.get_ability_cooldown())
 	
 	if PlayerInfo.possession_locked and Input.is_action_just_pressed("possess"):
 		show_warning("POSSESSION SEALED", "the dead will not answer", 1.5)
