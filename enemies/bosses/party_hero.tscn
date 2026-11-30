@@ -46,3 +46,13 @@ texture = ExtResource("4_ch217")
 
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(-42, -1)
+
+[node name="dialogue" type="Label" parent="." index="15" unique_id=971736996]
+visible = false
+offset_left = -200.0
+offset_top = -176.0
+offset_right = 195.0
+offset_bottom = -131.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "I... I can't hurt my friends!"

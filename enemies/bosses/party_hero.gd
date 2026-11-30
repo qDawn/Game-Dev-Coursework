@@ -19,7 +19,10 @@ func _ready() -> void:
 	attack_cooldown = 3
 
 func _on_attack(direction: Vector2) -> bool:
-	if PlayerInfo.possession_target and PlayerInfo.possession_target.is_in_group("hero_party"): return false
+	if PlayerInfo.possession_target and PlayerInfo.possession_target.is_in_group("hero_party"): 
+		$dialogue.visible = true
+		return false
+	$dialogue.visible = false
 	last_attack_direction = direction
 	return super(direction)
 
