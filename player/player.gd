@@ -68,13 +68,12 @@ func _on_attack(direction: Vector2) -> bool:
 	return false
 	
 func _on_ability() -> bool: 
-	if $ability_cooldown.is_stopped() and $ability_active.is_stopped(): 
+	if PlayerInfo.possession_target:
+		PlayerInfo.possession_target.emit_signal('ability')
+	elif $ability_cooldown.is_stopped() and $ability_active.is_stopped(): 
 		$ability_active.start()
-		if PlayerInfo.possession_target:
-			PlayerInfo.possession_target.emit_signal('ability')
-		else:
-			_on_start_invincibility(ability_duration)
-			$ability_active.start(ability_duration)
+		_on_start_invincibility(ability_duration)
+		$ability_active.start(ability_duration)
 		return true
 	return false
 
@@ -136,6 +135,7 @@ func _on_ability_active_timeout() -> void:
 	
 #Method to get the current ability cooldown/active remaining time.
 func get_ability_cooldown() -> float:
+	if PlayerInfo.possession_target: return PlayerInfo.possession_target.get_ability_cooldown()
 	if not $ability_active.is_stopped():
 		return $ability_active.time_left/$ability_active.wait_time
 	elif not $ability_cooldown.is_stopped():
