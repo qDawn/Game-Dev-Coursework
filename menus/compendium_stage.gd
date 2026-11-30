@@ -130,7 +130,7 @@ const ENEMIES: Dictionary = {
 		"melee": true
 	},
 	"mage_enemy": {
-		"scene": preload("res://enemies/special/mage_enemy.tscn"),
+		"scene": preload("res://enemies/ranged/summoner_enemy.tscn"),
 		"title": "Mage",
 		"weapon": "",
 		"ability": "Summons a low-hp minion.",

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://d0vncwxtl6wlm"]
+
+[ext_resource type="PackedScene" uid="uid://dl7fp1ijpp6r" path="res://enemies/superclasses/enemy_shooter.tscn" id="1_a70ki"]
+[ext_resource type="Script" uid="uid://b2ecrdanux6ro" path="res://enemies/ranged/summoner_enemy.gd" id="2_y5mio"]
+[ext_resource type="Texture2D" uid="uid://nvetsjlbaksw" path="res://assets/sprites/ui/summoner_circle.png" id="3_y5mio"]
+[ext_resource type="Texture2D" uid="uid://c34gtd5becary" path="res://assets/sprites/enemies/summoner.png" id="4_sbuws"]
+[ext_resource type="Texture2D" uid="uid://i0n7cn7t5x75" path="res://assets/sprites/weapons/watch.png" id="5_xbqa3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rmq8h"]
+size = Vector2(25, 65)
+
+[node name="summoner_enemy" unique_id=107408206 instance=ExtResource("1_a70ki")]
+script = ExtResource("2_y5mio")
+
+[node name="summon_circle" type="Sprite2D" parent="." index="0" unique_id=1411320093]
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3_y5mio")
+
+[node name="sprite" parent="." index="1" unique_id=1078032425]
+texture = ExtResource("4_sbuws")
+
+[node name="collision_shape" parent="." index="4" unique_id=1561700062]
+position = Vector2(0.5, 14.5)
+shape = SubResource("RectangleShape2D_rmq8h")
+
+[node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]
+position = Vector2(20, -6)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("5_xbqa3")
+
+[node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
+position = Vector2(5.9604645e-07, -8.333333)
+
+[node name="catchphrase" type="Label" parent="." index="15" unique_id=1041909528]
+visible = false
+z_index = 1
+offset_left = -89.0
+offset_top = -76.0
+offset_right = 98.0
+offset_bottom = -53.0
+theme_override_constants/outline_size = 4
+text = "Come on out, my friend!"

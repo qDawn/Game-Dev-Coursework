@@ -17,7 +17,7 @@ var status_text: String = ""
 const SPAWN_WARNING = preload("res://spawnables/spawn_warning.gd")
 const BASIC_BULLET = preload("uid://mq4hucp4nyfe")
 
-const MAGE_ENEMY = preload("res://enemies/special/mage_enemy.tscn")
+const SUMMONER_ENEMY = preload("uid://d0vncwxtl6wlm")
 const KATANA_ENEMY = preload("res://enemies/melee/katana_enemy.tscn")
 const SPIKE_ENEMY = preload("res://enemies/melee/spike_enemy.tscn")
 const BURST_SHOOTER = preload("res://enemies/ranged/shooters/burst_shooter.tscn")
@@ -26,9 +26,9 @@ const JUMP_MELEE = preload("res://enemies/melee/jump_melee.tscn")
 
 
 var rounds: Array = [
-	[{"scene": MAGE_ENEMY, "count": 2}, {"scene": KATANA_ENEMY, "count": 2}],
+	[{"scene": SUMMONER_ENEMY, "count": 2}, {"scene": KATANA_ENEMY, "count": 2}],
 	[{"scene": SPIKE_ENEMY, "count": 3}, {"scene": BURST_SHOOTER, "count": 2}],
-	[{"scene": SUICIDE_BOMBER, "count": 3}, {"scene": MAGE_ENEMY, "count": 2}, {"scene": JUMP_MELEE, "count": 1}],
+	[{"scene": SUICIDE_BOMBER, "count": 3}, {"scene": SUMMONER_ENEMY, "count": 2}, {"scene": JUMP_MELEE, "count": 1}],
 ]
 
 var spirals: Array = [

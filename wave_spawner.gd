@@ -15,7 +15,7 @@ const BOMBER = preload("uid://c2n7pwbombth1")
 
 const PALADIN_ENEMY = preload("uid://dkfo4df0de0hj")
 const SPIKE_ENEMY = preload("uid://d2mkh4wjcesqf")
-const MAGE_ENEMY = preload("uid://g6vf8ke8ux8y")
+const SUMMONER_ENEMY = preload("uid://d0vncwxtl6wlm")
 
 const BOULDER_ENEMY = preload("uid://dn5bowlerscen")
 #melee
@@ -45,7 +45,7 @@ const enemies: Array[Dictionary] = [{"resource": BASIC_SHOOTER, "weight": 1},
 									{"resource": BOULDER_ENEMY, "weight": 1},
 									{"resource": CLONE_ENEMY, "weight": 1},
 									{"resource": PALADIN_ENEMY, "weight": 1},
-									{"resource": MAGE_ENEMY, "weight": 1}]
+									{"resource": SUMMONER_ENEMY, "weight": 1}]
 
 									
 #for testing purposes
@@ -66,8 +66,8 @@ var boss: bool = false
 const WAVES: Array[Dictionary] = [
 	{"enemies": [{"scene": BASIC_SHOOTER, "count": 3}, {"scene": KATANA_ENEMY, "count": 1}]},
 	{"enemies": [{"scene": SPREAD_SHOOTER, "count": 2}, {"scene": KATANA_ENEMY, "count": 2}, {"scene": SUICIDE_BOMBER, "count": 1}]},
-	{"enemies": [{"scene": MAGE_ENEMY, "count": 1}, {"scene": SPIKE_ENEMY, "count": 2}, {"scene": BURST_SHOOTER, "count": 2}, {"scene": JUMP_MELEE, "count": 1}]},
-	{"enemies": [{"scene": MAGE_ENEMY, "count": 2}, {"scene": HAMMER_ENEMY, "count": 1}, {"scene": SNIPER_SHOOTER, "count": 1}, {"scene": SUICIDE_BOMBER, "count": 2}, {"scene": BOULDER_ENEMY, "count": 1}]},
+	{"enemies": [{"scene": SUMMONER_ENEMY, "count": 1}, {"scene": SPIKE_ENEMY, "count": 2}, {"scene": BURST_SHOOTER, "count": 2}, {"scene": JUMP_MELEE, "count": 1}]},
+	{"enemies": [{"scene": SUMMONER_ENEMY, "count": 2}, {"scene": HAMMER_ENEMY, "count": 1}, {"scene": SNIPER_SHOOTER, "count": 1}, {"scene": SUICIDE_BOMBER, "count": 2}, {"scene": BOULDER_ENEMY, "count": 1}]},
 ]
 const BOSS_EVERY: int = 5
 
@@ -92,7 +92,8 @@ var prep_lines_shown: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_begin_intermission(first_wave_delay)
+	spawn_enemy(SUMMONER_ENEMY)
+	#_begin_intermission(first_wave_delay)
 
 
 func _exit_tree() -> void:

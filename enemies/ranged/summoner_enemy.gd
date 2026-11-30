@@ -1,6 +1,9 @@
-extends "res://enemies/superclasses/enemy.gd"
+extends "res://enemies/superclasses/enemy_shooter.gd"
 
-var summon_types: Array[Resource] = []
+const IMP_MELEE = preload("uid://deejfa80m1uu0")
+const IMP_SHOOTER = preload("uid://dgecsvfkngttb")
+
+var summon_types: Array[Resource] = [IMP_MELEE, IMP_SHOOTER]
 var summon_count: int = 2; var max_summons: int = 4
 var summon_range: float = 60
 var ally_tint: Color = Color(0.6, 0.8, 1.0)
@@ -8,7 +11,15 @@ var summons: Array[Enemy] = []
 
 func _ready() -> void:
 	super()
-	ability_duration = 1
+	max_health = 25
+	current_health = 25
+	speed = 240
+	min_range = 450
+	attack_range = 600
+	summon_count = 2
+	ability_cooldown = 10.0
+	max_summons = 5
+	ability_duration = 1.0
 
 func _physics_process(delta: float) -> void:
 	if not $ability_active.is_stopped(): return
@@ -24,7 +35,7 @@ func alive_summons() -> int:
 
 func _on_attack(_direction: Vector2) -> bool:
 	if not super(_direction): return false
-	_on_ability()
+	fire_bullet(_direction,bullet_speed,damage,default_bullet)
 	return true
 
 func _summon() -> void:
@@ -44,7 +55,12 @@ func _summon() -> void:
 
 func _on_ability() -> bool:
 	if not super(): return false
-	$exclamation.visible = true
+	$summon_circle.self_modulate = Color(randf(),randf(),randf())
+	var circle_tween: Tween = create_tween()
+	circle_tween.tween_property($catchphrase,"visible",true,0)
+	circle_tween.tween_property($summon_circle,"self_modulate:a",1,0.5)
+	circle_tween.tween_property($summon_circle,"self_modulate:a",0,0.5)
+	circle_tween.tween_property($catchphrase,"visible",false,0)
 	return true
 
 func _on_take_damage(d: float) -> void:
@@ -66,4 +82,3 @@ func _dismiss_summons() -> void:
 func _on_ability_active_timeout() -> void:
 	super()
 	_summon()
-	$exclamation.visible = false
