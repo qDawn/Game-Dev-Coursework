@@ -6,14 +6,14 @@ const ENEMIES: Dictionary = {
 		"title": "Devout follower",
 		"weapon": "Salt shaker- fires a single shot from medium range.",
 		"ability": "Increases firing speed, movement speed and grants death immunity for a period.",
-		"description": "'Stop calling me a newbie!' says the Devout follower who only joined the faith a couple of days ago. 'See? I'm using salt splashes to cleanse evil, it totally works!'",
+		"description": "'Stop calling me a newbie!' says the Devout follower who only joined the faith a couple of days ago. 'See? Using salt to splash spirits totally works!'\n'...What do you mean I got scammed?'",
 		"melee": false
 	},
 	"spread_shooter": {
 		"scene": preload("res://enemies/ranged/shooters/spread_shooter.tscn"),
-		"title": "Flame carrier",
+		"title": "Candle carrier",
 		"weapon": "Candle- fires a spread of shots.",
-		"ability": "Every third shot, the bullet split into more bullets.",
+		"ability": "Every third shot, the fires split into more fire!",
 		"description": "",
 		"melee": false
 	},

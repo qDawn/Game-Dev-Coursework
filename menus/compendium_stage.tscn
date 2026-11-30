@@ -64,10 +64,13 @@ offset_right = 816.0
 offset_bottom = 176.0
 
 [node name="description" type="Label" parent="CanvasLayer/Panel/ScrollContainer" unique_id=129769018]
-custom_minimum_size = Vector2(800, 160)
-custom_maximum_size = Vector2(800, 160)
+custom_minimum_size = Vector2(800, -1)
+custom_maximum_size = Vector2(800, -1)
 layout_mode = 2
-text = "Select an enemy"
+text = "Select an enemy
+
+
+"
 autowrap_mode = 3
 
 [node name="walls" type="Node2D" parent="." unique_id=1446094585]
