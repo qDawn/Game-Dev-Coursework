@@ -99,10 +99,11 @@ func _on_possession():
 		progression = 100
 
 func _on_failed_possession():
-	progression_level = 3
-	progression = 0
-	$cam/ui.emit_signal("hint_change", "Uh oh! You didn't possess in time!")
-	$next_action_timer.start()
+	if progression_level == 4:
+		progression_level = 3
+		progression = 0
+		$cam/ui.emit_signal("hint_change", "Uh oh! You didn't possess in time!")
+		$next_action_timer.start()
 
 func _on_cancel_possession():
 	if progression_level == 8:

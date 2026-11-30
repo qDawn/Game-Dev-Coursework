@@ -114,15 +114,11 @@ func _on_invincible_timer_timeout() -> void:
 	speed = BASE_SPEED
 	$sprite.self_modulate = Color(1,1,1,1)
 	set_collision_layer_value(1,true)
-	set_collision_mask_value(1,true)
-	set_collision_mask_value(5,false)
 
 func _on_start_invincibility(duration: float) -> void:
 	speed *= 1.2
 	$sprite.self_modulate = Color(1,1,1,0.5)
 	set_collision_layer_value(1,false)
-	set_collision_mask_value(1,false)
-	set_collision_mask_value(5,true)
 	$invincible_timer.start(duration)
 
 func _on_break_possession() -> void:
