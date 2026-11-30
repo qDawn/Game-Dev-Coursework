@@ -6,8 +6,17 @@
 [node name="tutorial_ui" unique_id=1116760094 instance=ExtResource("1_msu6u")]
 script = ExtResource("2_e3hdl")
 
+[node name="player_health_bar" parent="." index="0" unique_id=655023919]
+offset_top = -32.0
+offset_bottom = 96.0
+
 [node name="score_label" parent="." index="1" unique_id=248566692]
 visible = false
+
+[node name="possession_health_bar" parent="." index="2" unique_id=1907032920]
+visible = true
+offset_top = 0.0
+offset_bottom = 128.0
 
 [node name="wave_label" parent="." index="3" unique_id=1030448265]
 visible = false
@@ -16,19 +25,22 @@ visible = false
 visible = false
 
 [node name="progress" type="ProgressBar" parent="." index="7" unique_id=1880853966]
-offset_left = 222.0
-offset_top = 92.0
-offset_right = 921.0
-offset_bottom = 139.0
+offset_left = 320.0
+offset_top = 32.0
+offset_right = 832.0
+offset_bottom = 79.0
 step = 0.5
 show_percentage = false
 
 [node name="hint" type="Label" parent="." index="8" unique_id=1502737973]
-offset_left = 320.0
-offset_top = 32.0
-offset_right = 787.0
-offset_bottom = 77.0
+custom_minimum_size = Vector2(896, 96)
+custom_maximum_size = Vector2(896, 96)
+offset_left = 128.0
+offset_top = 96.0
+offset_right = 1024.0
+offset_bottom = 192.0
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
 text = "Try moving aroung with WASD"
 horizontal_alignment = 1
+autowrap_mode = 3

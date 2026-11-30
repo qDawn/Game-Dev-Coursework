@@ -5,3 +5,6 @@
 
 [node name="Player_tutorial" unique_id=737089679 instance=ExtResource("1_fwckv")]
 script = ExtResource("2_oxmph")
+
+[node name="ability_active" parent="." index="6" unique_id=1997904286]
+wait_time = 2.0

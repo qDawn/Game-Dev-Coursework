@@ -9,6 +9,7 @@ const PLAYER_BULLET = preload("uid://3ly6jrkrfrb3")
 const BASE_SPEED: float = 400
 var speed: float = BASE_SPEED
 var ability_cooldown: float = 5
+var ability_duration: float = 3
 
 func _ready() -> void:
 	connect("take_damage",_on_take_damage)
@@ -71,9 +72,9 @@ func _on_ability() -> bool:
 		$ability_active.start()
 		if PlayerInfo.possession_target:
 			PlayerInfo.possession_target.emit_signal('ability')
-		elif $ability_cooldown.is_stopped() and $ability_active.is_stopped():
-			_on_start_invincibility(3)
-			$ability_active.start(3)
+		else:
+			_on_start_invincibility(ability_duration)
+			$ability_active.start(ability_duration)
 		return true
 	return false
 
@@ -99,7 +100,8 @@ func _on_possession():
 		_on_invincible_timer_timeout()
 
 func _on_cancel_possession():
-	PlayerInfo.possession_target.emit_signal("take_damage",PlayerInfo.possession_target.max_health)
+	#delete enemy
+	PlayerInfo.possession_target.queue_free()
 	#reset the possession target
 	PlayerInfo.possession_target = null
 	#reset visibility and hitbox
