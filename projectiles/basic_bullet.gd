@@ -10,7 +10,7 @@ var splitting: bool = false
 var attacking_group: String = "ally"
 var piercing: int = 1
 var pierce_count: int = 0
-var expiry_time : int = 3
+var expiry_time : float = 3.0
 
 signal add_effect
 
