@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cu3bthjs1ic5j"
-path="res://.godot/imported/wisp.png-e90b16a41fbf47a879d69d5bcf419e55.ctex"
+uid="uid://uaglk8k8a3f4"
+path="res://.godot/imported/ball.png-a2756847548225ee57a534e2c1c59a43.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://enemies/melee/wisp.png"
-dest_files=["res://.godot/imported/wisp.png-e90b16a41fbf47a879d69d5bcf419e55.ctex"]
+source_file="res://assets/sprites/enemies/ball.png"
+dest_files=["res://.godot/imported/ball.png-a2756847548225ee57a534e2c1c59a43.ctex"]
 
 [params]
 
