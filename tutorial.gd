@@ -9,7 +9,7 @@ signal failed_possession
 signal cancel_possession
 signal unpaused
 
-var progression_level: int = 10
+var progression_level: int = 9
 var progression: float = 0
 
 var progression_hints: Array[Dictionary] = [{"hint": "Try moving around with WASD!"},
@@ -21,14 +21,7 @@ var progression_hints: Array[Dictionary] = [{"hint": "Try moving around with WAS
 										{"hint": "Just be wary of its purple health bar at the top left below yours.", "continuous": true, "fill_scale": 20},
 										{"hint": "Nothing lasts forever!", "continuous": true, "fill_scale": 30},
 										{"hint": "Now, while possessing an enemy, try pressing Q to 'dismount'!"},
-										{"hint": "So that's about it!", "continuous": true, "fill_scale": 30},
-<<<<<<< HEAD
-										{"hint": "If you ever need a break, you can press Esc to pause!"},
-=======
-										{"hint": "If you press Esc, you can pause the game and go back to the main menu!", "continuous": true, "fill_scale": 20},
-										{"hint": "Feel free to continue training here, though."},
->>>>>>> 46378bf1a434ac162b519a455de6085732acd18c
-										]
+										{"hint": "If you ever need a break, you can press Esc to pause!"}]
 var current_hint: Dictionary
 
 const TUTORIAL_SHOOTER = preload("uid://c0yku3jiwi1nw")
@@ -115,5 +108,5 @@ func _on_cancel_possession():
 		progression = 100
 
 func _on_unpaused():
-	if progression_level == 10:
+	if progression_level == 9:
 		progression = 100
