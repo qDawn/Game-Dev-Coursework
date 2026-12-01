@@ -9,7 +9,7 @@ signal failed_possession
 signal cancel_possession
 signal unpaused
 
-var progression_level: int = 0
+var progression_level: int = 24
 var progression: float = 0
 
 var progression_hints: Array[Dictionary] = [{"hint": "Welcome back! Try moving around with WASD!", "step": 0},
@@ -38,8 +38,13 @@ var progression_hints: Array[Dictionary] = [{"hint": "Welcome back! Try moving a
 										{"hint": "So, if your ride is breaking down, it might be a good idea to ditch it.", "continuous": true, "fill_scale": 20},
 										{"hint": "If you ever need a break, you can press Esc to pause!", "step": 8},
 										{"hint": "You're doing pretty well for someone who just got transmigrated to another world!", "continuous": true, "fill_scale": 20},
-										{"hint": "So, it's time to put it all to the test!", "continuous": true, "fill_scale": 20},
+										{"hint": "So, it's time to put it all to the test!", "continuous": true, "fill_scale": 20, "wave_spawn_flag": true},
 										{"hint": "I hope you're ready, unnamed protagonist from another world!", "continuous": true, "fill_scale": 20},
+										{"hint": "Try and take all the enemies down!", "step": 9},
+										{"hint": "Bravo! Very well done!", "continuous": true, "fill_scale": 20},
+										{"hint": "There might be hope for this world after all...", "continuous": true, "fill_scale": 20},
+										{"hint": "Feel free to continue practicing here for as long as you need!", "continuous": true, "fill_scale": 20, "free_mode_buttons_flag": true},
+										{"hint": "We have all the time in the world."},
 										]
 var current_hint: Dictionary
 
@@ -73,33 +78,37 @@ func _on_next_action_timer_timeout() -> void:
 	if progression_level < progression_hints.size():
 		current_hint = progression_hints[progression_level]
 		$cam/ui.emit_signal("hint_change", current_hint.get("hint"))
-		if current_hint.get("step") == 7:
-			_on_enemy_spawner_timeout()
-	else:
-		get_tree().change_scene_to_file("res://menus/main_menu.tscn")
+		if current_hint.get("step") in [7,9]: _on_enemy_spawner_timeout()
+		
+		if current_hint.get("wave_spawn_flag"): 
+			for i in range(3): spawn_spawner()
+		if current_hint.get("free_mode_buttons_flag"):
+			$'cam/ui/free_mode_buttons'.visible = true
 
 func transition_to_next_progression():
 	if current_hint.get("step") in [2,6]:
 		_on_enemy_spawner_timeout()
-
 	progression = 0
 	progression_level += 1
-	if progression_level < progression_hints.size():
-		if not current_hint.has("continuous"): 
-			$cam/ui.emit_signal("hint_change", "Nice work!")
-			$next_action_timer.start()
-		else:
-			_on_next_action_timer_timeout()
+	if not current_hint.has("continuous"): 
+		$cam/ui.emit_signal("hint_change", "Nice work!")
+		$next_action_timer.start()
 	else:
-		get_tree().change_scene_to_file("res://menus/main_menu.tscn")
+		_on_next_action_timer_timeout()
 
-#method for spawning enemies
-func spawn_spawner(enemy_resource : Resource) -> void:
+#method for spawning spawners
+func spawn_spawner() -> void:
 	var spawner: EnemySpawner = ENEMY_SPAWNER.instantiate()
-	spawner.global_position = Vector2.ZERO
-	spawner.enemy = enemy_resource
+	spawner.global_position = Vector2(randf_range(-512,512),randf_range(-320,320))
+	spawner.enemy = TUTORIAL_SHOOTER
 	if current_hint.get("step") == 6: spawner.possessable = false
 	get_tree().current_scene.add_child(spawner)
+
+#method for spawning enemies
+func spawn_enemy() -> void:
+	var e: Enemy = TUTORIAL_SHOOTER.instantiate()
+	e.global_position = Vector2(randf_range(-512,512),randf_range(-320,320))
+	get_tree().current_scene.add_child(e)
 
 func _on_player_moved(delta: float):
 	if current_hint.get("step") == 0 and $next_action_timer.is_stopped():
@@ -123,6 +132,8 @@ func _on_enemy_died():
 	if current_hint.get("step") in [3,7] and $next_action_timer.is_stopped():
 		progression = 100
 		$enemy_spawner.stop()
+	elif current_hint.get("step") == 9:
+		progression += 33.5
 
 func _on_possession():
 	if current_hint.get("step") in [3,4]:
@@ -145,9 +156,10 @@ func _on_unpaused():
 		progression = 100
 
 func _on_enemy_spawner_timeout() -> void:
-	var spawner: EnemySpawner = get_tree().get_first_node_in_group("enemy_spawner")
-	if spawner:
+	var count: int = 0
+	for spawner: EnemySpawner in get_tree().get_nodes_in_group("enemy_spawner"):
 		spawner.emit_signal("spawn")
-		return
+		count += 1
+	if count: return
 	if not get_tree().get_nodes_in_group("enemy"): 
-		spawn_spawner(TUTORIAL_SHOOTER)
+		spawn_spawner()

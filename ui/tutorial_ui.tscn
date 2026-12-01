@@ -44,3 +44,28 @@ theme_override_font_sizes/font_size = 32
 text = "Try moving aroung with WASD"
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="free_mode_buttons" type="Node2D" parent="." index="11" unique_id=950204088]
+visible = false
+
+[node name="spawn_enemy_button" type="Button" parent="free_mode_buttons" index="0" unique_id=2006026549]
+offset_left = 928.0
+offset_top = 576.0
+offset_right = 1152.0
+offset_bottom = 648.0
+focus_mode = 0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Spawn enemy"
+
+[node name="main_menu_button" type="Button" parent="free_mode_buttons" index="1" unique_id=825012178]
+offset_top = 576.0
+offset_right = 192.0
+offset_bottom = 648.0
+focus_mode = 0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Main menu"
+
+[connection signal="pressed" from="free_mode_buttons/spawn_enemy_button" to="." method="_on_spawn_enemy_button_pressed"]
+[connection signal="pressed" from="free_mode_buttons/main_menu_button" to="." method="_on_main_menu_button_pressed"]

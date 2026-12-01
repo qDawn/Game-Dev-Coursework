@@ -17,3 +17,9 @@ func _on_hint_change(new_text: String):
 	
 func get_progress() -> float:
 	return $progress.value / $progress.max_value
+
+func _on_spawn_enemy_button_pressed() -> void:
+	$'../..'.spawn_enemy()
+
+func _on_main_menu_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://menus/main_menu.tscn")
