@@ -64,10 +64,10 @@ var rng : RandomNumberGenerator = RandomNumberGenerator.new()
 var boss: bool = false
 
 const WAVES: Array[Dictionary] = [
-	{"enemies": [{"scene": BASIC_SHOOTER, "count": 3}, {"scene": KATANA_ENEMY, "count": 1}]},
-	{"enemies": [{"scene": SPREAD_SHOOTER, "count": 2}, {"scene": KATANA_ENEMY, "count": 2}, {"scene": SUICIDE_BOMBER, "count": 1}]},
-	{"enemies": [{"scene": SUMMONER_ENEMY, "count": 1}, {"scene": SPIKE_ENEMY, "count": 2}, {"scene": BURST_SHOOTER, "count": 2}, {"scene": JUMP_MELEE, "count": 1}]},
-	{"enemies": [{"scene": SUMMONER_ENEMY, "count": 2}, {"scene": HAMMER_ENEMY, "count": 1}, {"scene": SNIPER_SHOOTER, "count": 1}, {"scene": SUICIDE_BOMBER, "count": 2}, {"scene": BOULDER_ENEMY, "count": 1}]},
+	{"enemies": [{"scene": BASIC_SHOOTER, "count": 2}]},
+	{"enemies": [{"scene": SPREAD_SHOOTER, "count": 1}, {"scene": BASIC_SHOOTER, "count": 2}]},
+	{"enemies": [{"scene": BASIC_SHOOTER, "count": 2}, {"scene": JUMP_MELEE, "count": 1}]},
+	{"enemies": [{"scene": BASIC_SHOOTER, "count": 2}, {"scene": SNIPER_SHOOTER, "count": 1}, {"scene": SUICIDE_BOMBER, "count": 1}]},
 ]
 const BOSS_EVERY: int = 5
 
@@ -207,7 +207,7 @@ func _begin_boss_prep() -> void:
 	if host:
 		host.emit_signal("take_damage", host.max_health)
 		if is_instance_valid(host) and host.state == 'possessed':
-			get_tree().get_first_node_in_group("player").emit_signal("cancel_possession")
+			get_tree().get_first_node_in_group("player").emit_signal("break_possession")
 			host.queue_free()
 	prep_lines_shown = 0
 	start(boss_prep_time)
