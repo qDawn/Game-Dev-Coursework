@@ -45,6 +45,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Enemy Compendium"
 
+[node name="credit_button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1120412575]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Credits"
+
 [node name="quit_button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=917593728]
 unique_name_in_owner = true
 layout_mode = 2
@@ -85,5 +90,6 @@ horizontal_alignment = 1
 [connection signal="pressed" from="CenterContainer/VBoxContainer/play_button" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/tutorial_button" to="." method="_on_tutorial_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/compendium_button" to="." method="_on_compendium_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/credit_button" to="." method="_on_credit_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/quit_button" to="." method="_on_quit_button_pressed"]
 [connection signal="item_selected" from="CenterContainer/VBoxContainer/HBoxContainer/difficulty_button" to="." method="_on_difficulty_button_item_selected"]

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://f7wuo864jk2b"]
+
+[ext_resource type="Script" uid="uid://jncbhl761aci" path="res://menus/credit_menu.gd" id="1_cx0q0"]
+
+[node name="CreditMenu" type="CanvasLayer" unique_id=1067917003]
+script = ExtResource("1_cx0q0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=373321370]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.2509804, 0.2509804, 0.24313726, 1)
+
+[node name="Credits" type="VBoxContainer" parent="." unique_id=1782564544]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprites" type="Label" parent="Credits" unique_id=1013847448]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Sprites: kenney_smoke-particles
+"
+
+[node name="Return" type="Button" parent="." unique_id=1822516857]
+offset_left = 470.0
+offset_top = 543.0
+offset_right = 690.0
+offset_bottom = 639.0
+theme_override_font_sizes/font_size = 64
+text = "Return"
+
+[connection signal="pressed" from="Return" to="." method="_on_return_pressed"]

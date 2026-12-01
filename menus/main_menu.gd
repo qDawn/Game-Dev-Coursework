@@ -14,11 +14,16 @@ func _on_play_button_pressed() -> void:
 	Options.load_options()
 	get_tree().change_scene_to_file("res://game.tscn")
 
+func _on_credit_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://menus/credit_menu.tscn")
+	
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
 
 func _on_compendium_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://menus/compendium_stage.tscn")
+	
+
 
 func _on_difficulty_button_item_selected(index: int) -> void:
 	match index:
@@ -39,6 +44,3 @@ func difficulty_to_index(difficulty : float) -> int:
 		1.25:
 			return 2
 	return -1
-
-func _on_tutorial_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://tutorial.tscn")
