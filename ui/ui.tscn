@@ -6,7 +6,15 @@
 [ext_resource type="Texture2D" uid="uid://oimwkmaqawu5" path="res://assets/sprites/ui/possessed_over.png" id="4_atbq8"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vkava"]
-load_path = "res://.godot/imported/hp_over.png-6b2f539670d03cf7945e480081517c08.ctex"
+
+[sub_resource type="Gradient" id="Gradient_vkava"]
+offsets = PackedFloat32Array(0.5421687, 1)
+colors = PackedColorArray(0.6156863, 0.6156863, 0.6156863, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ncer4"]
+gradient = SubResource("Gradient_vkava")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="ui" type="CanvasLayer" unique_id=1116760094]
 script = ExtResource("1_5ldll")
@@ -70,3 +78,21 @@ offset_right = 708.0
 offset_bottom = 216.0
 texture_under = ExtResource("2_ag0dx")
 texture_progress = SubResource("CompressedTexture2D_vkava")
+
+[node name="message_label" type="Label" parent="." unique_id=1643129198]
+offset_left = 256.0
+offset_top = 128.0
+offset_right = 896.0
+offset_bottom = 256.0
+pivot_offset = Vector2(150, 230)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="vignette" type="TextureRect" parent="." unique_id=1551147971]
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = SubResource("GradientTexture2D_ncer4")
+expand_mode = 1

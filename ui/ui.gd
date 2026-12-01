@@ -11,17 +11,14 @@ signal ability_changed
 @onready var wave_label: Label = $wave_label
 @onready var next_wave_ui: Label = $next_wave_ui
 @onready var boss_health_bar: TextureProgressBar = %boss_health_bar
+@onready var message_label: Label = $message_label
+@onready var vignette: TextureRect = $vignette
 
-var warning_title: Label
-var warning_subtitle: Label
-var vignette: TextureRect
-var boss_status_label: Label
 var boss_dividers: Array[ColorRect] = []
-var warning_tween: Tween
+var message_tween: Tween
 
 func _ready() -> void:
 	add_to_group("hud")
-	_build_warning_nodes()
 	connect("health_changed",_on_health_changed)
 	connect("possession_health_changed", _on_possession_health_changed)
 	connect("score_changed",_on_score_changed)
@@ -43,14 +40,13 @@ func _process(_delta: float) -> void:
 	else: _on_ability_changed(PlayerInfo.possession_target.get_ability_cooldown())
 	
 	if PlayerInfo.possession_locked and Input.is_action_just_pressed("possess"):
-		show_warning("POSSESSION SEALED", "the dead will not answer", 1.5)
+		show_message("POSSESSION SEALED", 1.5, Color.RED)
 		
 	var boss: Enemy = get_tree().get_first_node_in_group("boss")
 	if not boss:
 		wave_label.text = "Wave: %s" % PlayerInfo.wave
 		next_wave_ui.visible = true
 		boss_health_bar.visible = false
-		boss_status_label.visible = false
 		var spawner: Node = get_node_or_null("../../wave_spawner")
 		next_wave_ui.text = spawner.status_text if spawner else ""
 	else:
@@ -76,91 +72,41 @@ func _update_boss_extras(boss: Enemy) -> void:
 		boss_dividers[i].size = Vector2(3, bar_size.y * 0.27)
 	var shielded: bool = boss.get("invulnerable") == true
 	boss_health_bar.tint_progress = Color(0.45, 0.65, 1.0) if shielded else Color(1, 1, 1)
-	var status: String = str(boss.get("status_text") if boss.get("status_text") != null else "")
-	boss_status_label.visible = status != ""
-	boss_status_label.text = status
-	boss_status_label.add_theme_color_override("font_color", Color(0.55, 0.75, 1.0) if shielded else Color(1.0, 0.35, 0.3))
 
-func _build_warning_nodes() -> void:
-	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
-	gradient.colors = PackedColorArray([Color(0.6, 0, 0, 0), Color(0.6, 0, 0, 0), Color(0.75, 0, 0, 0.6)])
-	var texture := GradientTexture2D.new()
-	texture.gradient = gradient
-	texture.fill = GradientTexture2D.FILL_RADIAL
-	texture.fill_from = Vector2(0.5, 0.5)
-	texture.fill_to = Vector2(1.0, 0.5)
-	vignette = TextureRect.new()
-	vignette.texture = texture
-	vignette.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	vignette.stretch_mode = TextureRect.STRETCH_SCALE
-	vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	vignette.modulate.a = 0
-	add_child(vignette)
+## method to display a message for a duration
+func show_message(message: String, duration: float = 3.0, colour: Color = Color.WHITE) -> void:
+	message_label.text = message
+	message_label.modulate = colour
+	if message_tween: message_tween.kill()
+	message_tween = create_tween()
+	message_tween.tween_property(message_label, "self_modulate:a", 1.0, 0.35)
+	message_tween.parallel().tween_property(message_label, "scale", Vector2.ONE, 0.6)
+	message_tween.tween_property(message_label, "self_modulate:a", 0.0, duration)
 
-	warning_title = Label.new()
-	warning_title.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	warning_title.offset_top = 150
-	warning_title.offset_bottom = 230
-	warning_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	warning_title.add_theme_font_size_override("font_size", 56)
-	warning_title.add_theme_color_override("font_color", Color(0.85, 0.05, 0.05))
-	warning_title.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-	warning_title.add_theme_constant_override("outline_size", 12)
-	warning_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	warning_title.modulate.a = 0
-	add_child(warning_title)
+## Method to flash a vignette on screen.
+func flash_vignette(colour: Color = Color.YELLOW) -> void:
+	$vignette.visible = false
+	$vignette.self_modulate = colour
+	$vignette.self_modulate.a = 0
+	$vignette.visible = true
+	var vignette_tween = create_tween()
+	vignette_tween.tween_property(vignette, "self_modulate:a", 1.0, 0.5)
+	vignette_tween.tween_property(vignette, "self_modulate:a", 0.0, 0.3)
 
-	warning_subtitle = Label.new()
-	warning_subtitle.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	warning_subtitle.offset_top = 225
-	warning_subtitle.offset_bottom = 265
-	warning_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	warning_subtitle.add_theme_font_size_override("font_size", 26)
-	warning_subtitle.add_theme_color_override("font_color", Color(0.8, 0.75, 0.75))
-	warning_subtitle.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-	warning_subtitle.add_theme_constant_override("outline_size", 8)
-	warning_subtitle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	warning_subtitle.modulate.a = 0
-	add_child(warning_subtitle)
-
-	boss_status_label = Label.new()
-	boss_status_label.position = Vector2(348, 128)
-	boss_status_label.size = Vector2(460, 30)
-	boss_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	boss_status_label.add_theme_font_size_override("font_size", 20)
-	boss_status_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-	boss_status_label.add_theme_constant_override("outline_size", 8)
-	boss_status_label.visible = false
-	add_child(boss_status_label)
-
-func show_warning(title: String, subtitle: String = "", duration: float = 3.0) -> void:
-	warning_title.text = title
-	warning_subtitle.text = subtitle
-	if warning_tween: warning_tween.kill()
-	warning_tween = create_tween().set_parallel(false)
-	warning_title.pivot_offset = warning_title.size / 2
-	warning_title.scale = Vector2(1.25, 1.25)
-	warning_tween.tween_property(warning_title, "modulate:a", 1.0, 0.35)
-	warning_tween.parallel().tween_property(warning_title, "scale", Vector2.ONE, 0.6)
-	warning_tween.parallel().tween_property(warning_subtitle, "modulate:a", 1.0 if subtitle != "" else 0.0, 0.6)
-	warning_tween.parallel().tween_property(vignette, "modulate:a", 1.0, 0.35)
-	warning_tween.tween_interval(maxf(duration - 1.4, 0.2))
-	warning_tween.tween_property(warning_title, "modulate:a", 0.0, 0.9)
-	warning_tween.parallel().tween_property(warning_subtitle, "modulate:a", 0.0, 0.9)
-	warning_tween.parallel().tween_property(vignette, "modulate:a", 0.0, 1.0)
-
+##method to adjust the health ui
 func _on_health_changed() -> void:
 	player_health_bar.value = player_health_bar.max_value * (PlayerInfo.current_health / PlayerInfo.max_health)
 
+##method to adjust the possession health ui
 func _on_possession_health_changed() -> void:
 	var target: Enemy = PlayerInfo.possession_target
 	if target:
 		possession_health_bar.value = possession_health_bar.max_value * (target.current_health/target.max_health)
 
+## method to adjust the score ui
 func _on_score_changed() -> void:
 	score_label.text = "Score  %d" % PlayerInfo.score
 
+## method to adjust the ability ui
 func _on_ability_changed(fill_fraction: float) -> void:
 	$ability_bar.value = fill_fraction*100

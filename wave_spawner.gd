@@ -27,7 +27,6 @@ const SUICIDE_BOMBER = preload("uid://darqnheyb4cf")
 const CLONE_ENEMY = preload("uid://cvwu0iar6767i")
 #const LANCE_ENEMY = preload("uid://bcdpacwxtejuo") removed indefinitely
 
-
 const enemies: Array[Dictionary] = [{"resource": BASIC_SHOOTER, "weight": 1},
 									{"resource": SPREAD_SHOOTER, "weight": 1},
 									{"resource": SNIPER_SHOOTER, "weight": 1},
@@ -47,20 +46,14 @@ const enemies: Array[Dictionary] = [{"resource": BASIC_SHOOTER, "weight": 1},
 									{"resource": PALADIN_ENEMY, "weight": 1},
 									{"resource": SUMMONER_ENEMY, "weight": 1}]
 
-									
-#for testing purposes
-const enemies1 :Array[Dictionary] = [{"resource": SPIKE_ENEMY, "weight": 1},
-									{"resource": BASIC_SHOOTER, "weight": 1},
-									]
+
 #Restricts certain enemies in earlier waves by limiting the weight an enemy can have
 var max_enemy_weight_wave_ratio : float = 0.3
 
 # Distance from player to enemy
 var min_enemy_spawn_distance : int = 500
 var max_enemy_spawn_distance  : int= 1000
-
 var rng : RandomNumberGenerator = RandomNumberGenerator.new()
-
 var boss: bool = false
 
 const WAVES: Array[Dictionary] = [
@@ -74,8 +67,8 @@ const BOSS_EVERY: int = 5
 var first_wave_delay: float = 5
 var intermission_time: float = 5
 var wave_time_limit: float = 45
-var boss_prep_time: float = 12
-var after_boss_time: float = 10
+var boss_prep_time: float = 5
+var after_boss_time: float = 5
 
 const WAVE_START_LINES: Array[String] = ["THEY ARE COMING", "DO NOT LOOK AWAY", "SOMETHING STIRS IN THE DARK", "THE DARK IS HUNGRY", "NO ONE IS COMING TO HELP", "THEY CAN SMELL YOU"]
 const BOSS_PREP_LINES: Array[Dictionary] = [
@@ -94,9 +87,7 @@ var prep_lines_shown: int = 0
 func _ready() -> void:
 	_begin_intermission(first_wave_delay)
 
-
-func _exit_tree() -> void:
-	PlayerInfo.possession_locked = false
+func _exit_tree() -> void: PlayerInfo.possession_locked = false
 
 func _process(_delta: float) -> void:
 	match stage:
@@ -114,7 +105,7 @@ func _process(_delta: float) -> void:
 			status_text = "THE BOSS ARRIVES IN %d" % ceili(time_left)
 			while prep_lines_shown < BOSS_PREP_LINES.size() and time_left <= BOSS_PREP_LINES[prep_lines_shown]["at"]:
 				var line: Dictionary = BOSS_PREP_LINES[prep_lines_shown]
-				show_warning(line["title"], line["subtitle"], 3.0)
+				$"../cam/ui".show_message(line["title"], 3.0, Color.RED)
 				prep_lines_shown += 1
 		Stage.BOSS:
 			status_text = ""
@@ -123,13 +114,6 @@ func _process(_delta: float) -> void:
 
 func alive_enemy_count() -> int:
 	return get_tree().get_nodes_in_group("enemy").filter(func(e: Enemy): return e.state == "alive" and not e.is_in_group("boss")).size()
-
-func is_boss_wave(wave: int) -> bool:
-	return wave % BOSS_EVERY == 0
-
-func show_warning(title: String, subtitle: String = "", duration: float = 3.0) -> void:
-	var hud: Node = get_tree().get_first_node_in_group("hud")
-	if hud: hud.show_warning(title, subtitle, duration)
 
 ##Method for determining what types of enemies to spawn
 func generate_enemies() -> void:
@@ -182,7 +166,7 @@ func _begin_intermission(duration: float) -> void:
 func _start_wave() -> void:
 	stage = Stage.ACTIVE
 	start(wave_time_limit)
-	show_warning("WAVE %d" % PlayerInfo.wave, WAVE_START_LINES.pick_random(), 3.0)
+	$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
 	if PlayerInfo.wave <= WAVES.size():
 		for entry in WAVES[PlayerInfo.wave - 1]["enemies"]:
 			for i in maxi(1, roundi(entry["count"] * PlayerInfo.difficulty)):
@@ -193,7 +177,7 @@ func _start_wave() -> void:
 func _finish_wave(cleared: bool) -> void:
 	if cleared: PlayerInfo.add_score(50 * PlayerInfo.wave)
 	PlayerInfo.wave += 1
-	if is_boss_wave(PlayerInfo.wave):
+	if PlayerInfo.wave % BOSS_EVERY == 0:
 		stage = Stage.WAIT_CLEAR
 		stop()
 		if alive_enemy_count() == 0: _begin_boss_prep()
@@ -202,31 +186,17 @@ func _finish_wave(cleared: bool) -> void:
 
 func _begin_boss_prep() -> void:
 	stage = Stage.BOSS_PREP
-	PlayerInfo.possession_locked = true
-	var host: Enemy = PlayerInfo.possession_target
-	if host:
-		host.emit_signal("take_damage", host.max_health)
-		if is_instance_valid(host) and host.state == 'possessed':
-			get_tree().get_first_node_in_group("player").emit_signal("break_possession")
-			host.queue_free()
 	prep_lines_shown = 0
 	start(boss_prep_time)
 
 func _spawn_boss() -> void:
 	#spawn a boss
-	var boss_scene: Resource = bosses[(PlayerInfo.wave / BOSS_EVERY - 1) % bosses.size()]
-	var boss_enemy: Enemy = boss_scene.instantiate()
-	PlayerInfo.mark_enemy_seen(boss_enemy.scene_file_path.get_file().get_basename())
-	if boss_enemy.has_method("get_spawn_position"):
-		boss_enemy.global_position = boss_enemy.get_spawn_position()
-	else:
-		boss_enemy.global_position = get_valid_enemy_spawn_position()
-	add_child(boss_enemy)
+	spawn_enemy(bosses.pick_random())
 	stage = Stage.BOSS
-	PlayerInfo.possession_locked = false
 	stop()
-	show_warning("THE BOSS AWAKENS", "", 3.0)
-
+	$"../cam/ui".show_message("THE BOSS AWAKENS", 3.0, Color.YELLOW)
+	$"../cam/ui".flash_vignette()
+	
 func _boss_defeated() -> void:
 	PlayerInfo.wave += 1
 	_begin_intermission(after_boss_time)
