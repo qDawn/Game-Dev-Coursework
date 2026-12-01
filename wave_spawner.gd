@@ -46,6 +46,7 @@ const enemies: Array[Dictionary] = [{"resource": BASIC_SHOOTER, "weight": 1},
 									{"resource": PALADIN_ENEMY, "weight": 1},
 									{"resource": SUMMONER_ENEMY, "weight": 1}]
 
+const ENEMY_SPAWNER = preload("uid://dnsjvyo45hrvf")
 
 #Restricts certain enemies in earlier waves by limiting the weight an enemy can have
 var max_enemy_weight_wave_ratio : float = 0.3
@@ -63,8 +64,6 @@ const WAVES: Array[Dictionary] = [
 	{"enemies": [{"scene": BASIC_SHOOTER, "count": 2}, {"scene": SNIPER_SHOOTER, "count": 1}, {"scene": SUICIDE_BOMBER, "count": 1}]},
 ]
 const BOSS_EVERY: int = 5
-
-var first_wave_delay: float = 5
 var intermission_time: float = 5
 var wave_time_limit: float = 45
 var boss_prep_time: float = 5
@@ -85,9 +84,7 @@ var prep_lines_shown: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_begin_intermission(first_wave_delay)
-
-func _exit_tree() -> void: PlayerInfo.possession_locked = false
+	_begin_intermission()
 
 func _process(_delta: float) -> void:
 	match stage:
@@ -95,7 +92,7 @@ func _process(_delta: float) -> void:
 			status_text = "Wave %d begins in %d" % [PlayerInfo.wave, ceili(time_left)]
 		Stage.ACTIVE:
 			status_text = "Clear the wave! (%d)" % ceili(time_left)
-			if alive_enemy_count() == 0:
+			if alive_enemy_count() == 0 and not get_tree().get_nodes_in_group("enemy_spawner"):
 				_finish_wave(true)
 		Stage.WAIT_CLEAR:
 			status_text = "Kill every last enemy... something is watching"
@@ -126,21 +123,20 @@ func generate_enemies() -> void:
 		if weight + total_weight > max_weight: continue
 		total_weight += weight
 		spawn_enemy(random_enemy["resource"])
+		
 
 #method for spawning enemies
 func spawn_enemy(enemy_resource : Resource) -> void:
-	var enemy: Enemy = enemy_resource.instantiate()
-	PlayerInfo.mark_enemy_seen(enemy.scene_file_path.get_file().get_basename()) #Get just the enemy name from tscn file name
-	enemy.global_position = get_valid_enemy_spawn_position()
-	add_child(enemy)
-	enemy.difficulty_scale()
-	
+	var enemy_spawn_ui: EnemySpawner = ENEMY_SPAWNER.instantiate()
+	enemy_spawn_ui.enemy = enemy_resource
+	enemy_spawn_ui.global_position = get_valid_enemy_spawn_position()
+	add_child(enemy_spawn_ui)
+
 ##method for getting a valid coord to spawn an enemy
 func get_valid_enemy_spawn_position() -> Vector2:
 	var player_position : Vector2 = get_parent().get_node("Player").global_position
 	var enemy_position :Vector2 = player_position
 	var distance : float = enemy_position.distance_to(player_position)
-	
 	var attempts : int = 0
 	while attempts < 200 and (distance < min_enemy_spawn_distance or distance > max_enemy_spawn_distance or enemy_position.y <= -600 or enemy_position.y >= 640 or enemy_position.x <= -1520 or enemy_position.x >= 1950):
 		attempts += 1
@@ -159,20 +155,16 @@ func _on_timeout() -> void:
 		Stage.ACTIVE: _finish_wave(false)
 		Stage.BOSS_PREP: _spawn_boss()
 
-func _begin_intermission(duration: float) -> void:
+func _begin_intermission() -> void:
 	stage = Stage.INTERMISSION
-	start(duration)
+	generate_enemies()
+	start(intermission_time)
 
 func _start_wave() -> void:
+	for spawner: EnemySpawner in get_tree().get_nodes_in_group("enemy_spawner"): spawner.emit_signal("spawn")
 	stage = Stage.ACTIVE
 	start(wave_time_limit)
 	$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
-	if PlayerInfo.wave <= WAVES.size():
-		for entry in WAVES[PlayerInfo.wave - 1]["enemies"]:
-			for i in maxi(1, roundi(entry["count"] * PlayerInfo.difficulty)):
-				spawn_enemy(entry["scene"])
-	else:
-		generate_enemies()
 
 func _finish_wave(cleared: bool) -> void:
 	if cleared: PlayerInfo.add_score(50 * PlayerInfo.wave)
@@ -182,7 +174,7 @@ func _finish_wave(cleared: bool) -> void:
 		stop()
 		if alive_enemy_count() == 0: _begin_boss_prep()
 	else:
-		_begin_intermission(intermission_time)
+		_begin_intermission()
 
 func _begin_boss_prep() -> void:
 	stage = Stage.BOSS_PREP
@@ -199,4 +191,4 @@ func _spawn_boss() -> void:
 	
 func _boss_defeated() -> void:
 	PlayerInfo.wave += 1
-	_begin_intermission(after_boss_time)
+	_begin_intermission()

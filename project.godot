@@ -33,6 +33,7 @@ enabled=PackedStringArray()
 
 projectile="All projectiles"
 boss=""
+enemy_spawner=""
 
 [input]
 
