@@ -75,7 +75,6 @@ func _on_next_action_timer_timeout() -> void:
 		$cam/ui.emit_signal("hint_change", current_hint.get("hint"))
 		if current_hint.get("step") == 7:
 			_on_enemy_spawner_timeout()
-		
 	else:
 		get_tree().change_scene_to_file("res://menus/main_menu.tscn")
 
@@ -91,6 +90,8 @@ func transition_to_next_progression():
 			$next_action_timer.start()
 		else:
 			_on_next_action_timer_timeout()
+	else:
+		get_tree().change_scene_to_file("res://menus/main_menu.tscn")
 
 #method for spawning enemies
 func spawn_spawner(enemy_resource : Resource) -> void:
