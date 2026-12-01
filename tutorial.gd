@@ -7,8 +7,9 @@ signal enemy_died
 signal possession
 signal failed_possession
 signal cancel_possession
+signal unpaused
 
-var progression_level: int = 0
+var progression_level: int = 10
 var progression: float = 0
 
 var progression_hints: Array[Dictionary] = [{"hint": "Try moving around with WASD!"},
@@ -21,8 +22,12 @@ var progression_hints: Array[Dictionary] = [{"hint": "Try moving around with WAS
 										{"hint": "Nothing lasts forever!", "continuous": true, "fill_scale": 30},
 										{"hint": "Now, while possessing an enemy, try pressing Q to 'dismount'!"},
 										{"hint": "So that's about it!", "continuous": true, "fill_scale": 30},
+<<<<<<< HEAD
+										{"hint": "If you ever need a break, you can press Esc to pause!"},
+=======
 										{"hint": "If you press Esc, you can pause the game and go back to the main menu!", "continuous": true, "fill_scale": 20},
 										{"hint": "Feel free to continue training here, though."},
+>>>>>>> 46378bf1a434ac162b519a455de6085732acd18c
 										]
 var current_hint: Dictionary
 
@@ -40,6 +45,7 @@ func _ready() -> void:
 	connect("possession", _on_possession)
 	connect("failed_possession", _on_failed_possession)
 	connect("cancel_possession", _on_cancel_possession)
+	connect("unpaused", _on_unpaused)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -106,4 +112,8 @@ func _on_failed_possession():
 
 func _on_cancel_possession():
 	if progression_level == 8:
+		progression = 100
+
+func _on_unpaused():
+	if progression_level == 10:
 		progression = 100

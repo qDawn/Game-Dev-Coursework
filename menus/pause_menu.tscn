@@ -5,7 +5,7 @@
 [sub_resource type="Theme" id="Theme_p1qj3"]
 default_font_size = 64
 
-[node name="PauseMenu" type="CanvasLayer" unique_id=308968707]
+[node name="pause_menu" type="CanvasLayer" unique_id=308968707]
 process_mode = 3
 layer = 10
 script = ExtResource("1_s0u37")
@@ -60,3 +60,7 @@ offset_right = 192.0
 offset_bottom = 44.0
 text = "Options
 "
+
+[connection signal="pressed" from="MenuButtons/PanelContainer/Control/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="MenuButtons/PanelContainer/Control/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="MenuButtons/PanelContainer/Control/Option" to="." method="_on_option_pressed"]
