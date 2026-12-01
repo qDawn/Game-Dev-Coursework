@@ -22,7 +22,6 @@ var progression_hints: Array[Dictionary] = [{"hint": "Try moving around with WAS
 										{"hint": "Now, while possessing an enemy, try pressing Q to 'dismount'!"},
 										{"hint": "So that's about it!", "continuous": true, "fill_scale": 30},
 										{"hint": "If you press Esc, you can pause the game and go back to the main menu!", "continuous": true, "fill_scale": 20},
-										{"hint": "How neat!", "continuous": true, "fill_scale": 30},
 										{"hint": "Feel free to continue training here, though."},
 										]
 var current_hint: Dictionary

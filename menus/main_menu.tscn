@@ -7,6 +7,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8gy84")
@@ -69,14 +71,16 @@ popup/item_2/id = 2
 
 [node name="highscores_label" type="Label" parent="." unique_id=1290565086]
 layout_mode = 0
-offset_left = 64.0
-offset_top = 32.0
-offset_right = 320.0
-offset_bottom = 77.0
+offset_left = -560.0
+offset_top = -304.0
+offset_right = -304.0
+offset_bottom = -259.0
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 32
 text = "Top highscores"
 horizontal_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2083926560]
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/play_button" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/tutorial_button" to="." method="_on_tutorial_button_pressed"]
