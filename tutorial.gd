@@ -9,27 +9,40 @@ signal failed_possession
 signal cancel_possession
 signal unpaused
 
-var progression_level: int = 9
+var progression_level: int = 7
 var progression: float = 0
 
-var progression_hints: Array[Dictionary] = [{"hint": "Try moving around with WASD!"},
-										{"hint": "Try attacking by aiming the mouse and left clicking!"},
-										{"hint": "Try pressing the space bar to use your ability!"},
-										{"hint": "Using what you've learnt, try to defeat the enemy!"},
-										{"hint": "The enemy is now 'downed'! Try move close, then RIGHT CLICK to possess!"},
+var progression_hints: Array[Dictionary] = [{"hint": "Welcome back! Try moving around with WASD!", "step": 0},
+										{"hint": "Try attacking by aiming the mouse and left clicking!", "step": 1},
+										{"hint": "Try pressing the space bar to use your ability!", "step": 2},
+										{"hint": "You see that circle with the exclamation mark?", "continuous": true, "fill_scale": 30},
+										{"hint": "Make sure to keep your distance!", "continuous": true, "fill_scale": 30},
+										{"hint": "A big scary enemy might just arrive at the spot!", "continuous": true, "fill_scale": 30},
+										{"hint": "Are you ready?", "continuous": true, "fill_scale": 30},
+										{"hint": "Using what you've learnt, try to defeat the enemy!", "step": 3},
+										{"hint": "The enemy is now 'downed'! Try move close, then RIGHT CLICK to possess!", "step": 4},
 										{"hint": "While possessing an enemy, you can use its weapon and abilities!", "continuous": true, "fill_scale": 20},
 										{"hint": "Just be wary of its purple health bar at the top left below yours.", "continuous": true, "fill_scale": 20},
 										{"hint": "Nothing lasts forever!", "continuous": true, "fill_scale": 30},
-										{"hint": "Now, while possessing an enemy, try pressing Q to 'dismount'!"},
-										{"hint": "If you ever need a break, you can press Esc to pause!"}]
+										{"hint": "Give your new body a spin by attacking (Left clicking) and using its ability (Spacebar)!", "step": 5},
+										{"hint": "Now, while possessing an enemy, try pressing Q to 'dismount'!", "step": 6},
+										{"hint": "Dismounting from a body will instantly reset your ability's cooldown!", "continuous": true, "fill_scale": 20},
+										{"hint": "So, if you ever find yourself cornered with a weak body, you can always ditch it and run!", "continuous": true, "fill_scale": 20},
+										{"hint": "If you ever need a break, you can press Esc to pause!", "step": 7},
+										{"hint": "With that being said, if your red health bar at the top goes empty, you will die. (again).", "continuous": true, "fill_scale": 20},
+										{"hint": "If the purple healthbar of the body you're possessing goes empty, you won't die!", "continuous": true, "fill_scale": 20},
+										{"hint": "Though, it does break you out of a possession, which forces your ability into cooldown! (oh no!)", "continuous": true, "fill_scale": 20},
+										{"hint": "So, if your body is ever about to die, it might be a good idea to ditch it.", "continuous": true, "fill_scale": 20},
+										{"hint": "You're doing pretty well for someone who just got transmigrated to another world!", "continuous": true, "fill_scale": 20},
+										{"hint": "So, it's time to put it all to the test!", "continuous": true, "fill_scale": 20},
+										{"hint": "I hope you're ready, unnamed protagonist from another world!", "continuous": true, "fill_scale": 20},
+										]
 var current_hint: Dictionary
 
 const TUTORIAL_SHOOTER = preload("uid://c0yku3jiwi1nw")
+const ENEMY_SPAWNER = preload("uid://dnsjvyo45hrvf")
 
 func _ready() -> void:
-	current_hint = progression_hints[progression_level]
-	
-	$cam/ui.emit_signal("hint_change", current_hint.get("hint"))
 	_on_next_action_timer_timeout()
 	connect("player_moved", _on_player_moved)
 	connect("player_attacked", _on_player_attack)
@@ -42,12 +55,12 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if progression_level >= 3 and not get_tree().get_nodes_in_group("enemy") and not PlayerInfo.possession_target: 
-		spawn_enemy(TUTORIAL_SHOOTER)
-	
 	if not $next_action_timer.is_stopped(): return
 	if current_hint.has("continuous"): 
 		progression += current_hint.get("fill_scale", 30) * delta
+
+	if current_hint.get("step") == 3 and $enemy_spawner.is_stopped(): 
+		$enemy_spawner.start()
 
 	if $cam/ui.get_progress() == 1: transition_to_next_progression()
 	$cam/ui.emit_signal("progression_change", progression)
@@ -57,9 +70,10 @@ func _on_next_action_timer_timeout() -> void:
 		current_hint = progression_hints[progression_level]
 		$cam/ui.emit_signal("hint_change", current_hint.get("hint"))
 
-		
-
 func transition_to_next_progression():
+	if current_hint.get("step") == 2:
+		spawn_spawner(TUTORIAL_SHOOTER)
+	
 	progression = 0
 	progression_level += 1
 	if progression_level < progression_hints.size():
@@ -69,44 +83,60 @@ func transition_to_next_progression():
 		else:
 			_on_next_action_timer_timeout()
 
-
 #method for spawning enemies
-func spawn_enemy(enemy_resource : Resource) -> void:
-	var enemy: Enemy = enemy_resource.instantiate()
-	enemy.global_position = Vector2(randf_range(-512,512),randf_range(-256,256))
-	add_child(enemy)
+func spawn_spawner(enemy_resource : Resource) -> void:
+	var spawner: EnemySpawner = ENEMY_SPAWNER.instantiate()
+	spawner.global_position = Vector2.ZERO
+	spawner.enemy = enemy_resource
+	get_tree().current_scene.add_child(spawner)
 
 func _on_player_moved(delta: float):
-	if progression_level == 0 and $next_action_timer.is_stopped():
+	if current_hint.get("step") == 0 and $next_action_timer.is_stopped():
 		progression += 50*delta
 
 func _on_player_attack():
-	if progression_level == 1 and $next_action_timer.is_stopped():
-		progression += 20
+	if $next_action_timer.is_stopped():
+		if current_hint.get("step") == 1:
+			progression += 20
+		elif current_hint.get("step") == 5 and PlayerInfo.possession_target:
+			progression += 20
 		
 func _on_player_ability():
-	if progression_level == 2 and $next_action_timer.is_stopped():
-		progression += 33.5
-		
+	if $next_action_timer.is_stopped():
+		if current_hint.get("step") == 2:
+			progression += 33.5
+		elif current_hint.get("step") == 5 and PlayerInfo.possession_target:
+			progression += 20
+
 func _on_enemy_died():
-	if progression_level == 3 and $next_action_timer.is_stopped():
+	if current_hint.get("step") == 3 and $next_action_timer.is_stopped():
 		progression = 100
+		$enemy_spawner.stop()
 
 func _on_possession():
-	if progression_level == 4:
+	if current_hint.get("step") in [3,4]:
 		progression = 100
+		$enemy_spawner.stop()
 
 func _on_failed_possession():
-	if progression_level == 4:
-		progression_level = 3
+	if current_hint.get("step") == 4:
+		progression_level = 7
 		progression = 0
 		$cam/ui.emit_signal("hint_change", "Uh oh! You didn't possess in time!")
 		$next_action_timer.start()
 
 func _on_cancel_possession():
-	if progression_level == 8:
+	if current_hint.get("step") == 6:
 		progression = 100
 
 func _on_unpaused():
-	if progression_level == 9:
+	if current_hint.get("step") == 7:
 		progression = 100
+
+func _on_enemy_spawner_timeout() -> void:
+	var spawner: EnemySpawner = get_tree().get_first_node_in_group("enemy_spawner")
+	if spawner:
+		spawner.emit_signal("spawn")
+		return
+	if not get_tree().get_nodes_in_group("enemy"): 
+		spawn_spawner(TUTORIAL_SHOOTER)

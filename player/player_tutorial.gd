@@ -27,7 +27,10 @@ func _on_take_damage(_damage: int) -> void:
 func _on_possession():
 	super()
 	$"..".emit_signal("possession")
+	if $"..".current_hint.get("step") in [3,4]:
+		PlayerInfo.possession_target.immortal = true
 
 func _on_cancel_possession():
+	if 8 < $"..".progression_level and $"..".progression_level <= 12: return
 	super()
 	$"..".emit_signal("cancel_possession")

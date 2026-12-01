@@ -34,6 +34,8 @@ var possessable: bool = true
 var score: int = 10
 ##How difficult the enemy is
 var difficulty : float = 1
+##if the enemy is immortal
+var immortal: bool = false
 
 ## Stores effects of the enemy. Format: {name: duration}
 ## current effects include: slow, bleed, stun, silence.
@@ -114,6 +116,7 @@ func _on_ability() -> bool:
 
 func _on_take_damage(d: float) -> void:
 	current_health -= d
+	if immortal and current_health <= 0: current_health = 1
 	if current_health <= 0: 
 		if state == 'alive':
 			PlayerInfo.add_score(score)
@@ -194,6 +197,7 @@ func _on_possession() -> void:
 func _on_decay_timer_timeout() -> void:
 	#lose 5% health 
 	current_health -= int(max_health*0.05)
+	if immortal and current_health <= 0: current_health = 1
 	if current_health <= 0: 
 		#send signal to player that the possessed vessel has died.
 		get_tree().get_first_node_in_group('player').emit_signal('break_possession')
