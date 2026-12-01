@@ -17,11 +17,12 @@ load_path = "res://.godot/imported/salt_shaker.png-abd7806b5f7e128ade7c5ae15c393
 script = ExtResource("2_8dh22")
 
 [node name="aura" parent="." index="0" unique_id=50160462]
+visible = true
 position = Vector2(-3, 2)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("CompressedTexture2D_2liud")
 
-[node name="sprite" parent="." index="2" unique_id=1078032425]
+[node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_v8yki")
 
 [node name="collision_shape" parent="." index="4" unique_id=1561700062]
@@ -36,6 +37,3 @@ texture = SubResource("CompressedTexture2D_v8yki")
 
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(-14, 0)
-
-[connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]
-[connection signal="timeout" from="ability_active" to="." method="_on_ability_active_timeout"]

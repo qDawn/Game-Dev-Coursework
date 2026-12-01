@@ -38,7 +38,7 @@ func _on_attack(_direction: Vector2) -> bool:
 	fire_bullet(_direction,bullet_speed,damage,default_bullet)
 	return true
 
-func _summon() -> void:
+func summon_enitity() -> void:
 	var spawn_count: int = min(summon_count, max_summons - alive_summons())
 	for i in range(spawn_count):
 		var scene: Resource = summon_types.pick_random()
@@ -75,10 +75,9 @@ func _exit_tree() -> void:
 ##The summons vanish when the summoner dies (unless the player has possessed one).
 func _dismiss_summons() -> void:
 	for summon in summons:
-		if is_instance_valid(summon) and summon.get("state") != 'possessed':
-			summon.queue_free()
+		if summon: summon.queue_free()
 	summons.clear()
 
 func _on_ability_active_timeout() -> void:
 	super()
-	_summon()
+	summon_enitity()

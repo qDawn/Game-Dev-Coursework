@@ -14,11 +14,15 @@ size = Vector2(56, 47.5)
 [node name="imp_melee" unique_id=107408206 instance=ExtResource("1_dcn2p")]
 script = ExtResource("2_dcn2p")
 
-[node name="sprite" parent="." index="0" unique_id=1078032425]
+[node name="aura" parent="." index="0" unique_id=50160462]
+position = Vector2(1, -6)
+scale = Vector2(0.5, 0.5)
+
+[node name="sprite" parent="." index="1" unique_id=1078032425]
 position = Vector2(4, -9)
 texture = ExtResource("3_l4su5")
 
-[node name="collision_shape" parent="." index="2" unique_id=1561700062]
+[node name="collision_shape" parent="." index="3" unique_id=1561700062]
 position = Vector2(1.5, -1)
 shape = SubResource("RectangleShape2D_y63fh")
 
