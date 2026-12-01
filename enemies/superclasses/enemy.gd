@@ -55,7 +55,8 @@ func _ready() -> void:
 	connect("heal",_on_heal)
 	connect("take_effect",_on_take_effect)
 	connect("possession",_on_possession)
-	
+	if not possessable:
+		$aura.visible = true
 	$retarget_cooldown.emit_signal("timeout")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

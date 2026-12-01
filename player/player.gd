@@ -69,7 +69,9 @@ func _on_attack(direction: Vector2) -> bool:
 	
 func _on_ability() -> bool: 
 	if PlayerInfo.possession_target:
-		PlayerInfo.possession_target.emit_signal('ability')
+		if PlayerInfo.possession_target.get_ability_cooldown() >= 1:
+			PlayerInfo.possession_target.emit_signal('ability')
+			return true
 	elif $ability_cooldown.is_stopped() and $ability_active.is_stopped(): 
 		$ability_active.start()
 		_on_start_invincibility(ability_duration)

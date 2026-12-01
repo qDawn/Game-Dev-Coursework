@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dnsjvyo45hrvf"]
 
-[ext_resource type="Texture2D" uid="uid://rnd4uicahbxo" path="res://player/enemy_warning.png" id="1_5km2p"]
+[ext_resource type="Texture2D" uid="uid://rnd4uicahbxo" path="res://assets/sprites/ui/enemy_warning.png" id="1_5km2p"]
 [ext_resource type="Script" uid="uid://bdi38dxkr4swh" path="res://spawnables/enemy_spawner.gd" id="2_c012j"]
 
 [node name="enemy_spawner" type="Sprite2D" unique_id=1409523981 groups=["enemy_spawner"]]

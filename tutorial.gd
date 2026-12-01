@@ -9,7 +9,7 @@ signal failed_possession
 signal cancel_possession
 signal unpaused
 
-var progression_level: int = 7
+var progression_level: int = 0
 var progression: float = 0
 
 var progression_hints: Array[Dictionary] = [{"hint": "Welcome back! Try moving around with WASD!", "step": 0},
@@ -28,11 +28,15 @@ var progression_hints: Array[Dictionary] = [{"hint": "Welcome back! Try moving a
 										{"hint": "Now, while possessing an enemy, try pressing Q to 'dismount'!", "step": 6},
 										{"hint": "Dismounting from a body will instantly reset your ability's cooldown!", "continuous": true, "fill_scale": 20},
 										{"hint": "So, if you ever find yourself cornered with a weak body, you can always ditch it and run!", "continuous": true, "fill_scale": 20},
-										{"hint": "If you ever need a break, you can press Esc to pause!", "step": 7},
+										{"hint": "Now, unfortunately, you won't be able to possess all enemies...", "continuous": true, "fill_scale": 20},
+										{"hint": "Certain enemies have received a special blessing.", "continuous": true, "fill_scale": 20},
+										{"hint": "You can quickly tell if an enemy can't be possessed if they have a certain aura.", "continuous": true, "fill_scale": 20},
+										{"hint": "Try take an unpossessable enemy down!", "step": 7},
 										{"hint": "With that being said, if your red health bar at the top goes empty, you will die. (again).", "continuous": true, "fill_scale": 20},
-										{"hint": "If the purple healthbar of the body you're possessing goes empty, you won't die!", "continuous": true, "fill_scale": 20},
+										{"hint": "If the purple health bar of the body you're possessing goes empty, you won't die!", "continuous": true, "fill_scale": 20},
 										{"hint": "Though, it does break you out of a possession, which forces your ability into cooldown! (oh no!)", "continuous": true, "fill_scale": 20},
-										{"hint": "So, if your body is ever about to die, it might be a good idea to ditch it.", "continuous": true, "fill_scale": 20},
+										{"hint": "So, if your ride is breaking down, it might be a good idea to ditch it.", "continuous": true, "fill_scale": 20},
+										{"hint": "If you ever need a break, you can press Esc to pause!", "step": 8},
 										{"hint": "You're doing pretty well for someone who just got transmigrated to another world!", "continuous": true, "fill_scale": 20},
 										{"hint": "So, it's time to put it all to the test!", "continuous": true, "fill_scale": 20},
 										{"hint": "I hope you're ready, unnamed protagonist from another world!", "continuous": true, "fill_scale": 20},
@@ -69,11 +73,16 @@ func _on_next_action_timer_timeout() -> void:
 	if progression_level < progression_hints.size():
 		current_hint = progression_hints[progression_level]
 		$cam/ui.emit_signal("hint_change", current_hint.get("hint"))
+		if current_hint.get("step") == 7:
+			_on_enemy_spawner_timeout()
+		
+	else:
+		get_tree().change_scene_to_file("res://menus/main_menu.tscn")
 
 func transition_to_next_progression():
-	if current_hint.get("step") == 2:
-		spawn_spawner(TUTORIAL_SHOOTER)
-	
+	if current_hint.get("step") in [2,6]:
+		_on_enemy_spawner_timeout()
+
 	progression = 0
 	progression_level += 1
 	if progression_level < progression_hints.size():
@@ -88,6 +97,7 @@ func spawn_spawner(enemy_resource : Resource) -> void:
 	var spawner: EnemySpawner = ENEMY_SPAWNER.instantiate()
 	spawner.global_position = Vector2.ZERO
 	spawner.enemy = enemy_resource
+	if current_hint.get("step") == 6: spawner.possessable = false
 	get_tree().current_scene.add_child(spawner)
 
 func _on_player_moved(delta: float):
@@ -109,7 +119,7 @@ func _on_player_ability():
 			progression += 20
 
 func _on_enemy_died():
-	if current_hint.get("step") == 3 and $next_action_timer.is_stopped():
+	if current_hint.get("step") in [3,7] and $next_action_timer.is_stopped():
 		progression = 100
 		$enemy_spawner.stop()
 
@@ -130,7 +140,7 @@ func _on_cancel_possession():
 		progression = 100
 
 func _on_unpaused():
-	if current_hint.get("step") == 7:
+	if current_hint.get("step") == 8:
 		progression = 100
 
 func _on_enemy_spawner_timeout() -> void:

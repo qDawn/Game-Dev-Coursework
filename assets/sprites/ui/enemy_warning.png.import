@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rnd4uicahbxo"
-path="res://.godot/imported/enemy_warning.png-c3d58b9cadbeca2acc586ee886e0e833.ctex"
+path="res://.godot/imported/enemy_warning.png-841285c63763db3433214106390fb9fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://player/enemy_warning.png"
-dest_files=["res://.godot/imported/enemy_warning.png-c3d58b9cadbeca2acc586ee886e0e833.ctex"]
+source_file="res://assets/sprites/ui/enemy_warning.png"
+dest_files=["res://.godot/imported/enemy_warning.png-841285c63763db3433214106390fb9fb.ctex"]
 
 [params]
 

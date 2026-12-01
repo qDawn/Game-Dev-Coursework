@@ -7,15 +7,15 @@
 [node name="enemy_shooter" unique_id=107408206 instance=ExtResource("1_556hm")]
 script = ExtResource("2_mq5kd")
 
-[node name="halo" type="Sprite2D" parent="." index="1" unique_id=817740564]
+[node name="halo" type="Sprite2D" parent="." index="2" unique_id=817740564]
 visible = false
 texture = ExtResource("3_c02pt")
 
-[node name="attack_cooldown" parent="." index="4" unique_id=1727736153]
+[node name="attack_cooldown" parent="." index="5" unique_id=1727736153]
 wait_time = 2.0
 
-[node name="ability_cooldown" parent="." index="5" unique_id=286294713]
+[node name="ability_cooldown" parent="." index="6" unique_id=286294713]
 wait_time = 12.0
 
-[node name="ability_active" parent="." index="6" unique_id=853278684]
+[node name="ability_active" parent="." index="7" unique_id=853278684]
 wait_time = 8.0
