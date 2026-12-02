@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://7qt3xm7gc1bi"]
+
+[ext_resource type="PackedScene" uid="uid://dhvcl8f06upfi" path="res://enemies/superclasses/enemy.tscn" id="1_hl8r8"]
+[ext_resource type="Script" uid="uid://gds4c3136e5a" path="res://enemies/special/training_dummy.gd" id="2_3xjdp"]
+
+[node name="training_dummy" unique_id=1378295628 instance=ExtResource("1_hl8r8")]
+script = ExtResource("2_3xjdp")
+
+[node name="weapon" parent="." index="12" unique_id=911033185]
+visible = false

@@ -108,7 +108,7 @@ const ENEMIES: Dictionary = {
 	"spike_enemy": {
 		"scene": preload("res://enemies/melee/spike_enemy.tscn"),
 		"title": "Priest ball",
-		"weapon": "Spikes- damages entities that touch it.",
+		"weapon": "Balling- damages entities that touch it.",
 		"ability": "Increases movement speed.",
 		"description": "'For the record', he says, 'I NEVER agreed to participate in this experiment'.\nI just can't understand why the holy lord would want something like this...",
 		"melee": false
@@ -193,7 +193,7 @@ func _spawn_preview(packed: PackedScene) -> void:
 
 ## Drops the previous enemy and anything it left in the room: shots, rocks, pools, beams, summons, damage numbers.
 func _clear_preview() -> void:
-	var keep: Array[String] = ["Camera2D", "dummy", "CanvasLayer", "walls"]
+	var keep: Array[String] = ["Camera2D", "training_dummy", "CanvasLayer", "walls"]
 	for child in get_children():
 		if child.name not in keep:
 			child.queue_free()

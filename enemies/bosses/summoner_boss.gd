@@ -88,15 +88,15 @@ func fire_spiral(delta: float) -> void:
 		fire_clock -= fire_interval
 		for i in range(bullet_arms):
 			var direction: Vector2 = Vector2.from_angle(spiral_angle + i * TAU / bullet_arms)
-			shoot(direction, bullet_speed * difficulty)
+			shoot(direction)
 
-func shoot(direction: Vector2, bullet_speed: float) -> void:
+func shoot(direction: Vector2) -> void:
 	var bullet = BASIC_BULLET.instantiate()
 	bullet.expiry_time = 8
 	bullet.global_position = global_position
 	bullet.direction = direction
 	bullet.damage = bullet_damage
-	bullet.speed = bullet_speed
+	bullet.speed = bullet_speed * difficulty
 	bullet.attacking_group = "ally"
 	bullet.add_to_group("boss_bullet")
 	get_tree().current_scene.add_child(bullet)
