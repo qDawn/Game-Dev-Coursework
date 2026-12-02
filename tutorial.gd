@@ -4,6 +4,7 @@ signal player_moved
 signal player_attacked
 signal player_ability
 signal enemy_died
+signal unpossessable_died
 signal possession
 signal failed_possession
 signal cancel_possession
@@ -41,7 +42,6 @@ var progression_hints: Array[Dictionary] = [{"hint": "Welcome back! Try moving a
 										{"hint": "So, it's time to put it all to the test!", "continuous": true, "fill_scale": 20, "wave_spawn_flag": true},
 										{"hint": "I hope you're ready, protagonist from another world!", "continuous": true, "fill_scale": 20},
 										{"hint": "Try and take all the enemies down!", "step": 9},
-										{"hint": "Bravo! Very well done!", "continuous": true, "fill_scale": 20},
 										{"hint": "There might be hope for this world after all...", "continuous": true, "fill_scale": 20},
 										{"hint": "Feel free to continue practicing here for as long as you need!", "continuous": true, "fill_scale": 20, "free_mode_buttons_flag": true},
 										{"hint": "We have all the time in the world."},
@@ -57,10 +57,10 @@ func _ready() -> void:
 	connect("player_attacked", _on_player_attack)
 	connect("player_ability", _on_player_ability)
 	connect("enemy_died", _on_enemy_died)
+	connect("unpossessable_died", _on_unpossessable_died)
 	connect("possession", _on_possession)
 	connect("failed_possession", _on_failed_possession)
 	connect("cancel_possession", _on_cancel_possession)
-	connect("unpaused", _on_unpaused)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -90,6 +90,10 @@ func _on_next_action_timer_timeout() -> void:
 func transition_to_next_progression():
 	if current_hint.get("step") in [2,6]:
 		spawn_spawner()
+	elif current_hint.get("step") == 9:
+		if PlayerInfo.level == 0:
+			PlayerInfo.level += 1
+		
 	progression = 0
 	progression_level += 1
 	if not current_hint.has("continuous"): 
@@ -133,7 +137,7 @@ func _on_player_ability():
 			progression += 20
 
 func _on_enemy_died():
-	if current_hint.get("step") in [3,7] and $next_action_timer.is_stopped():
+	if current_hint.get("step") == 3 and $next_action_timer.is_stopped():
 		progression = 100
 	elif current_hint.get("step") == 9:
 		if progression == 0:
@@ -141,6 +145,9 @@ func _on_enemy_died():
 		elif progression == 25:
 			activate_spawners()
 		progression += 25
+		
+func _on_unpossessable_died():
+	if current_hint.get("step") == 7: progression = 100
 
 func _on_possession():
 	if current_hint.get("step") in [3,4]:
@@ -157,16 +164,9 @@ func _on_cancel_possession():
 	if current_hint.get("step") == 6:
 		progression = 100
 
-func _on_unpaused():
-	#if current_hint.get("step") == 8:
-		#progression = 100
-	pass
-
 func activate_spawners() -> void:
 	for spawner: EnemySpawner in get_tree().get_nodes_in_group("enemy_spawner"):
 		spawner.emit_signal("spawn")
-
-
 
 func skip_hint() -> void:
 	if current_hint.get("continuous"):

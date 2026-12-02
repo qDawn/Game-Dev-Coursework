@@ -43,6 +43,7 @@ const ENEMY_SPAWNER = preload("uid://dnsjvyo45hrvf")
 const BOSS_EVERY: int = 5
 var intermission_time: float = 3
 var wave_time_limit: float = 45
+
 @export var level: Level
 var current_wave: int = 0
 

@@ -31,6 +31,7 @@ func _on_possession():
 		PlayerInfo.possession_target.immortal = true
 
 func _on_cancel_possession():
-	if 8 < $"..".progression_level and $"..".progression_level <= 12: return
-	super()
-	$"..".emit_signal("cancel_possession")
+	if 8 <= $"..".progression_level and $"..".progression_level <= 12: return
+	if $"../next_action_timer".is_stopped() and $"..".progression_level > 12:
+		super()
+		$"..".emit_signal("cancel_possession")

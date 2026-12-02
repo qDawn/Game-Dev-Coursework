@@ -16,10 +16,12 @@ func _ready() -> void:
 	ability_duration = 2
 	used_ability = true
 
-func _on_take_damage(num: float) -> void:
-	super(num)
-	if state == 'dead':
+func _on_defeat() -> void:
+	if possessable:
 		$'..'.emit_signal("enemy_died")
+	else:
+		$'..'.emit_signal("unpossessable_died")
+	super()
 
 func _on_possession_window_timeout() -> void:
 	$'..'.emit_signal("failed_possession")

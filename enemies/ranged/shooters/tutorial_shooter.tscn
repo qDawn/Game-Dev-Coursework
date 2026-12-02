@@ -6,8 +6,8 @@
 [node name="tutorial_shooter" unique_id=107408206 instance=ExtResource("1_ylj7a")]
 script = ExtResource("2_tlgi2")
 
-[node name="possession_window" parent="." index="7" unique_id=1478351512]
+[node name="possession_window" parent="." index="8" unique_id=1478351512]
 wait_time = 10.0
 
-[node name="decay_timer" parent="." index="8" unique_id=1722401979]
+[node name="decay_timer" parent="." index="9" unique_id=1722401979]
 wait_time = 2.0
