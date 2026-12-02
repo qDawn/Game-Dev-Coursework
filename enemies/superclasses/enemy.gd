@@ -119,8 +119,8 @@ func _on_ability() -> bool:
 
 func _on_take_damage(d: float) -> void:
 	current_health -= d
+	emit_damage_particle()
 	if immortal and current_health <= 0: current_health = 1
-	$damage_particle.restart()
 	if current_health <= 0: 
 		if state == 'alive':
 			PlayerInfo.add_score(score)
@@ -251,6 +251,9 @@ func _on_retarget_cooldown_timeout() -> void:
 			best = d
 			target = t
 			
+func emit_damage_particle() -> void:
+	$DamageParticle.restart()
+	
 func difficulty_scale() -> void:
 	#changes some stats of the enemy to scale with difficulty
 	difficulty = PlayerInfo.difficulty

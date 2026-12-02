@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cnrja4huix528"]
+
+[ext_resource type="PackedScene" uid="uid://dhb54tnq2tis2" path="res://particles/particle.tscn" id="1_wug2q"]
+
+[node name="DamageParticle" unique_id=508475414 instance=ExtResource("1_wug2q")]

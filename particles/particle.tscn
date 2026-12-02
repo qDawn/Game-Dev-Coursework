@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dhb54tnq2tis2"]
+
+[ext_resource type="Texture2D" uid="uid://crlxsrafem6n4" path="res://assets/sprites/projectiles/bullet.png" id="1_x73w7"]
+
+[sub_resource type="Curve" id="Curve_ag6qe"]
+_data = [Vector2(0.02536998, 0.99767447), 0.0, 0.0, 0, 0, Vector2(0.9978859, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_a3iqw"]
+curve = SubResource("Curve_ag6qe")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g75og"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 74.29
+initial_velocity_max = 110.64
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -34.710003
+radial_accel_max = 50.619995
+scale_min = 0.75
+alpha_curve = SubResource("CurveTexture_a3iqw")
+
+[node name="Particle" type="GPUParticles2D" unique_id=508475414]
+emitting = false
+texture = ExtResource("1_x73w7")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_g75og")

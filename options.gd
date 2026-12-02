@@ -17,9 +17,8 @@ func set_controls_option(section : String, key : String, value: Dictionary) -> v
 
 func load_options() -> void:
 	var err = config.load(CONFIG_PATH)
-	if err != OK:	return
-	
-	load_controls()
+	if err == OK:	
+		load_controls()
 	
 func load_controls() -> void:
 	for action in config.get_section_keys("controls"):
