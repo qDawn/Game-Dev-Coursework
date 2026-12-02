@@ -262,4 +262,4 @@ func difficulty_scale() -> void:
 	speed = min(speed * difficulty, 400)
 	
 	# Increased score with difficulty
-	score *= difficulty
+	score = round(difficulty * score)

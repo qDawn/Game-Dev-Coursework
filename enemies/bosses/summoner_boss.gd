@@ -156,9 +156,9 @@ func _begin_round(index: int) -> void:
 func _scaled(count: int) -> int:
 	return maxi(1, roundi(count * difficulty))
 
-func _spawn_minion(scene: PackedScene, position: Vector2) -> void:
+func _spawn_minion(scene: PackedScene, pos: Vector2) -> void:
 	var minion: Node2D = scene.instantiate()
-	minion.global_position = position
+	minion.global_position = pos
 	minion.possessable = minions_possessable
 	PlayerInfo.mark_enemy_seen(minion.scene_file_path.get_file().get_basename())
 	get_parent().add_child(minion)
