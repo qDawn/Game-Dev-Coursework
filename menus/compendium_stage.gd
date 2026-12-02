@@ -41,14 +41,6 @@ const ENEMIES: Dictionary = {
 		"description": "You'd think that after the appearance of the 'Prophesized evil spirit' more people would start visiting her shrine.\nBut alas, it looks like it's going to be another day without any visitors or donations...",
 		"melee": false
 	},
-	"lazer_enemy": {
-		"scene": preload("res://enemies/ranged/lazer_enemy.tscn"),
-		"title": "Lazer",
-		"weapon": "Lazer- aims a beam along its weapon. The beam hits whatever is in that line.",
-		"ability": "",
-		"description": "",
-		"melee": false
-	},
 	"aoe_dot_shooter": {
 		"scene": preload("res://enemies/ranged/aoe_dot_shooter.tscn"),
 		"title": "Holy water peddler",

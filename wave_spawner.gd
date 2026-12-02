@@ -9,7 +9,6 @@ const SPREAD_SHOOTER = preload("uid://4bjlne2f0iwv")
 const SNIPER_SHOOTER = preload("uid://cjii0aebj2eeo")
 const BURST_SHOOTER = preload("uid://cwjgu1eo76ek0")
 const SMITE_SHOOTER = preload("uid://bj6iw06pnx22b")
-const LAZER_ENEMY = preload("uid://cnrhv5s1314sc")
 const AOE_DOT_SHOOTER = preload("uid://cgeglg8plfcut")
 const BOMBER = preload("uid://c2n7pwbombth1")
 
@@ -25,31 +24,26 @@ const HAMMER_ENEMY = preload("uid://cps8a5ofc76u7")
 const REFLECT_ENEMY = preload("uid://cie7la3cjm2ma")
 const SUICIDE_BOMBER = preload("uid://darqnheyb4cf")
 const CLONE_ENEMY = preload("uid://cvwu0iar6767i")
-#const LANCE_ENEMY = preload("uid://bcdpacwxtejuo") removed indefinitely
 
-const enemies: Array[Dictionary] = [{"resource": BASIC_SHOOTER, "weight": 1},
-									{"resource": SPREAD_SHOOTER, "weight": 1},
-									{"resource": SNIPER_SHOOTER, "weight": 1},
-									{"resource": SMITE_SHOOTER, "weight": 1},
-									{"resource": BURST_SHOOTER, "weight": 1},
-									{"resource": KATANA_ENEMY, "weight": 1},
-									{"resource": HAMMER_ENEMY, "weight": 1},
-									{"resource": LAZER_ENEMY, "weight": 1},
-									{"resource": AOE_DOT_SHOOTER, "weight": 1},
-									{"resource": BOMBER, "weight": 1},
-									{"resource": SUICIDE_BOMBER, "weight": 1},
-									{"resource": REFLECT_ENEMY, "weight": 1},
-									{"resource": JUMP_MELEE, "weight": 1},
-									{"resource": SPIKE_ENEMY, "weight": 1},
-									{"resource": BOULDER_ENEMY, "weight": 1},
-									{"resource": CLONE_ENEMY, "weight": 1},
-									{"resource": PALADIN_ENEMY, "weight": 1},
-									{"resource": SUMMONER_ENEMY, "weight": 1}]
+const enemies: Array[Dictionary] = [{"resource": BASIC_SHOOTER, "level": 1},
+									{"resource": SPREAD_SHOOTER, "level": 1},
+									{"resource": SUICIDE_BOMBER, "level": 3},
+									{"resource": SNIPER_SHOOTER, "level": 3},
+									{"resource": BURST_SHOOTER, "level": 5},
+									{"resource": JUMP_MELEE, "level": 5},
+									{"resource": SMITE_SHOOTER, "level": 7},
+									{"resource": KATANA_ENEMY, "level": 7},
+									{"resource": AOE_DOT_SHOOTER, "level": 9},
+									{"resource": BOMBER, "level": 9},
+									{"resource": SUMMONER_ENEMY, "level": 11},
+									{"resource": SPIKE_ENEMY, "level": 11},
+									{"resource": REFLECT_ENEMY, "level": 13},
+									{"resource": BOULDER_ENEMY, "level": 13},
+									{"resource": HAMMER_ENEMY, "level": 15},
+									{"resource": PALADIN_ENEMY, "level": 15},
+									]
 
 const ENEMY_SPAWNER = preload("uid://dnsjvyo45hrvf")
-
-#Restricts certain enemies in earlier waves by limiting the weight an enemy can have
-var max_enemy_weight_wave_ratio : float = 0.3
 
 # Distance from player to enemy
 var min_enemy_spawn_distance : int = 500
@@ -57,18 +51,10 @@ var max_enemy_spawn_distance  : int= 1000
 var rng : RandomNumberGenerator = RandomNumberGenerator.new()
 var boss: bool = false
 
-const WAVES: Array[Dictionary] = [
-	{"enemies": [{"scene": BASIC_SHOOTER, "count": 2}]},
-	{"enemies": [{"scene": SPREAD_SHOOTER, "count": 1}, {"scene": BASIC_SHOOTER, "count": 2}]},
-	{"enemies": [{"scene": BASIC_SHOOTER, "count": 2}, {"scene": JUMP_MELEE, "count": 1}]},
-	{"enemies": [{"scene": BASIC_SHOOTER, "count": 2}, {"scene": SNIPER_SHOOTER, "count": 1}, {"scene": SUICIDE_BOMBER, "count": 1}]},
-]
 const BOSS_EVERY: int = 5
-var first_wave_delay: float = 1
 var intermission_time: float = 5
 var wave_time_limit: float = 45
 var boss_prep_time: float = 5
-var after_boss_time: float = 5
 
 const WAVE_START_LINES: Array[String] = ["THEY ARE COMING", "DO NOT LOOK AWAY", "SOMETHING STIRS IN THE DARK", "THE DARK IS HUNGRY", "NO ONE IS COMING TO HELP", "THEY CAN SMELL YOU"]
 const BOSS_PREP_LINES: Array[Dictionary] = [
@@ -85,6 +71,7 @@ var prep_lines_shown: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	_begin_intermission()
 
 func _process(_delta: float) -> void:
@@ -113,25 +100,32 @@ func _process(_delta: float) -> void:
 func alive_enemy_count() -> int:
 	return get_tree().get_nodes_in_group("enemy").filter(func(e: Enemy): return e.state == "alive" and not e.is_in_group("boss")).size()
 
-##Method for determining what types of enemies to spawn
+## Method for determining what types of enemies to spawn
 func generate_enemies() -> void:
-	var max_weight : int = 3 + int(PlayerInfo.wave/2.0)
-	var total_weight : int = 0
-	while total_weight < max_weight:
+	var max_level : int = PlayerInfo.wave + 2
+	var current_level : int = 0
+	var count: int = 0
+	var available_enemies: Array[Dictionary] = enemies.filter(func(e: Dictionary): return e.get("level") <= PlayerInfo.wave)
+	while current_level < max_level and count <= 5:
 		# gets a random key from enemies
-		var random_enemy: Dictionary = enemies.pick_random()
-		var weight : int = random_enemy["weight"]
-		if weight + total_weight > max_weight: continue
-		total_weight += weight
-		spawn_spawner(random_enemy["resource"])
+		var random_enemy: Dictionary = available_enemies.pick_random()
+		var level : int = random_enemy["level"]
+		if level + current_level <= max_level: 
+			current_level += level
+			spawn_spawner(random_enemy["resource"])
 
-##method for spawning spawners for enemies
+##method for spawning spawner
 func spawn_spawner(enemy_resource : Resource) -> void:
 	var enemy_spawn_ui: EnemySpawner = ENEMY_SPAWNER.instantiate()
 	enemy_spawn_ui.enemy = enemy_resource
 	enemy_spawn_ui.global_position = get_valid_enemy_spawn_position()
 	add_child(enemy_spawn_ui)
-	
+
+##method for spawning enemy
+func spawn_enemy(enemy_resource : Resource) -> void:
+	var enemy: Enemy = enemy_resource.instantiate()
+	enemy.global_position = get_valid_enemy_spawn_position()
+	get_tree().current_scene.call_deferred("add_child",enemy)
 
 ##method for activating spawners
 func activate_spawners() -> void:
@@ -140,20 +134,9 @@ func activate_spawners() -> void:
 
 ##method for getting a valid coord to spawn an enemy
 func get_valid_enemy_spawn_position() -> Vector2:
-	var player_position : Vector2 = get_parent().get_node("Player").global_position
-	var enemy_position :Vector2 = player_position
-	var distance : float = enemy_position.distance_to(player_position)
-	var attempts : int = 0
-	while attempts < 200 and (distance < min_enemy_spawn_distance or distance > max_enemy_spawn_distance or enemy_position.y <= -600 or enemy_position.y >= 640 or enemy_position.x <= -1520 or enemy_position.x >= 1950):
-		attempts += 1
-		enemy_position = player_position
-		enemy_position.x +=  rng.randi_range(0, max_enemy_spawn_distance) - max_enemy_spawn_distance / 2.0
-		enemy_position.y += rng.randi_range(0, max_enemy_spawn_distance) - max_enemy_spawn_distance / 2.0
-		distance = enemy_position.distance_to(player_position)
-
-	if attempts >= 200:
-		return Vector2(240, 40)
-	return enemy_position
+	var spawn_x: float = randf_range(-800,800)
+	var spawn_y: float = randf_range(-768,768)
+	return Vector2(spawn_x,spawn_y)
 	
 func _on_timeout() -> void:
 	match stage:
@@ -189,7 +172,7 @@ func _begin_boss_prep() -> void:
 
 func _spawn_boss() -> void:
 	#spawn a boss
-	spawn_spawner(bosses.pick_random())
+	spawn_enemy(bosses.pick_random())
 	stage = Stage.BOSS
 	stop()
 	$"../cam/ui".show_message("THE BOSS AWAKENS", 3.0, Color.YELLOW)
