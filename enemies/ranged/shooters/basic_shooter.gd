@@ -33,13 +33,7 @@ func _on_take_damage(num: float) -> void:
 	#at less than half hp, use ability.
 	if current_health - num <= max_health*0.5 and $ability_cooldown.is_stopped() and state != "possessed" and not used_ability:
 		_on_ability()
-	if current_health - num <= 0 and not $ability_active.is_stopped():
-		current_health = num + 1
 	super(num)
-
-func _on_decay_timer_timeout() -> void:
-	if $ability_active.is_stopped():
-		super()
 
 func _on_possession() -> void:
 	super()
@@ -51,6 +45,7 @@ func _on_ability() -> bool:
 	used_ability = true
 	speed *= 1.5
 	attack_cooldown /= 1.5
+	immortal = true
 	$halo.visible = true
 	$attack_cooldown.stop()
 	return true
@@ -59,4 +54,5 @@ func _on_ability_active_timeout() -> void:
 	super()
 	speed = base_speed
 	attack_cooldown = base_attack_cooldown
+	immortal = false
 	$halo.visible = false

@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 signal take_damage
+signal cancel_possession
 signal break_possession
 
 const PLAYER_BULLET = preload("uid://3ly6jrkrfrb3")
@@ -14,6 +15,7 @@ var ability_duration: float = 3
 func _ready() -> void:
 	connect("take_damage",_on_take_damage)
 	connect("break_possession",_on_break_possession)
+	connect("cancel_possession", _on_cancel_possession)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -102,7 +104,8 @@ func _on_possession():
 
 func _on_cancel_possession():
 	#delete enemy
-	PlayerInfo.possession_target.queue_free()
+	PlayerInfo.possession_target.immortal = false
+	PlayerInfo.possession_target._on_defeat()
 	#reset the possession target
 	PlayerInfo.possession_target = null
 	#Target is updated for all enemies 

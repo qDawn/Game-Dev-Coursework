@@ -8,9 +8,13 @@ func _ready() -> void:
 		highscore_str += "%s\n" % highscore
 	$highscores_label.text = highscore_str
 	%difficulty_button.select(difficulty_to_index(PlayerInfo.difficulty))
-
-
+	$story_button/Label.text = "Story- %s" % PlayerInfo.level
 	
+	if PlayerInfo.level < 1:
+		$endless_button.hide()
+		$compendium_button.hide()
+		%difficulty_button.hide()
+
 func _on_difficulty_button_item_selected(index: int) -> void:
 	match index:
 		0:
