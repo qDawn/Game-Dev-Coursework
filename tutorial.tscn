@@ -214,9 +214,4 @@ script = ExtResource("5_hu44a")
 wait_time = 2.0
 one_shot = true
 
-[node name="enemy_spawner" type="Timer" parent="." unique_id=1002986074]
-wait_time = 3.0
-one_shot = true
-
 [connection signal="timeout" from="next_action_timer" to="." method="_on_next_action_timer_timeout"]
-[connection signal="timeout" from="enemy_spawner" to="." method="_on_enemy_spawner_timeout"]

@@ -29,7 +29,7 @@ var progression_hints: Array[Dictionary] = [{"hint": "Welcome back! Try moving a
 										{"hint": "Dismounting from a body will instantly reset your ability's cooldown!", "continuous": true, "fill_scale": 20},
 										{"hint": "So, if you ever find yourself cornered with a weak body, you can always ditch it and run!", "continuous": true, "fill_scale": 20},
 										{"hint": "Now, unfortunately, you won't be able to possess all enemies...", "continuous": true, "fill_scale": 20},
-										{"hint": "Certain enemies have received a special blessing.", "continuous": true, "fill_scale": 20},
+										{"hint": "Certain enemies just have a protection too strong! (even I can't do anything about it!)", "continuous": true, "fill_scale": 20},
 										{"hint": "You can quickly tell if an enemy can't be possessed if they have a certain aura.", "continuous": true, "fill_scale": 20},
 										{"hint": "Try take an unpossessable enemy down!", "step": 7},
 										{"hint": "With that being said, if your red health bar at the top goes empty, you will die. (again).", "continuous": true, "fill_scale": 20},
@@ -39,7 +39,7 @@ var progression_hints: Array[Dictionary] = [{"hint": "Welcome back! Try moving a
 										{"hint": "If you ever need a break, you can press Esc to pause!", "continuous": true, "fill_scale": 20},
 										{"hint": "You're doing pretty well for someone who just got transmigrated to another world!", "continuous": true, "fill_scale": 20},
 										{"hint": "So, it's time to put it all to the test!", "continuous": true, "fill_scale": 20, "wave_spawn_flag": true},
-										{"hint": "I hope you're ready, unnamed protagonist from another world!", "continuous": true, "fill_scale": 20},
+										{"hint": "I hope you're ready, protagonist from another world!", "continuous": true, "fill_scale": 20},
 										{"hint": "Try and take all the enemies down!", "step": 9},
 										{"hint": "Bravo! Very well done!", "continuous": true, "fill_scale": 20},
 										{"hint": "There might be hope for this world after all...", "continuous": true, "fill_scale": 20},
@@ -75,7 +75,11 @@ func _on_next_action_timer_timeout() -> void:
 	if progression_level < progression_hints.size():
 		current_hint = progression_hints[progression_level]
 		$cam/ui.emit_signal("hint_change", current_hint.get("hint"))
-		if current_hint.get("step") in [3,7,9]: activate_spawners()
+		if current_hint.get("step") in [3,7,9]: 
+			if get_tree().get_nodes_in_group("enemy_spawner"):
+				activate_spawners()
+			else:
+				spawn_enemy()
 		
 		if current_hint.get("wave_spawn_flag"): for i in range(2): spawn_spawner()
 		
@@ -131,7 +135,6 @@ func _on_player_ability():
 func _on_enemy_died():
 	if current_hint.get("step") in [3,7] and $next_action_timer.is_stopped():
 		progression = 100
-		$enemy_spawner.stop()
 	elif current_hint.get("step") == 9:
 		if progression == 0:
 			for i in range(2): spawn_spawner()
@@ -142,7 +145,6 @@ func _on_enemy_died():
 func _on_possession():
 	if current_hint.get("step") in [3,4]:
 		progression = 100
-		$enemy_spawner.stop()
 
 func _on_failed_possession():
 	if current_hint.get("step") == 4:
