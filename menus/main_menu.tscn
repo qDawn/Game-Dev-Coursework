@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://doqk6dy0lp622" path="res://assets/sprites/ui/settings_button_selected.png" id="6_pwbes"]
 [ext_resource type="Texture2D" uid="uid://dmbo5v4pcxa05" path="res://assets/sprites/ui/exit_button.png" id="7_hswy5"]
 [ext_resource type="Texture2D" uid="uid://dlmcpo27jstpn" path="res://assets/sprites/ui/exit_button_selected.png" id="8_vmd75"]
+[ext_resource type="Texture2D" uid="uid://cn5cvikccy0a7" path="res://assets/sprites/ui/enemy_almanac.png" id="9_caclp"]
+[ext_resource type="Texture2D" uid="uid://c0b0y1ej276ab" path="res://assets/sprites/ui/enemy_almanac_selected.png" id="10_nc6jr"]
 
 [node name="MainMenu" type="Control" unique_id=60041413]
 layout_mode = 3
@@ -22,45 +24,6 @@ script = ExtResource("1_8gy84")
 
 [node name="bg" type="Sprite2D" parent="." unique_id=210469123]
 texture = ExtResource("2_ij7vn")
-
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=220959293]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1240938139]
-layout_mode = 2
-
-[node name="compendium_button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=669757403]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Enemy Compendium"
-
-[node name="credit_button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1120412575]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Credits"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1306699148]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=908571052]
-layout_mode = 2
-text = "Difficulty"
-
-[node name="difficulty_button" type="OptionButton" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1769100455]
-unique_name_in_owner = true
-layout_mode = 2
-item_count = 3
-popup/item_0/text = "Easy"
-popup/item_0/id = 0
-popup/item_1/text = "Normal"
-popup/item_1/id = 1
-popup/item_2/text = "Hard"
-popup/item_2/id = 2
 
 [node name="highscores_label" type="Label" parent="." unique_id=1290565086]
 layout_mode = 0
@@ -78,9 +41,9 @@ horizontal_alignment = 1
 [node name="story_button" type="TextureButton" parent="." unique_id=1963141193]
 layout_mode = 0
 offset_left = 40.0
-offset_top = -211.0
+offset_top = -208.0
 offset_right = 360.0
-offset_bottom = -161.0
+offset_bottom = -158.0
 texture_normal = ExtResource("3_rqbgu")
 texture_hover = ExtResource("4_oblsv")
 
@@ -97,9 +60,9 @@ text = "Story"
 [node name="endless_button" type="TextureButton" parent="." unique_id=456671019]
 layout_mode = 0
 offset_left = 40.0
-offset_top = -160.0
+offset_top = -152.0
 offset_right = 360.0
-offset_bottom = -110.0
+offset_bottom = -102.0
 texture_normal = ExtResource("3_rqbgu")
 texture_hover = ExtResource("4_oblsv")
 
@@ -112,6 +75,25 @@ offset_bottom = 43.0
 theme_override_colors/font_color = Color(1, 0.5529412, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Endless"
+
+[node name="credits_button" type="TextureButton" parent="." unique_id=490678726]
+layout_mode = 0
+offset_left = 40.0
+offset_top = -96.0
+offset_right = 360.0
+offset_bottom = -46.0
+texture_normal = ExtResource("3_rqbgu")
+texture_hover = ExtResource("4_oblsv")
+
+[node name="Label" type="Label" parent="credits_button" unique_id=471059145]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 168.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(1, 0.5529412, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Credits"
 
 [node name="settings_button" type="TextureButton" parent="." unique_id=713196321]
 layout_mode = 0
@@ -131,10 +113,42 @@ offset_bottom = 340.0
 texture_normal = ExtResource("7_hswy5")
 texture_hover = ExtResource("8_vmd75")
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/compendium_button" to="." method="_on_compendium_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/credit_button" to="." method="_on_credit_button_pressed"]
-[connection signal="item_selected" from="CenterContainer/VBoxContainer/HBoxContainer/difficulty_button" to="." method="_on_difficulty_button_item_selected"]
+[node name="compendium_button" type="TextureButton" parent="." unique_id=1535177447]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 8.0
+offset_right = 578.0
+offset_bottom = 328.0
+texture_normal = ExtResource("9_caclp")
+texture_hover = ExtResource("10_nc6jr")
+
+[node name="difficulty_button" type="OptionButton" parent="." unique_id=1769100455]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 144.0
+offset_top = -248.0
+offset_right = 243.0
+offset_bottom = -217.0
+item_count = 3
+popup/item_0/text = "Easy"
+popup/item_0/id = 0
+popup/item_1/text = "Normal"
+popup/item_1/id = 1
+popup/item_2/text = "Hard"
+popup/item_2/id = 2
+
+[node name="Label" type="Label" parent="difficulty_button" unique_id=908571052]
+layout_mode = 0
+offset_left = 17.5
+offset_top = -26.0
+offset_right = 87.5
+offset_bottom = -3.0
+text = "Difficulty"
+
 [connection signal="pressed" from="story_button" to="." method="_on_story_button_pressed"]
 [connection signal="pressed" from="endless_button" to="." method="_on_endless_button_pressed"]
+[connection signal="pressed" from="credits_button" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="settings_button" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="exit_button" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="compendium_button" to="." method="_on_compendium_button_pressed"]
+[connection signal="item_selected" from="difficulty_button" to="." method="_on_difficulty_button_item_selected"]
