@@ -32,10 +32,11 @@ func _on_body_entered(body: Node2D) -> void:
 		if !body.is_in_group("player"):
 			for effect in effects: 
 				body.emit_signal("take_effect", effect, effects[effect])
-		body.emit_signal('take_damage',damage)
 		pierce_count += 1
 		if pierce_count == piercing:
 			_on_expiry_timer_timeout()
+		body.emit_signal('take_damage',damage)
+		body.on_hit_particle(global_position)
 	elif not body.is_in_group("enemy") and not body.is_in_group("ally"):
 		_on_expiry_timer_timeout()
 

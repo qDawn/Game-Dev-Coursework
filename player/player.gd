@@ -146,3 +146,6 @@ func get_ability_cooldown() -> float:
 	elif not $ability_cooldown.is_stopped():
 		return 1-$ability_cooldown.time_left/$ability_cooldown.wait_time
 	return 1
+
+func on_hit_particle(pos :Vector2) -> void:
+	pass

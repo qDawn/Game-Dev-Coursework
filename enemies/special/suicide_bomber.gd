@@ -71,6 +71,12 @@ func _spawn_blast_effect() -> void:
 	var tween_fade: Tween = flash.create_tween()
 	tween_fade.tween_property(flash, "modulate:a", 0.0, 0.3)
 	tween_fade.tween_callback(flash.queue_free)
+	
+	# explosion particles
+	var explosion_particle : GPUParticles2D = preload("uid://r8tbki02yhy").instantiate()
+	explosion_particle.global_position = global_position
+	explosion_particle.restart()
+	get_tree().current_scene.add_child(explosion_particle)
 
 func _on_natural_timer_timeout() -> void:
 	emit_signal("take_damage",self.max_health*0.1)

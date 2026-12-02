@@ -49,6 +49,8 @@ var aim_speed : float = 5
 #whether the enemy is currently moving weapon to aim
 var target: CharacterBody2D
 
+#Particle effect when enemy is hit
+var hit_particle = preload("uid://dhb54tnq2tis2")
 
 func _ready() -> void:
 	connect("attack",_on_attack)
@@ -119,7 +121,6 @@ func _on_ability() -> bool:
 
 func _on_take_damage(d: float) -> void:
 	current_health -= d
-	emit_damage_particle()
 	if immortal and current_health <= 0: current_health = 1
 	if current_health <= 0: _on_defeat()
 	#damage indication
@@ -225,9 +226,13 @@ func _on_retarget_cooldown_timeout() -> void:
 		if d < best:
 			best = d
 			target = t
-			
-func emit_damage_particle() -> void:
-	$DamageParticle.restart()
+
+# Spawns a particle when the enemy is hit. Default to blood	
+func on_hit_particle(pos : Vector2) -> void:
+	var particle : GPUParticles2D = hit_particle.instantiate()
+	particle.global_position = pos
+	particle.restart()
+	get_tree().current_scene.add_child(particle)
 	
 func difficulty_scale() -> void:
 	#changes some stats of the enemy to scale with difficulty

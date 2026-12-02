@@ -35,7 +35,7 @@ func _ready() -> void:
 	attack_range = 0
 	$weapon.hide()
 	sprite_base_scale = $sprite.scale
-
+	hit_particle = preload("uid://2xaovhhue8xj")
 
 	collision_mask = 0
 	set_collision_mask_value(8, true)
@@ -135,3 +135,4 @@ func _on_take_damage(d: float) -> void:
 	if state == 'possessed' and d < max_health:
 		d *= 1.0 - (ability_armour if ability_active() else armour)
 	super(d)
+	

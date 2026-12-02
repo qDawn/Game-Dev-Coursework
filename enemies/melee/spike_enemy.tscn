@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dhvcl8f06upfi" path="res://enemies/superclasses/enemy.tscn" id="1_2quno"]
 [ext_resource type="Script" uid="uid://c1xkqaw6uj8j0" path="res://enemies/melee/spike_enemy.gd" id="2_jxsrh"]
 [ext_resource type="Texture2D" uid="uid://uaglk8k8a3f4" path="res://assets/sprites/enemies/ball.png" id="3_xfsss"]
+[ext_resource type="PackedScene" uid="uid://2xaovhhue8xj" path="res://particles/spark_particle.tscn" id="4_4op5k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xfsss"]
 radius = 78.10249
@@ -11,12 +12,17 @@ radius = 78.10249
 collision_mask = 129
 script = ExtResource("2_jxsrh")
 
-[node name="sprite" parent="." index="0" unique_id=1078032425]
+[node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_xfsss")
 
-[node name="collision_shape" parent="." index="2" unique_id=1561700062]
+[node name="collision_shape" parent="." index="3" unique_id=1561700062]
 position = Vector2(0, 0)
 shape = SubResource("CircleShape2D_xfsss")
 
-[node name="weapon" parent="." index="11" unique_id=911033185]
+[node name="weapon" parent="." index="12" unique_id=911033185]
 visible = false
+
+[node name="SparkParticle" parent="." index="14" unique_id=508475414 instance=ExtResource("4_4op5k")]
+top_level = true
+emitting = false
+one_shot = true
