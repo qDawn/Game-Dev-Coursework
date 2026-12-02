@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://ctph0yn4fj6pl"]
 
 [ext_resource type="Script" uid="uid://dfbearck3fn7g" path="res://menus/main_menu.gd" id="1_8gy84"]
+[ext_resource type="Texture2D" uid="uid://osc2o711xlxd" path="res://assets/sprites/ui/main_menu.png" id="2_ij7vn"]
+[ext_resource type="Texture2D" uid="uid://dyt6v7wx8y8vi" path="res://assets/sprites/ui/main_menu_button.png" id="3_rqbgu"]
+[ext_resource type="Texture2D" uid="uid://b2xge0aqy32kj" path="res://assets/sprites/ui/main_menu_button_selected.png" id="4_oblsv"]
+[ext_resource type="Texture2D" uid="uid://jbio875wcw5v" path="res://assets/sprites/ui/settings_button.png" id="5_a63lr"]
+[ext_resource type="Texture2D" uid="uid://doqk6dy0lp622" path="res://assets/sprites/ui/settings_button_selected.png" id="6_pwbes"]
+[ext_resource type="Texture2D" uid="uid://dmbo5v4pcxa05" path="res://assets/sprites/ui/exit_button.png" id="7_hswy5"]
+[ext_resource type="Texture2D" uid="uid://dlmcpo27jstpn" path="res://assets/sprites/ui/exit_button_selected.png" id="8_vmd75"]
 
 [node name="MainMenu" type="Control" unique_id=60041413]
 layout_mode = 3
@@ -13,6 +20,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8gy84")
 
+[node name="bg" type="Sprite2D" parent="." unique_id=210469123]
+texture = ExtResource("2_ij7vn")
+
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=220959293]
 layout_mode = 1
 anchors_preset = 15
@@ -24,22 +34,6 @@ grow_vertical = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1240938139]
 layout_mode = 2
 
-[node name="title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1800637500]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Possession"
-horizontal_alignment = 1
-
-[node name="play_button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1396337844]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Play"
-
-[node name="tutorial_button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=905906604]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Tutorial"
-
 [node name="compendium_button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=669757403]
 unique_name_in_owner = true
 layout_mode = 2
@@ -49,16 +43,6 @@ text = "Enemy Compendium"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Credits"
-
-[node name="option_button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=650210298]
-layout_mode = 2
-text = "Option"
-
-[node name="quit_button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=917593728]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Quit
-"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1306699148]
 layout_mode = 2
@@ -91,10 +75,66 @@ horizontal_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2083926560]
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/play_button" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/tutorial_button" to="." method="_on_tutorial_button_pressed"]
+[node name="story_button" type="TextureButton" parent="." unique_id=1963141193]
+layout_mode = 0
+offset_left = 40.0
+offset_top = -211.0
+offset_right = 360.0
+offset_bottom = -161.0
+texture_normal = ExtResource("3_rqbgu")
+texture_hover = ExtResource("4_oblsv")
+
+[node name="Label" type="Label" parent="story_button" unique_id=2051174301]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 168.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(1, 0.5529412, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Story"
+
+[node name="endless_button" type="TextureButton" parent="." unique_id=456671019]
+layout_mode = 0
+offset_left = 40.0
+offset_top = -160.0
+offset_right = 360.0
+offset_bottom = -110.0
+texture_normal = ExtResource("3_rqbgu")
+texture_hover = ExtResource("4_oblsv")
+
+[node name="Label" type="Label" parent="endless_button" unique_id=783238333]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 168.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(1, 0.5529412, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Endless"
+
+[node name="settings_button" type="TextureButton" parent="." unique_id=713196321]
+layout_mode = 0
+offset_left = -576.0
+offset_top = -176.0
+offset_right = -116.0
+offset_bottom = 224.0
+texture_normal = ExtResource("5_a63lr")
+texture_hover = ExtResource("6_pwbes")
+
+[node name="exit_button" type="TextureButton" parent="." unique_id=1939463031]
+layout_mode = 0
+offset_left = -576.0
+offset_top = 240.0
+offset_right = -326.0
+offset_bottom = 340.0
+texture_normal = ExtResource("7_hswy5")
+texture_hover = ExtResource("8_vmd75")
+
 [connection signal="pressed" from="CenterContainer/VBoxContainer/compendium_button" to="." method="_on_compendium_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/credit_button" to="." method="_on_credit_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/option_button" to="." method="_on_option_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/quit_button" to="." method="_on_quit_button_pressed"]
 [connection signal="item_selected" from="CenterContainer/VBoxContainer/HBoxContainer/difficulty_button" to="." method="_on_difficulty_button_item_selected"]
+[connection signal="pressed" from="story_button" to="." method="_on_story_button_pressed"]
+[connection signal="pressed" from="endless_button" to="." method="_on_endless_button_pressed"]
+[connection signal="pressed" from="settings_button" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="exit_button" to="." method="_on_exit_button_pressed"]

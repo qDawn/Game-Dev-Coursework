@@ -13,7 +13,7 @@ const JUMP_MELEE = preload("res://enemies/melee/jump_melee.tscn")
 var minion_types: Array[Resource] = [SUMMONER_ENEMY, KATANA_ENEMY, SPIKE_ENEMY, BURST_SHOOTER, SUICIDE_BOMBER, JUMP_MELEE]
 
 var bullet_arms: int = 2
-var fire_interval: float = 0.2
+var fire_interval: float = 0.5
 var turn_speed: float = 1.2
 var bullet_speed: float = 200
 var bullet_damage: float = 10
@@ -33,8 +33,7 @@ func _ready() -> void:
 	attack_range = 0
 	damage = 0
 	difficulty = PlayerInfo.difficulty
-	#max_health = 450 * difficulty
-	max_health = 100 * difficulty
+	max_health = 300 * difficulty
 	
 	current_health = max_health
 	score = 2000

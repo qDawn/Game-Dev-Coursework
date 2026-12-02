@@ -9,25 +9,12 @@ func _ready() -> void:
 	$highscores_label.text = highscore_str
 	%difficulty_button.select(difficulty_to_index(PlayerInfo.difficulty))
 
-func _on_play_button_pressed() -> void:
-	PlayerInfo.start_new_run()
-	Options.load_options()
-	get_tree().change_scene_to_file("res://game.tscn")
-
 func _on_credit_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://menus/credit_menu.tscn")
-
-func _on_option_button_pressed() -> void:
-	pass
-func _on_quit_button_pressed() -> void:
-	get_tree().quit()
 
 func _on_compendium_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://menus/compendium_stage.tscn")
 	
-func _on_tutorial_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://tutorial.tscn")
-
 func _on_difficulty_button_item_selected(index: int) -> void:
 	match index:
 		0:
@@ -47,3 +34,18 @@ func difficulty_to_index(difficulty : float) -> int:
 		1.25:
 			return 2
 	return -1
+
+
+func _on_settings_button_pressed() -> void:
+	pass # Replace with function body.
+
+func _on_story_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://tutorial.tscn")
+
+func _on_endless_button_pressed() -> void:
+	PlayerInfo.start_new_run()
+	Options.load_options()
+	get_tree().change_scene_to_file("res://game.tscn")
+
+func _on_exit_button_pressed() -> void:
+	get_tree().quit()
