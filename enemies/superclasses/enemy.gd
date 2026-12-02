@@ -121,33 +121,12 @@ func _on_take_damage(d: float) -> void:
 	current_health -= d
 	emit_damage_particle()
 	if immortal and current_health <= 0: current_health = 1
-	if current_health <= 0: 
-		if state == 'alive':
-			PlayerInfo.add_score(score)
-			if not possessable: queue_free()
-			state = 'dead'
-			$possession_window.start()
-			#set up and show the corpse timer bar
-			$corpse_timer.max_value = $possession_window.wait_time
-			$corpse_timer.value = $possession_window.wait_time
-			$corpse_timer.show()
-			set_collision_layer_value(1,false)
-			set_collision_layer_value(2,true)
-			$sprite.self_modulate = Color(1,1,1,0.5)
-		elif state == 'possessed':
-			#  Target is updated for all enemies 
-			for enemy : Enemy in get_tree().get_nodes_in_group("enemy"):
-				enemy._on_retarget_cooldown_timeout()
-			#send signal to player that the possessed vessel has died.	
-			get_tree().get_first_node_in_group('player').emit_signal('break_possession')
-			queue_free()
-			
+	if current_health <= 0: _on_defeat()
 	#damage indication
 	if not state == "dead":
 		var tween_damage: Tween = get_tree().create_tween()
 		tween_damage.tween_property($sprite,"self_modulate",Color(1,0,0),0.1)
 		tween_damage.tween_property($sprite,"self_modulate",Color(1,1,1),0.1)
-	
 	var damage_ui: Label = preload("res://ui/damage_ui.tscn").instantiate()
 	damage_ui.text = str(d)
 	damage_ui.global_position = Vector2(global_position.x+20,global_position.y-20)
@@ -205,10 +184,7 @@ func _on_decay_timer_timeout() -> void:
 	#lose 5% health 
 	current_health -= int(max_health*0.05)
 	if immortal and current_health <= 0: current_health = 1
-	if current_health <= 0: 
-		#send signal to player that the possessed vessel has died.
-		get_tree().get_first_node_in_group('player').emit_signal('break_possession')
-		queue_free()
+	if current_health <= 0: _on_defeat()
 
 func _on_effect_timer_timeout() -> void:
 	for effect in effects:
@@ -238,7 +214,6 @@ func get_ability_cooldown() -> float:
 		return 1-$ability_cooldown.time_left/$ability_cooldown.wait_time
 	return 1
 
-
 func _on_retarget_cooldown_timeout() -> void:
 	var target_group: String = 'ally'
 	if is_in_group('ally'): target_group = 'enemy'
@@ -266,3 +241,24 @@ func difficulty_scale() -> void:
 	
 	# Increased score with difficulty
 	score = round(difficulty * score)
+
+func _on_defeat() -> void:
+	if not possessable: queue_free()
+	elif state == 'alive':
+		PlayerInfo.add_score(score)
+		state = 'dead'
+		$possession_window.start()
+		#set up and show the corpse timer bar
+		$corpse_timer.max_value = $possession_window.wait_time
+		$corpse_timer.value = $possession_window.wait_time
+		$corpse_timer.show()
+		set_collision_layer_value(1,false)
+		set_collision_layer_value(2,true)
+		$sprite.self_modulate = Color(1,1,1,0.5)
+	elif state == 'possessed':
+		#  Target is updated for all enemies 
+		for enemy : Enemy in get_tree().get_nodes_in_group("enemy"):
+			enemy._on_retarget_cooldown_timeout()
+		#send signal to player that the possessed vessel has died.	
+		get_tree().get_first_node_in_group('player').emit_signal('break_possession')
+		queue_free()

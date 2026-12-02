@@ -3,17 +3,23 @@
 [ext_resource type="PackedScene" uid="uid://dhvcl8f06upfi" path="res://enemies/superclasses/enemy.tscn" id="1_sqtb1"]
 [ext_resource type="Script" uid="uid://bwvihpp3hn2pa" path="res://enemies/bosses/summoner_boss.gd" id="2_brsc6"]
 [ext_resource type="Texture2D" uid="uid://drxyy6tjaajs" path="res://assets/sprites/enemies/summoner_boss.png" id="3_brsc6"]
+[ext_resource type="Texture2D" uid="uid://i1ywnqje7llw" path="res://assets/sprites/ui/summoner_boss_shield.png" id="4_aw6pg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aw6pg"]
 size = Vector2(40, 144)
 
-[node name="summoner_boss" unique_id=1378295628 instance=ExtResource("1_sqtb1")]
+[node name="summoner_boss" unique_id=1378295628 groups=["boss"] instance=ExtResource("1_sqtb1")]
 script = ExtResource("2_brsc6")
 
-[node name="sprite" parent="." index="0" unique_id=1078032425]
+[node name="sprite" parent="." index="1" unique_id=1078032425]
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("3_brsc6")
 
-[node name="collision_shape" parent="." index="2" unique_id=1561700062]
+[node name="collision_shape" parent="." index="3" unique_id=1561700062]
 position = Vector2(-4, 24)
 shape = SubResource("RectangleShape2D_aw6pg")
+
+[node name="shield_spr" type="Sprite2D" parent="." index="15" unique_id=1639129760]
+visible = false
+scale = Vector2(0.5, 0.6)
+texture = ExtResource("4_aw6pg")

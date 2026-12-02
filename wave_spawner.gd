@@ -85,7 +85,9 @@ var prep_lines_shown: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_begin_intermission()
+	spawn_spawner(preload("res://enemies/bosses/summoner_boss.tscn"))
+	activate_spawners()
+	#_begin_intermission()
 
 func _process(_delta: float) -> void:
 	match stage:
@@ -123,15 +125,20 @@ func generate_enemies() -> void:
 		var weight : int = random_enemy["weight"]
 		if weight + total_weight > max_weight: continue
 		total_weight += weight
-		spawn_enemy(random_enemy["resource"])
-		
+		spawn_spawner(random_enemy["resource"])
 
-#method for spawning enemies
-func spawn_enemy(enemy_resource : Resource) -> void:
+##method for spawning spawners for enemies
+func spawn_spawner(enemy_resource : Resource) -> void:
 	var enemy_spawn_ui: EnemySpawner = ENEMY_SPAWNER.instantiate()
 	enemy_spawn_ui.enemy = enemy_resource
 	enemy_spawn_ui.global_position = get_valid_enemy_spawn_position()
 	add_child(enemy_spawn_ui)
+	
+
+##method for activating spawners
+func activate_spawners() -> void:
+	for spawner: EnemySpawner in get_tree().get_nodes_in_group("enemy_spawner"):
+		spawner.emit_signal("spawn")
 
 ##method for getting a valid coord to spawn an enemy
 func get_valid_enemy_spawn_position() -> Vector2:
@@ -162,7 +169,7 @@ func _begin_intermission() -> void:
 	start(intermission_time)
 
 func _start_wave() -> void:
-	for spawner: EnemySpawner in get_tree().get_nodes_in_group("enemy_spawner"): spawner.emit_signal("spawn")
+	activate_spawners()
 	stage = Stage.ACTIVE
 	start(wave_time_limit)
 	$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
@@ -184,7 +191,7 @@ func _begin_boss_prep() -> void:
 
 func _spawn_boss() -> void:
 	#spawn a boss
-	spawn_enemy(bosses.pick_random())
+	spawn_spawner(bosses.pick_random())
 	stage = Stage.BOSS
 	stop()
 	$"../cam/ui".show_message("THE BOSS AWAKENS", 3.0, Color.YELLOW)
