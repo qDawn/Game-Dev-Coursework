@@ -2,7 +2,6 @@ extends Timer
 
 #bosses
 const bosses: Array[Resource] = [preload("res://enemies/bosses/summoner_boss.tscn"), preload("uid://wkxmxu5x27w3"), preload("uid://cpl57oxxurp1r")]
-
 #ranged
 const BASIC_SHOOTER = preload("uid://bno1bbsktwtt8")
 const SPREAD_SHOOTER = preload("uid://4bjlne2f0iwv")
@@ -23,36 +22,33 @@ const CLONE_ENEMY = preload("uid://cvwu0iar6767i")
 const PALADIN_ENEMY = preload("uid://dkfo4df0de0hj")
 const SPIKE_ENEMY = preload("uid://d2mkh4wjcesqf")
 
-const enemies: Array[Dictionary] = [{"resource": BASIC_SHOOTER, "level": 1},
-									{"resource": SPREAD_SHOOTER, "level": 1},
-									{"resource": SUICIDE_BOMBER, "level": 3},
-									{"resource": SNIPER_SHOOTER, "level": 3},
-									{"resource": BURST_SHOOTER, "level": 5},
-									{"resource": JUMP_MELEE, "level": 5},
-									{"resource": SMITE_SHOOTER, "level": 7},
-									{"resource": KATANA_ENEMY, "level": 7},
-									{"resource": AOE_DOT_SHOOTER, "level": 9},
-									{"resource": BOMBER, "level": 9},
-									{"resource": SUMMONER_ENEMY, "level": 11},
-									{"resource": SPIKE_ENEMY, "level": 11},
-									{"resource": REFLECT_ENEMY, "level": 13},
-									{"resource": BOULDER_ENEMY, "level": 13},
-									{"resource": HAMMER_ENEMY, "level": 15},
-									{"resource": PALADIN_ENEMY, "level": 15},
+const enemies: Array[Dictionary] = [{"resource": BASIC_SHOOTER, "level_appearance": 1},
+									{"resource": SPREAD_SHOOTER, "level_appearance": 1},
+									{"resource": SUICIDE_BOMBER, "level_appearance": 3},
+									{"resource": SNIPER_SHOOTER, "level_appearance": 3},
+									{"resource": BURST_SHOOTER, "level_appearance": 5},
+									{"resource": JUMP_MELEE, "level_appearance": 5},
+									{"resource": SMITE_SHOOTER, "level_appearance": 7},
+									{"resource": KATANA_ENEMY, "level_appearance": 7},
+									{"resource": AOE_DOT_SHOOTER, "level_appearance": 9},
+									{"resource": BOMBER, "level_appearance": 9},
+									{"resource": SUMMONER_ENEMY, "level_appearance": 11},
+									{"resource": SPIKE_ENEMY, "level_appearance": 11},
+									{"resource": REFLECT_ENEMY, "level_appearance": 13},
+									{"resource": BOULDER_ENEMY, "level_appearance": 13},
+									{"resource": HAMMER_ENEMY, "level_appearance": 15},
+									{"resource": PALADIN_ENEMY, "level_appearance": 15},
 									]
 const ENEMY_SPAWNER = preload("uid://dnsjvyo45hrvf")
-
 const BOSS_EVERY: int = 5
-var intermission_time: float = 5
+var intermission_time: float = 3
 var wave_time_limit: float = 45
-var boss_prep_time: float = 5
-
-const WAVE_START_LINES: Array[String] = []
+@export var level: Level
+var current_wave: int = 0
 
 enum Stage {INTERMISSION, ACTIVE, BOSS}
 var stage: Stage = Stage.INTERMISSION
 var status_text: String = ""
-var prep_lines_shown: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -81,16 +77,16 @@ func alive_enemy_count() -> int:
 
 ## Method for determining what types of enemies to spawn
 func generate_enemies() -> void:
-	var max_level : int = PlayerInfo.wave + 2
-	var current_level : int = 0
+	var max_level_appearance : int = PlayerInfo.wave + 2
+	var current_level_appearance : int = 0
 	var count: int = 0
-	var available_enemies: Array[Dictionary] = enemies.filter(func(e: Dictionary): return e.get("level") <= PlayerInfo.wave)
-	while current_level < max_level and count <= 5:
+	var available_enemies: Array[Dictionary] = enemies.filter(func(e: Dictionary): return e.get("level_appearance") <= PlayerInfo.wave)
+	while current_level_appearance < max_level_appearance and count <= 5:
 		# gets a random key from enemies
 		var random_enemy: Dictionary = available_enemies.pick_random()
-		var level : int = random_enemy["level"]
-		if level + current_level <= max_level: 
-			current_level += level
+		var level_appearance : int = random_enemy["level_appearance"]
+		if level_appearance + current_level_appearance <= max_level_appearance: 
+			current_level_appearance += level_appearance
 			spawn_spawner(random_enemy["resource"])
 
 ## Method for spawning spawner

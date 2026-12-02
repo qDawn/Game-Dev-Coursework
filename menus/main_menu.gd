@@ -35,7 +35,9 @@ func _on_settings_button_pressed() -> void:
 	pass # Replace with function body.
 
 func _on_story_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://tutorial.tscn")
+	if PlayerInfo.level == 0:
+		get_tree().change_scene_to_file("res://tutorial.tscn")
+	
 
 func _on_endless_button_pressed() -> void:
 	PlayerInfo.start_new_run()

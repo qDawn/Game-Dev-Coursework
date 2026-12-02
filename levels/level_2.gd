@@ -7,4 +7,5 @@ func _ready() -> void:
 	waves = [{"enemies": [{"enemy": BASIC_SHOOTER, "count": 2}]},
 			{"enemies": [{"enemy": BASIC_SHOOTER, "count": 1}, {"enemy": SPREAD_SHOOTER, "count": 1}]},
 			{"enemies": [{"enemy": BASIC_SHOOTER, "count": 2}]},
+			{"enemies": [{"enemy": BASIC_SHOOTER, "count": 2}, {"enemy": SPREAD_SHOOTER, "count": 1}]},
 			]
