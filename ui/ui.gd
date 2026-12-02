@@ -19,10 +19,10 @@ var message_tween: Tween
 
 func _ready() -> void:
 	add_to_group("hud")
-	connect("health_changed",_on_health_changed)
-	connect("possession_health_changed", _on_possession_health_changed)
-	connect("score_changed",_on_score_changed)
-	connect("ability_changed",_on_ability_changed)
+	connect("health_changed",on_health_changed)
+	connect("possession_health_changed", on_possession_health_changed)
+	connect("score_changed",on_score_changed)
+	connect("ability_changed",on_ability_changed)
 	emit_signal("health_changed")
 	emit_signal("score_changed")
 
@@ -32,12 +32,12 @@ func _process(_delta: float) -> void:
 	#possession health ui
 	if PlayerInfo.possession_target:
 		$possession_health_bar.visible = true
-		_on_possession_health_changed()
+		on_possession_health_changed()
 	else: $possession_health_bar.visible = false
 		
 	#ability ui
-	if not PlayerInfo.possession_target: _on_ability_changed($"../../Player".get_ability_cooldown())
-	else: _on_ability_changed(PlayerInfo.possession_target.get_ability_cooldown())
+	if not PlayerInfo.possession_target: on_ability_changed($"../../Player".get_ability_cooldown())
+	else: on_ability_changed(PlayerInfo.possession_target.get_ability_cooldown())
 	
 	if PlayerInfo.possession_locked and Input.is_action_just_pressed("possess"):
 		show_message("POSSESSION SEALED", 1.5, Color.RED)
@@ -73,7 +73,7 @@ func _update_boss_extras(boss: Enemy) -> void:
 	var shielded: bool = boss.get("invulnerable") == true
 	boss_health_bar.tint_progress = Color(0.45, 0.65, 1.0) if shielded else Color(1, 1, 1)
 
-## method to display a message for a duration
+## method to display a message for a duration in the given colour
 func show_message(message: String, duration: float = 3.0, colour: Color = Color.WHITE) -> void:
 	message_label.text = message
 	message_label.modulate = colour
@@ -93,20 +93,20 @@ func flash_vignette(colour: Color = Color.YELLOW) -> void:
 	vignette_tween.tween_property(vignette, "self_modulate:a", 1.0, 0.5)
 	vignette_tween.tween_property(vignette, "self_modulate:a", 0.0, 0.3)
 
-##method to adjust the health ui
-func _on_health_changed() -> void:
+## method to adjust the health ui
+func on_health_changed() -> void:
 	player_health_bar.value = player_health_bar.max_value * (PlayerInfo.current_health / PlayerInfo.max_health)
 
-##method to adjust the possession health ui
-func _on_possession_health_changed() -> void:
+## method to adjust the possession health ui
+func on_possession_health_changed() -> void:
 	var target: Enemy = PlayerInfo.possession_target
 	if target:
 		possession_health_bar.value = possession_health_bar.max_value * (target.current_health/target.max_health)
 
 ## method to adjust the score ui
-func _on_score_changed() -> void:
+func on_score_changed() -> void:
 	score_label.text = "Score  %d" % PlayerInfo.score
 
 ## method to adjust the ability ui
-func _on_ability_changed(fill_fraction: float) -> void:
+func on_ability_changed(fill_fraction: float) -> void:
 	$ability_bar.value = fill_fraction*100

@@ -3,7 +3,7 @@ extends Timer
 #bosses
 const bosses: Array[Resource] = [preload("res://enemies/bosses/summoner_boss.tscn"), preload("uid://wkxmxu5x27w3"), preload("uid://cpl57oxxurp1r")]
 
-#shooters
+#ranged
 const BASIC_SHOOTER = preload("uid://bno1bbsktwtt8")
 const SPREAD_SHOOTER = preload("uid://4bjlne2f0iwv")
 const SNIPER_SHOOTER = preload("uid://cjii0aebj2eeo")
@@ -11,11 +11,7 @@ const BURST_SHOOTER = preload("uid://cwjgu1eo76ek0")
 const SMITE_SHOOTER = preload("uid://bj6iw06pnx22b")
 const AOE_DOT_SHOOTER = preload("uid://cgeglg8plfcut")
 const BOMBER = preload("uid://c2n7pwbombth1")
-
-const PALADIN_ENEMY = preload("uid://dkfo4df0de0hj")
-const SPIKE_ENEMY = preload("uid://d2mkh4wjcesqf")
 const SUMMONER_ENEMY = preload("uid://d0vncwxtl6wlm")
-
 const BOULDER_ENEMY = preload("uid://dn5bowlerscen")
 #melee
 const JUMP_MELEE = preload("uid://bn26uw2a530px")
@@ -24,6 +20,8 @@ const HAMMER_ENEMY = preload("uid://cps8a5ofc76u7")
 const REFLECT_ENEMY = preload("uid://cie7la3cjm2ma")
 const SUICIDE_BOMBER = preload("uid://darqnheyb4cf")
 const CLONE_ENEMY = preload("uid://cvwu0iar6767i")
+const PALADIN_ENEMY = preload("uid://dkfo4df0de0hj")
+const SPIKE_ENEMY = preload("uid://d2mkh4wjcesqf")
 
 const enemies: Array[Dictionary] = [{"resource": BASIC_SHOOTER, "level": 1},
 									{"resource": SPREAD_SHOOTER, "level": 1},
@@ -42,36 +40,22 @@ const enemies: Array[Dictionary] = [{"resource": BASIC_SHOOTER, "level": 1},
 									{"resource": HAMMER_ENEMY, "level": 15},
 									{"resource": PALADIN_ENEMY, "level": 15},
 									]
-
 const ENEMY_SPAWNER = preload("uid://dnsjvyo45hrvf")
-
-# Distance from player to enemy
-var min_enemy_spawn_distance : int = 500
-var max_enemy_spawn_distance  : int= 1000
-var rng : RandomNumberGenerator = RandomNumberGenerator.new()
-var boss: bool = false
 
 const BOSS_EVERY: int = 5
 var intermission_time: float = 5
 var wave_time_limit: float = 45
 var boss_prep_time: float = 5
 
-const WAVE_START_LINES: Array[String] = ["THEY ARE COMING", "DO NOT LOOK AWAY", "SOMETHING STIRS IN THE DARK", "THE DARK IS HUNGRY", "NO ONE IS COMING TO HELP", "THEY CAN SMELL YOU"]
-const BOSS_PREP_LINES: Array[Dictionary] = [
-	{"at": 999.0, "title": "IMMINENT DANGER", "subtitle": "the dead will not help you now"},
-	{"at": 8.0, "title": "SOMETHING VAST STIRS BELOW", "subtitle": "the floor trembles"},
-	{"at": 4.5, "title": "IT IS COMING", "subtitle": ""},
-	{"at": 1.8, "title": "PREPARE YOURSELF", "subtitle": ""},
-]
+const WAVE_START_LINES: Array[String] = []
 
-enum Stage { INTERMISSION, ACTIVE, WAIT_CLEAR, BOSS_PREP, BOSS }
+enum Stage {INTERMISSION, ACTIVE, BOSS}
 var stage: Stage = Stage.INTERMISSION
 var status_text: String = ""
 var prep_lines_shown: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
 	_begin_intermission()
 
 func _process(_delta: float) -> void:
@@ -79,24 +63,19 @@ func _process(_delta: float) -> void:
 		Stage.INTERMISSION:
 			status_text = "Wave %d begins in %d" % [PlayerInfo.wave, ceili(time_left)]
 		Stage.ACTIVE:
-			status_text = "Clear the wave! (%d)" % ceili(time_left)
-			if alive_enemy_count() == 0 and not get_tree().get_nodes_in_group("enemy_spawner"):
-				_finish_wave(true)
-		Stage.WAIT_CLEAR:
-			status_text = "Kill every last enemy... something is watching"
-			if alive_enemy_count() == 0:
-				_begin_boss_prep()
-		Stage.BOSS_PREP:
-			status_text = "THE BOSS ARRIVES IN %d" % ceili(time_left)
-			while prep_lines_shown < BOSS_PREP_LINES.size() and time_left <= BOSS_PREP_LINES[prep_lines_shown]["at"]:
-				var line: Dictionary = BOSS_PREP_LINES[prep_lines_shown]
-				$"../cam/ui".show_message(line["title"], 3.0, Color.RED)
-				prep_lines_shown += 1
+			if (PlayerInfo.wave + 1) % BOSS_EVERY == 0:
+				status_text = "You can feel your sins crawling up your back..."
+				stop()
+			else:
+				status_text = "Clear the wave! (%d)" % ceili(time_left)
+			if alive_enemy_count() == 0 and not get_tree().get_nodes_in_group("enemy_spawner"): _finish_wave(true)
+		
 		Stage.BOSS:
 			status_text = ""
-			if not get_tree().get_first_node_in_group("boss"):
+			if not get_tree().get_first_node_in_group("boss"): 
 				_boss_defeated()
 
+## Method for getting how many enemies are still alive.
 func alive_enemy_count() -> int:
 	return get_tree().get_nodes_in_group("enemy").filter(func(e: Enemy): return e.state == "alive" and not e.is_in_group("boss")).size()
 
@@ -114,25 +93,25 @@ func generate_enemies() -> void:
 			current_level += level
 			spawn_spawner(random_enemy["resource"])
 
-##method for spawning spawner
+## Method for spawning spawner
 func spawn_spawner(enemy_resource : Resource) -> void:
 	var enemy_spawn_ui: EnemySpawner = ENEMY_SPAWNER.instantiate()
 	enemy_spawn_ui.enemy = enemy_resource
 	enemy_spawn_ui.global_position = get_valid_enemy_spawn_position()
 	add_child(enemy_spawn_ui)
 
-##method for spawning enemy
+## Method for spawning an enemy
 func spawn_enemy(enemy_resource : Resource) -> void:
 	var enemy: Enemy = enemy_resource.instantiate()
 	enemy.global_position = get_valid_enemy_spawn_position()
 	get_tree().current_scene.call_deferred("add_child",enemy)
 
-##method for activating spawners
+## Method for activating spawners
 func activate_spawners() -> void:
 	for spawner: EnemySpawner in get_tree().get_nodes_in_group("enemy_spawner"):
 		spawner.emit_signal("spawn")
 
-##method for getting a valid coord to spawn an enemy
+## Method for getting a valid coord to spawn an enemy
 func get_valid_enemy_spawn_position() -> Vector2:
 	var spawn_x: float = randf_range(-800,800)
 	var spawn_y: float = randf_range(-768,768)
@@ -140,44 +119,32 @@ func get_valid_enemy_spawn_position() -> Vector2:
 	
 func _on_timeout() -> void:
 	match stage:
-		Stage.INTERMISSION: _start_wave()
+		Stage.INTERMISSION: 
+			if PlayerInfo.wave % BOSS_EVERY == 0:
+				activate_spawners()
+				$"../cam/ui".show_message("THE BOSS AWAKENS", 3.0, Color.YELLOW)
+				$"../cam/ui".flash_vignette()
+				await get_tree().create_timer(0.1).timeout
+				stage = Stage.BOSS
+			else:
+				activate_spawners()
+				stage = Stage.ACTIVE
+				start(wave_time_limit)
+				$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
 		Stage.ACTIVE: _finish_wave(false)
-		Stage.BOSS_PREP: _spawn_boss()
 
 func _begin_intermission() -> void:
 	stage = Stage.INTERMISSION
-	generate_enemies()
+	if PlayerInfo.wave % BOSS_EVERY == 0: spawn_spawner(bosses.pick_random())
+	else: generate_enemies()
 	start(intermission_time)
-
-func _start_wave() -> void:
-	activate_spawners()
-	stage = Stage.ACTIVE
-	start(wave_time_limit)
-	$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
 
 func _finish_wave(cleared: bool) -> void:
 	if cleared: PlayerInfo.add_score(50 * PlayerInfo.wave)
 	PlayerInfo.wave += 1
-	if PlayerInfo.wave % BOSS_EVERY == 0:
-		stage = Stage.WAIT_CLEAR
-		stop()
-		if alive_enemy_count() == 0: _begin_boss_prep()
-	else:
-		_begin_intermission()
+	_begin_intermission()
 
-func _begin_boss_prep() -> void:
-	stage = Stage.BOSS_PREP
-	prep_lines_shown = 0
-	start(boss_prep_time)
-
-func _spawn_boss() -> void:
-	#spawn a boss
-	spawn_enemy(bosses.pick_random())
-	stage = Stage.BOSS
-	stop()
-	$"../cam/ui".show_message("THE BOSS AWAKENS", 3.0, Color.YELLOW)
-	$"../cam/ui".flash_vignette()
-	
 func _boss_defeated() -> void:
 	PlayerInfo.wave += 1
+	$"../cam/ui".show_message("BOSS DEFEATED", 3.0, Color.YELLOW)
 	_begin_intermission()
