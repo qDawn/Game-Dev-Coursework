@@ -36,7 +36,7 @@ var progression_hints: Array[Dictionary] = [{"hint": "Welcome back! Try moving a
 										{"hint": "If the purple health bar of the body you're possessing goes empty, you won't die!", "continuous": true, "fill_scale": 20},
 										{"hint": "Though, it does break you out of a possession, which forces your ability into cooldown! (oh no!)", "continuous": true, "fill_scale": 20},
 										{"hint": "So, if your ride is breaking down, it might be a good idea to ditch it.", "continuous": true, "fill_scale": 20},
-										{"hint": "If you ever need a break, you can press Esc to pause!", "step": 8},
+										{"hint": "If you ever need a break, you can press Esc to pause!", "continuous": true, "fill_scale": 20},
 										{"hint": "You're doing pretty well for someone who just got transmigrated to another world!", "continuous": true, "fill_scale": 20},
 										{"hint": "So, it's time to put it all to the test!", "continuous": true, "fill_scale": 20, "wave_spawn_flag": true},
 										{"hint": "I hope you're ready, unnamed protagonist from another world!", "continuous": true, "fill_scale": 20},
@@ -68,9 +68,6 @@ func _process(delta: float) -> void:
 	if current_hint.has("continuous"): 
 		progression += current_hint.get("fill_scale", 30) * delta
 
-	if current_hint.get("step") == 3 and $enemy_spawner.is_stopped(): 
-		$enemy_spawner.start()
-
 	if $cam/ui.get_progress() == 1: transition_to_next_progression()
 	$cam/ui.emit_signal("progression_change", progression)
 
@@ -78,16 +75,17 @@ func _on_next_action_timer_timeout() -> void:
 	if progression_level < progression_hints.size():
 		current_hint = progression_hints[progression_level]
 		$cam/ui.emit_signal("hint_change", current_hint.get("hint"))
-		if current_hint.get("step") in [7,9]: _on_enemy_spawner_timeout()
+		if current_hint.get("step") in [3,7,9]: activate_spawners()
 		
-		if current_hint.get("wave_spawn_flag"): 
-			for i in range(3): spawn_spawner()
-		if current_hint.get("free_mode_buttons_flag"):
-			$'cam/ui/free_mode_buttons'.visible = true
+		if current_hint.get("wave_spawn_flag"): for i in range(2): spawn_spawner()
+		
+		if current_hint.get("free_mode_buttons_flag"): $'cam/ui/free_mode_buttons'.visible = true
+		if current_hint.get("continuous"): $'cam/ui/skip_button'.visible = true
+		else: $'cam/ui/skip_button'.visible = false
 
 func transition_to_next_progression():
 	if current_hint.get("step") in [2,6]:
-		_on_enemy_spawner_timeout()
+		spawn_spawner()
 	progression = 0
 	progression_level += 1
 	if not current_hint.has("continuous"): 
@@ -106,6 +104,8 @@ func spawn_spawner() -> void:
 
 #method for spawning enemies
 func spawn_enemy() -> void:
+	if get_tree().get_nodes_in_group("enemy").size() >= 4: return
+	
 	var e: Enemy = TUTORIAL_SHOOTER.instantiate()
 	e.global_position = Vector2(randf_range(-512,512),randf_range(-320,320))
 	get_tree().current_scene.add_child(e)
@@ -133,7 +133,11 @@ func _on_enemy_died():
 		progression = 100
 		$enemy_spawner.stop()
 	elif current_hint.get("step") == 9:
-		progression += 33.5
+		if progression == 0:
+			for i in range(2): spawn_spawner()
+		elif progression == 25:
+			activate_spawners()
+		progression += 25
 
 func _on_possession():
 	if current_hint.get("step") in [3,4]:
@@ -152,14 +156,16 @@ func _on_cancel_possession():
 		progression = 100
 
 func _on_unpaused():
-	if current_hint.get("step") == 8:
-		progression = 100
+	#if current_hint.get("step") == 8:
+		#progression = 100
+	pass
 
-func _on_enemy_spawner_timeout() -> void:
-	var count: int = 0
+func activate_spawners() -> void:
 	for spawner: EnemySpawner in get_tree().get_nodes_in_group("enemy_spawner"):
 		spawner.emit_signal("spawn")
-		count += 1
-	if count: return
-	if not get_tree().get_nodes_in_group("enemy"): 
-		spawn_spawner()
+
+
+
+func skip_hint() -> void:
+	if current_hint.get("continuous"):
+		progression = 100
