@@ -23,7 +23,8 @@ func _on_quit_button_pressed() -> void:
 func _on_compendium_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://menus/compendium_stage.tscn")
 	
-
+func _on_tutorial_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://tutorial.tscn")
 
 func _on_difficulty_button_item_selected(index: int) -> void:
 	match index:
