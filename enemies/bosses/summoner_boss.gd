@@ -57,7 +57,6 @@ func _physics_process(delta: float) -> void:
 	if shield_up:
 		var remaining: int = get_surviving_minions()
 		$'../cam/ui'.show_message("%d minion%s left" % [remaining, "" if remaining == 1 else "s"], 2)
-		print(remaining)
 		if remaining == 0:
 			shield_off()
 	else:
@@ -106,6 +105,7 @@ func _on_take_damage(d: float) -> void:
 		_show_blocked()
 		return
 	super(d)
+	if state == 'dead': return
 	var segment_floor: float = max_health / segments * (segment - 1)
 	if current_health < segment_floor:
 		segment -= 1
