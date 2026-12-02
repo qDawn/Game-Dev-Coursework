@@ -105,6 +105,9 @@ func _on_cancel_possession():
 	PlayerInfo.possession_target.queue_free()
 	#reset the possession target
 	PlayerInfo.possession_target = null
+	#Target is updated for all enemies 
+	for enemy : Enemy in get_tree().get_nodes_in_group("enemy"):
+		enemy._on_retarget_cooldown_timeout()
 	#reset visibility and hitbox
 	$sprite.visible = true
 	$hitbox.disabled = false

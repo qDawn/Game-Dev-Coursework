@@ -5,9 +5,28 @@
 [ext_resource type="Texture2D" uid="uid://dfvijsnvphgg1" path="res://assets/sprites/enemies/basic_shooter.png" id="2_a6vjd"]
 [ext_resource type="Texture2D" uid="uid://c1n4af2p7rja0" path="res://assets/sprites/weapons/salt_shaker.png" id="3_07tka"]
 [ext_resource type="Texture2D" uid="uid://byynjc3bypen4" path="res://assets/sprites/ui/exclamation.png" id="3_a6vjd"]
+[ext_resource type="Texture2D" uid="uid://cipusepb6vygj" path="res://assets/sprites/particles/blood.png" id="6_uadwf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_we58l"]
 size = Vector2(59, 66)
+
+[sub_resource type="Curve" id="Curve_uadwf"]
+_data = [Vector2(0.02536998, 0.99767447), 0.0, 0.0, 0, 0, Vector2(0.9978859, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_a3iqw"]
+curve = SubResource("Curve_uadwf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lgns8"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 74.29
+initial_velocity_max = 110.64
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -34.710003
+radial_accel_max = 50.619995
+scale_min = 0.75
+alpha_curve = SubResource("CurveTexture_a3iqw")
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1378295628 groups=["enemy"]]
 collision_mask = 128
@@ -77,6 +96,14 @@ position = Vector2(-1, -11)
 
 [node name="retarget_cooldown" type="Timer" parent="." unique_id=211168863]
 autostart = true
+
+[node name="damage_particle" type="GPUParticles2D" parent="." unique_id=1962584537]
+emitting = false
+texture = ExtResource("6_uadwf")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_lgns8")
 
 [connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]
 [connection signal="timeout" from="ability_active" to="." method="_on_ability_active_timeout"]

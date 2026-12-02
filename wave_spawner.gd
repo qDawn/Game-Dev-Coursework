@@ -64,6 +64,7 @@ const WAVES: Array[Dictionary] = [
 	{"enemies": [{"scene": BASIC_SHOOTER, "count": 2}, {"scene": SNIPER_SHOOTER, "count": 1}, {"scene": SUICIDE_BOMBER, "count": 1}]},
 ]
 const BOSS_EVERY: int = 5
+var first_wave_delay: float = 1
 var intermission_time: float = 5
 var wave_time_limit: float = 45
 var boss_prep_time: float = 5

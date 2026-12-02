@@ -11,12 +11,16 @@ size = Vector2(35, 82)
 [node name="burst_shooter" unique_id=107408206 instance=ExtResource("1_s6bwl")]
 script = ExtResource("2_sr42r")
 
-[node name="sprite" parent="." index="0" unique_id=1078032425]
+[node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_ohgwe")
 
-[node name="collision_shape" parent="." index="3" unique_id=1561700062]
+[node name="collision_shape" parent="." index="4" unique_id=1561700062]
 position = Vector2(-0.5, 15)
 shape = SubResource("RectangleShape2D_843cg")
+
+[node name="burst_timer" type="Timer" parent="." index="13" unique_id=1962931980]
+wait_time = 0.05
+one_shot = true
 
 [node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]
 texture = ExtResource("4_efqmw")
@@ -24,10 +28,4 @@ texture = ExtResource("4_efqmw")
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(-3, 0)
 
-[node name="burst_timer" type="Timer" parent="." index="13" unique_id=1962931980]
-wait_time = 0.05
-one_shot = true
-
-[connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]
-[connection signal="timeout" from="ability_active" to="." method="_on_ability_active_timeout"]
 [connection signal="timeout" from="burst_timer" to="." method="_on_burst_timer_timeout"]

@@ -26,6 +26,8 @@ var damage: float = 5
 var ability_cooldown: float = 6
 ##how long the ability lasts
 var ability_duration: float = 0.01
+##maximum time the enemy hesitates before attacking
+var max_hesitation: float = 1.25
 ##valid states include: 'alive', 'dead', 'possessed'
 var state: String = 'alive'
 ##Whether the enemy is possessable or not
@@ -57,7 +59,7 @@ func _ready() -> void:
 	connect("possession",_on_possession)
 	if not possessable:
 		$aura.visible = true
-	$retarget_cooldown.emit_signal("timeout")
+	_on_retarget_cooldown_timeout()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -75,7 +77,7 @@ func _process(_delta: float) -> void:
 			#if player is in attack range, attack
 			if distance <= attack_range and $attack_cooldown.is_stopped() and $hesitation_timer.is_stopped() and not effects.has("stun"):
 				$exclamation.visible = true
-				$hesitation_timer.start(randf_range(0.1,1.5))
+				$hesitation_timer.start(randf_range(0.1,max_hesitation))
 	else:
 		#update the corpse timer bar with the time left to possess
 		$corpse_timer.value = $possession_window.time_left
@@ -118,6 +120,7 @@ func _on_ability() -> bool:
 func _on_take_damage(d: float) -> void:
 	current_health -= d
 	if immortal and current_health <= 0: current_health = 1
+	$damage_particle.restart()
 	if current_health <= 0: 
 		if state == 'alive':
 			PlayerInfo.add_score(score)
@@ -132,7 +135,10 @@ func _on_take_damage(d: float) -> void:
 			set_collision_layer_value(2,true)
 			$sprite.self_modulate = Color(1,1,1,0.5)
 		elif state == 'possessed':
-			#send signal to player that the possessed vessel has died.
+			#  Target is updated for all enemies 
+			for enemy : Enemy in get_tree().get_nodes_in_group("enemy"):
+				enemy._on_retarget_cooldown_timeout()
+			#send signal to player that the possessed vessel has died.	
 			get_tree().get_first_node_in_group('player').emit_signal('break_possession')
 			queue_free()
 			
@@ -250,6 +256,8 @@ func difficulty_scale() -> void:
 	difficulty = PlayerInfo.difficulty
 	max_health *= difficulty
 	current_health = max_health
+	max_hesitation = max_hesitation / difficulty
+	
 	# Enemy speed capped at player speed
 	speed = min(speed * difficulty, 400)
 	
