@@ -13,7 +13,7 @@ config_version=5
 config/name="Possession"
 run/main_scene="uid://ctph0yn4fj6pl"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="uid://d4ghovyrccuu8"
+config/icon="res://icon.svg"
 
 [autoload]
 
