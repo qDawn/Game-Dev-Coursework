@@ -9,7 +9,7 @@ signal failed_possession
 signal cancel_possession
 signal unpaused
 
-var progression_level: int = 24
+var progression_level: int = 0
 var progression: float = 0
 
 var progression_hints: Array[Dictionary] = [{"hint": "Welcome back! Try moving around with WASD!", "step": 0},
