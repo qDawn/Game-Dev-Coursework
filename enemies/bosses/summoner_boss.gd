@@ -46,11 +46,13 @@ func _ready() -> void:
 func shield_on() -> void:
 	shield_up = true
 	$shield_spr.visible = true
+	$collision_shape.call_deferred("set_disabled",true)
 	summon_minions(minion_spawn_count)
 
 func shield_off() -> void:
 	shield_up = false
 	$shield_spr.visible = false
+	$collision_shape.call_deferred("set_disabled",false)
 
 func _physics_process(delta: float) -> void:
 	super(delta)
@@ -105,9 +107,8 @@ func _on_take_damage(d: float) -> void:
 		_show_blocked()
 		return
 	super(d)
-	if state == 'dead': return
 	var segment_floor: float = max_health / segments * (segment - 1)
-	if current_health < segment_floor:
+	if current_health < segment_floor and current_health > 0:
 		segment -= 1
 		minion_spawn_count += 1
 		bullet_arms += 1
