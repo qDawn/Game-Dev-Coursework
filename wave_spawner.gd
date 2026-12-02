@@ -130,7 +130,7 @@ func _on_timeout() -> void:
 				activate_spawners()
 				stage = Stage.ACTIVE
 				start(wave_time_limit)
-				$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
+				#$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
 		Stage.ACTIVE: _finish_wave(false)
 
 func _begin_intermission() -> void:
