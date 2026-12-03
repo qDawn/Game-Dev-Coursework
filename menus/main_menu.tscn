@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dyt6v7wx8y8vi" path="res://assets/sprites/ui/main_menu_button.png" id="3_rqbgu"]
 [ext_resource type="Texture2D" uid="uid://b2xge0aqy32kj" path="res://assets/sprites/ui/main_menu_button_selected.png" id="4_oblsv"]
 [ext_resource type="Texture2D" uid="uid://jbio875wcw5v" path="res://assets/sprites/ui/settings_button.png" id="5_a63lr"]
+[ext_resource type="Script" uid="uid://dfqg56pwqhs5j" path="res://menus/level_selector.gd" id="5_nc6jr"]
 [ext_resource type="Texture2D" uid="uid://doqk6dy0lp622" path="res://assets/sprites/ui/settings_button_selected.png" id="6_pwbes"]
 [ext_resource type="Texture2D" uid="uid://dmbo5v4pcxa05" path="res://assets/sprites/ui/exit_button.png" id="7_hswy5"]
 [ext_resource type="Texture2D" uid="uid://dlmcpo27jstpn" path="res://assets/sprites/ui/exit_button_selected.png" id="8_vmd75"]
@@ -58,11 +59,15 @@ theme_override_font_sizes/font_size = 28
 text = "Story"
 
 [node name="level_selector" type="OptionButton" parent="story_button" unique_id=1265541257]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 328.0
 offset_top = 8.0
 offset_right = 427.0
 offset_bottom = 39.0
+mouse_force_pass_scroll_events = false
+script = ExtResource("5_nc6jr")
+max_length = 200
 
 [node name="endless_button" type="TextureButton" parent="." unique_id=456671019]
 layout_mode = 0

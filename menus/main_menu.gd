@@ -12,14 +12,17 @@ func _ready() -> void:
 	%difficulty_button.select(difficulty_to_index(PlayerInfo.difficulty))
 	
 	#level loading
-	$story_button/level_selector.add_item("Tutorial", 0)
+	%level_selector.add_item("Tutorial", 0)
 	
 	for i in range(1, min(PlayerInfo.highest_level+1,11) ):
-		$story_button/level_selector.add_item("Level %s" % i, i)
+		%level_selector.add_item("Level %s" % i, i)
 	
-	var current_level: int = $story_button/level_selector.item_count-1
-	$story_button/level_selector.select(current_level)
+	var current_level: int = %level_selector.item_count-1
+	%level_selector.select(current_level)
 	PlayerInfo.current_level = current_level
+	
+	
+	
 	
 	#first play
 	if PlayerInfo.highest_level < 1:
