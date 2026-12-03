@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://whcsttw2054o"]
-
-[ext_resource type="PackedScene" uid="uid://b7vbeq0ld01g2" path="res://levels/level.tscn" id="1_jirdo"]
-[ext_resource type="Script" uid="uid://c7288mhbsr05y" path="res://levels/level_1.gd" id="2_bt44k"]
-
-[node name="level_1" unique_id=417296735 instance=ExtResource("1_jirdo")]
-script = ExtResource("2_bt44k")

@@ -3,14 +3,14 @@ extends "res://enemies/superclasses/enemy.gd"
 var segments: int = 3
 var segment: int = 3
 const BASIC_BULLET = preload("uid://mq4hucp4nyfe")
-const SUMMONER_ENEMY = preload("uid://d0vncwxtl6wlm")
-const KATANA_ENEMY = preload("res://enemies/melee/katana_enemy.tscn")
-const SPIKE_ENEMY = preload("res://enemies/melee/spike_enemy.tscn")
-const BURST_SHOOTER = preload("res://enemies/ranged/shooters/burst_shooter.tscn")
+
+const BASIC_SHOOTER = preload("uid://bno1bbsktwtt8")
+const SPREAD_SHOOTER = preload("uid://4bjlne2f0iwv")
+const SNIPER_SHOOTER = preload("uid://cjii0aebj2eeo")
 const SUICIDE_BOMBER = preload("res://enemies/special/suicide_bomber.tscn")
 const JUMP_MELEE = preload("res://enemies/melee/jump_melee.tscn")
 
-var minion_types: Array[Resource] = [SUMMONER_ENEMY, KATANA_ENEMY, SPIKE_ENEMY, BURST_SHOOTER, SUICIDE_BOMBER, JUMP_MELEE]
+var minion_types: Array[Resource] = [BASIC_SHOOTER, SPREAD_SHOOTER, SNIPER_SHOOTER, SUICIDE_BOMBER, JUMP_MELEE]
 
 var bullet_arms: int = 2
 var fire_interval: float = 0.5

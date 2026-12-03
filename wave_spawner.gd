@@ -1,45 +1,26 @@
 extends Timer
 
 #bosses
-const bosses: Array[Resource] = [preload("res://enemies/bosses/summoner_boss.tscn"), preload("uid://wkxmxu5x27w3"), preload("uid://cpl57oxxurp1r")]
-#ranged
-const BASIC_SHOOTER = preload("uid://bno1bbsktwtt8")
-const SPREAD_SHOOTER = preload("uid://4bjlne2f0iwv")
-const SNIPER_SHOOTER = preload("uid://cjii0aebj2eeo")
-const BURST_SHOOTER = preload("uid://cwjgu1eo76ek0")
-const SMITE_SHOOTER = preload("uid://bj6iw06pnx22b")
-const AOE_DOT_SHOOTER = preload("uid://cgeglg8plfcut")
-const BOMBER = preload("uid://c2n7pwbombth1")
-const SUMMONER_ENEMY = preload("uid://d0vncwxtl6wlm")
-const BOULDER_ENEMY = preload("uid://dn5bowlerscen")
-#melee
-const JUMP_MELEE = preload("uid://bn26uw2a530px")
-const KATANA_ENEMY = preload("uid://bcbyxbm1txx8i")
-const HAMMER_ENEMY = preload("uid://cps8a5ofc76u7")
-const REFLECT_ENEMY = preload("uid://cie7la3cjm2ma")
-const SUICIDE_BOMBER = preload("uid://darqnheyb4cf")
-const CLONE_ENEMY = preload("uid://cvwu0iar6767i")
-const PALADIN_ENEMY = preload("uid://dkfo4df0de0hj")
-const SPIKE_ENEMY = preload("uid://d2mkh4wjcesqf")
-
-const enemies: Array[Dictionary] = [{"resource": BASIC_SHOOTER, "level_appearance": 1},
-									{"resource": SPREAD_SHOOTER, "level_appearance": 1},
-									{"resource": SUICIDE_BOMBER, "level_appearance": 3},
-									{"resource": SNIPER_SHOOTER, "level_appearance": 3},
-									{"resource": BURST_SHOOTER, "level_appearance": 5},
-									{"resource": JUMP_MELEE, "level_appearance": 5},
-									{"resource": SMITE_SHOOTER, "level_appearance": 7},
-									{"resource": KATANA_ENEMY, "level_appearance": 7},
-									{"resource": AOE_DOT_SHOOTER, "level_appearance": 9},
-									{"resource": BOMBER, "level_appearance": 9},
-									{"resource": SUMMONER_ENEMY, "level_appearance": 11},
-									{"resource": SPIKE_ENEMY, "level_appearance": 11},
-									{"resource": REFLECT_ENEMY, "level_appearance": 13},
-									{"resource": BOULDER_ENEMY, "level_appearance": 13},
-									{"resource": HAMMER_ENEMY, "level_appearance": 15},
-									{"resource": PALADIN_ENEMY, "level_appearance": 15},
+const bosses: Array[String] = ["res://enemies/bosses/summoner_boss.tscn", "res://enemies/bosses/hero_party.tscn", "res://enemies/bosses/grand_priest.tscn"]
+const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/basic_shooter.tscn", "level_appearance": 1},
+									{"resource": "res://enemies/ranged/shooters/spread_shooter.tscn", "level_appearance": 1},
+									{"resource": "res://enemies/special/suicide_bomber.tscn", "level_appearance": 3},
+									{"resource": "res://enemies/ranged/shooters/sniper_shooter.tscn", "level_appearance": 3},
+									{"resource": "res://enemies/ranged/shooters/burst_shooter.tscn", "level_appearance": 5},
+									{"resource": "res://enemies/melee/jump_melee.tscn", "level_appearance": 5},
+									{"resource": "res://enemies/ranged/shooters/smite_shooter.tscn", "level_appearance": 7},
+									{"resource": "res://enemies/melee/katana_enemy.tscn", "level_appearance": 7},
+									{"resource": "res://enemies/ranged/shooters/aoe_dot_shooter.tscn", "level_appearance": 9},
+									{"resource": "res://enemies/ranged/bomber.tscn", "level_appearance": 9},
+									{"resource": "res://enemies/ranged/summoner_enemy.tscn", "level_appearance": 11},
+									{"resource": "res://enemies/melee/spike_enemy.tscn", "level_appearance": 11},
+									{"resource": "res://enemies/melee/reflect_enemy.tscn", "level_appearance": 13},
+									{"resource": "res://enemies/ranged/boulder_enemy.tscn", "level_appearance": 13},
+									{"resource": "res://enemies/melee/hammer_enemy.tscn", "level_appearance": 15},
+									{"resource": "res://enemies/melee/paladin_enemy.tscn", "level_appearance": 15},
 									]
-const ENEMY_SPAWNER = preload("uid://dnsjvyo45hrvf")
+
+const ENEMY_SPAWNER = "res://spawnables/enemy_spawner.tscn"
 const BOSS_EVERY: int = 5
 var intermission_time: float = 3
 var wave_time_limit: float = 45
@@ -58,7 +39,11 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	match stage:
 		Stage.INTERMISSION:
-			status_text = "Wave %d begins in %d" % [PlayerInfo.wave, ceili(time_left)]
+			if (PlayerInfo.wave) % BOSS_EVERY == 0:
+				status_text = "Something's not right..."
+			else:
+				status_text = "Wave %d begins in %d" % [PlayerInfo.wave, ceili(time_left)]
+
 		Stage.ACTIVE:
 			if (PlayerInfo.wave + 1) % BOSS_EVERY == 0:
 				status_text = "You can feel your sins crawling up your back..."
@@ -68,7 +53,7 @@ func _process(_delta: float) -> void:
 			if alive_enemy_count() == 0 and not get_tree().get_nodes_in_group("enemy_spawner"): _finish_wave(true)
 		
 		Stage.BOSS:
-			status_text = ""
+			status_text = "The boss has revealed themself!"
 			if not get_tree().get_first_node_in_group("boss"): 
 				_boss_defeated()
 
@@ -91,15 +76,15 @@ func generate_enemies() -> void:
 			spawn_spawner(random_enemy["resource"])
 
 ## Method for spawning spawner
-func spawn_spawner(enemy_resource : Resource) -> void:
-	var enemy_spawn_ui: EnemySpawner = ENEMY_SPAWNER.instantiate()
-	enemy_spawn_ui.enemy = enemy_resource
+func spawn_spawner(enemy_resource : String) -> void:
+	var enemy_spawn_ui: EnemySpawner = load(ENEMY_SPAWNER).instantiate()
+	enemy_spawn_ui.enemy = load(enemy_resource)
 	enemy_spawn_ui.global_position = get_valid_enemy_spawn_position()
 	add_child(enemy_spawn_ui)
 
 ## Method for spawning an enemy
-func spawn_enemy(enemy_resource : Resource) -> void:
-	var enemy: Enemy = enemy_resource.instantiate()
+func spawn_enemy(enemy_resource : String) -> void:
+	var enemy: Enemy = load(enemy_resource).instantiate()
 	enemy.global_position = get_valid_enemy_spawn_position()
 	get_tree().current_scene.call_deferred("add_child",enemy)
 
@@ -119,7 +104,7 @@ func _on_timeout() -> void:
 		Stage.INTERMISSION: 
 			if PlayerInfo.wave % BOSS_EVERY == 0:
 				activate_spawners()
-				$"../cam/ui".show_message("THE BOSS AWAKENS", 3.0, Color.YELLOW)
+				$"../cam/ui".show_message("THE BOSS AWAKENS", 4.0, Color.YELLOW)
 				$"../cam/ui".flash_vignette()
 				await get_tree().create_timer(0.1).timeout
 				stage = Stage.BOSS

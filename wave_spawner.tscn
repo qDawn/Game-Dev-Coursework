@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cdp1g1sd4eogy"]
+
+[ext_resource type="Script" uid="uid://hkx6dakqtgub" path="res://wave_spawner.gd" id="1_ryks6"]
+
+[node name="wave_spawner" type="Timer" unique_id=51660128]
+wait_time = 20.0
+one_shot = true
+script = ExtResource("1_ryks6")
+
+[connection signal="timeout" from="." to="." method="_on_timeout"]
