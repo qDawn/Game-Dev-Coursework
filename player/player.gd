@@ -28,7 +28,9 @@ func _physics_process(delta: float) -> void:
 	#movement logic
 	if not possession_target: 
 		velocity = get_player_direction()*speed*delta
-		move_and_collide(velocity)
+		var collision: KinematicCollision2D = move_and_collide(velocity)
+		if collision:
+			move_and_collide(collision.get_remainder().slide(collision.get_normal()))
 	else: 
 		global_position = possession_target.global_position
 		velocity = possession_target.velocity
