@@ -137,4 +137,4 @@ func _on_take_damage(d: float) -> void:
 	super(d)
 	
 func on_hit_particle(pos : Vector2) -> void:
-	spawn_particle(hit_particle, pos, "Spark")
+	spawn_particle(hit_particle, pos, "Impact")
