@@ -9,7 +9,7 @@ var intermission_time: float = 3
 var wave_time_limit: float = 45
 
 @export var level: Level
-var waves: Array[Dictionary]
+var waves: Array[Wave]
 var current_wave: int = 0
 
 enum Stage {INTERMISSION, ACTIVE, BOSS}
@@ -26,12 +26,9 @@ func _ready() -> void:
 		enemies = enemy_data.enemies
 	else:
 		var all_levels: LevelData = load("res://levels/level_data.gd").new()
-		var current_level: String = all_levels.levels[PlayerInfo.current_level - 1]
-		print(current_level)
-		level = load(current_level).new()
-		waves = level.waves
-		print(level.waves)
-		print(waves)
+		var current_level: Level = all_levels.levels[PlayerInfo.current_level - 1]
+		print(current_level.waves)
+		
 		
 	_begin_intermission()
 
