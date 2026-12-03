@@ -2,9 +2,9 @@ extends Control
 
 
 func _ready() -> void:
-	Highscores.load_high_scores()
+	PlayerInfo.load_high_scores()
 	var highscore_str: String = "Top highscores\n"
-	for highscore in Highscores.high_scores:
+	for highscore in PlayerInfo.high_scores:
 		highscore_str += "%s\n" % highscore
 	$highscores_label.text = highscore_str
 	%difficulty_button.select(difficulty_to_index(PlayerInfo.difficulty))
@@ -44,7 +44,6 @@ func _on_story_button_pressed() -> void:
 	
 
 func _on_endless_button_pressed() -> void:
-	PlayerInfo.start_new_run()
 	Options.load_options()
 	get_tree().change_scene_to_file("res://game.tscn")
 

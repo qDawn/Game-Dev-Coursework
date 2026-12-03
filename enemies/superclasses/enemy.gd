@@ -98,7 +98,7 @@ func _physics_process(delta: float) -> void:
 
 	elif state == 'possessed':
 		#move in the direction the player moves
-		velocity = PlayerInfo.get_player_direction()*speed*delta
+		velocity = get_tree().current_scene.get_node('%Player').get_player_direction()*speed*delta
 
 	if effects.has("slow"): velocity *= 0.5
 	
@@ -250,7 +250,7 @@ func difficulty_scale() -> void:
 func _on_defeat() -> void:
 	if not possessable: queue_free()
 	elif state == 'alive':
-		PlayerInfo.add_score(score)
+		get_tree().current_scene.add_score(score)
 		state = 'dead'
 		$possession_window.start()
 		#set up and show the corpse timer bar

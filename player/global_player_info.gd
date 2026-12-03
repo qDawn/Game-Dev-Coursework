@@ -1,58 +1,31 @@
 extends Node
 
-##This is a global script. EVERYTHING in the scene can access it.
-const base_max_health : float = 4
-var max_health: float = 4
-var current_health: float = max_health
-var possession_target: Enemy = null
-var possession_locked: bool = false
-
-var score: int = 0
-var wave: int = 1
 var difficulty : float = 1
 var level: int = 1
 
-## Enemies that spawned during the current run. Scene filenames, e.g. "bomber", so when viewing in compendium can maybe just append .tscn
-var seen_this_run: Array[String] = []
-## Every enemy seen in any run this session. Not written to disk yet.
-var discovered: Array[String] = []
+var high_scores: Array[int] = []
+const SAVE_FILE_PATH: String = "user://high_scores.save"
 
-func mark_enemy_seen(enemy_name: String) -> void:
-	if enemy_name == "" or enemy_name in seen_this_run:
-		return
-	seen_this_run.append(enemy_name)
+##Function for adding a new high score to the array of highscores
+func add_high_score(new_score: int) -> void:
+	if new_score == 0: return
+	var current_index: int = 0
+	while current_index < high_scores.size() and high_scores[current_index] > new_score: current_index += 1
+	if current_index == high_scores.size() and high_scores.size() < 5: high_scores.append(new_score)
+	else:
+		high_scores.insert(current_index,new_score)
+		while high_scores.size() > 5: high_scores.pop_back()
+	save_high_scores()
 
-#Add seen enemies to discovered and reset for a new run
-func keep_seen_enemies() -> void:
-	for enemy_name in seen_this_run:
-		if enemy_name not in discovered:
-			discovered.append(enemy_name)
-	seen_this_run.clear()
+##Function for loading highscores
+func load_high_scores() -> void:
+	if not FileAccess.file_exists(SAVE_FILE_PATH): return
+	var f = FileAccess.open(SAVE_FILE_PATH, FileAccess.READ)
+	high_scores = f.get_var()
+	f.close()
 
-func take_damage(amount: float) -> void:
-	current_health = max(current_health - amount, 0)
-
-func add_score(amount: int) -> void:
-	score += amount
-
-func start_new_run() -> void:
-	possession_locked = false
-	keep_seen_enemies()
-	current_health = max_health
-	score = 0
-	wave = 1
-	
-##Method to get the player's direction according to the input
-func get_player_direction() -> Vector2:
-	var direction: Vector2 = Vector2.ZERO
-	#horizontal movement
-	if Input.is_action_pressed("move_right"): direction.x += 1
-	if Input.is_action_pressed("move_left"): direction.x -= 1
-	#vertical movement
-	if Input.is_action_pressed("move_up"): direction.y -= 1
-	if Input.is_action_pressed("move_down"): direction.y += 1
-	return direction.normalized()
-	
-func difficulty_scale() -> void:
-	max_health = round(base_max_health / difficulty)
-	current_health = max_health
+##Function for saving highscores
+func save_high_scores() -> void:
+	var f = FileAccess.open(SAVE_FILE_PATH, FileAccess.WRITE)
+	f.store_var(high_scores)
+	f.close()

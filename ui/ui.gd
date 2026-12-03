@@ -27,24 +27,24 @@ func _ready() -> void:
 	emit_signal("score_changed")
 
 func _process(_delta: float) -> void:
-	score_label.text = "Score  %d" % PlayerInfo.score
+	score_label.text = "Score  %d" % get_tree().current_scene.score
 	
 	#possession health ui
-	if PlayerInfo.possession_target:
+	if %Player.possession_target:
 		$possession_health_bar.visible = true
 		on_possession_health_changed()
 	else: $possession_health_bar.visible = false
 		
 	#ability ui
-	if not PlayerInfo.possession_target: on_ability_changed($"../../Player".get_ability_cooldown())
-	else: on_ability_changed(PlayerInfo.possession_target.get_ability_cooldown())
+	if not %Player.possession_target: on_ability_changed($"../../Player".get_ability_cooldown())
+	else: on_ability_changed(%Player.possession_target.get_ability_cooldown())
 	
-	if PlayerInfo.possession_locked and Input.is_action_just_pressed("possess"):
+	if %Player.possession_locked and Input.is_action_just_pressed("possess"):
 		show_message("POSSESSION SEALED", 1.5, Color.RED)
 		
 	var boss: Enemy = get_tree().get_first_node_in_group("boss")
 	if not boss:
-		wave_label.text = "Wave: %s" % PlayerInfo.wave
+		wave_label.text = "Wave: %s" % %wave_spawner.wave
 		next_wave_ui.visible = true
 		boss_health_bar.visible = false
 		var spawner: Node = get_node_or_null("../../wave_spawner")
@@ -95,17 +95,17 @@ func flash_vignette(colour: Color = Color.YELLOW) -> void:
 
 ## method to adjust the health ui
 func on_health_changed() -> void:
-	player_health_bar.value = player_health_bar.max_value * (PlayerInfo.current_health / PlayerInfo.max_health)
+	player_health_bar.value = player_health_bar.max_value * (%Player.current_health / %Player.max_health)
 
 ## method to adjust the possession health ui
 func on_possession_health_changed() -> void:
-	var target: Enemy = PlayerInfo.possession_target
+	var target: Enemy = %Player.possession_target
 	if target:
 		possession_health_bar.value = possession_health_bar.max_value * (target.current_health/target.max_health)
 
 ## method to adjust the score ui
 func on_score_changed() -> void:
-	score_label.text = "Score  %d" % PlayerInfo.score
+	score_label.text = "Score  %d" % get_tree().current_scene.score
 
 ## method to adjust the ability ui
 func on_ability_changed(fill_fraction: float) -> void:

@@ -7,6 +7,12 @@ signal break_possession
 
 const PLAYER_BULLET = preload("uid://3ly6jrkrfrb3")
 
+const base_max_health : float = 4
+var max_health: float = 4
+var current_health: float = max_health
+var possession_target: Enemy = null
+var possession_locked: bool = false
+
 const BASE_SPEED: float = 400
 var speed: float = BASE_SPEED
 var ability_cooldown: float = 5
@@ -20,12 +26,12 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	#movement logic
-	if not PlayerInfo.possession_target: 
-		velocity = PlayerInfo.get_player_direction()*speed*delta
+	if not possession_target: 
+		velocity = get_player_direction()*speed*delta
 		move_and_collide(velocity)
 	else: 
-		global_position = PlayerInfo.possession_target.global_position
-		velocity = PlayerInfo.possession_target.velocity
+		global_position = possession_target.global_position
+		velocity = possession_target.velocity
 	
 	#attacking logic
 	if Input.is_action_pressed('shoot'):
@@ -37,17 +43,17 @@ func _physics_process(delta: float) -> void:
 		_on_ability()
 
 	#possession logic
-	if Input.is_action_just_pressed('possess') and not PlayerInfo.possession_target and not PlayerInfo.possession_locked:
+	if Input.is_action_just_pressed('possess') and not possession_target and not possession_locked:
 		_on_possession()
 
 	#possession cancel logic
-	if Input.is_action_just_pressed('cancel_possession') and PlayerInfo.possession_target:
+	if Input.is_action_just_pressed('cancel_possession') and possession_target:
 		_on_cancel_possession()
 
 func _on_take_damage(_damage: int) -> void:
 	if not $invincible_timer.is_stopped(): return
-	PlayerInfo.take_damage(1)
-	if PlayerInfo.current_health <= 0:
+	current_health -= 1
+	if current_health <= 0:
 		$"..".emit_signal("gameover")
 		return
 	_on_start_invincibility(1)
@@ -57,8 +63,8 @@ func _on_take_damage(_damage: int) -> void:
 func _on_attack(direction: Vector2) -> bool:
 	if $attack_cooldown.is_stopped(): 
 		$attack_cooldown.start()
-		if PlayerInfo.possession_target:
-			PlayerInfo.possession_target.emit_signal('attack', direction)
+		if possession_target:
+			possession_target.emit_signal('attack', direction)
 		else:
 			var bullet: Area2D = PLAYER_BULLET.instantiate()
 			bullet.global_position = global_position
@@ -70,9 +76,9 @@ func _on_attack(direction: Vector2) -> bool:
 	return false
 	
 func _on_ability() -> bool: 
-	if PlayerInfo.possession_target:
-		if PlayerInfo.possession_target.get_ability_cooldown() >= 1:
-			PlayerInfo.possession_target.emit_signal('ability')
+	if possession_target:
+		if possession_target.get_ability_cooldown() >= 1:
+			possession_target.emit_signal('ability')
 			return true
 	elif $ability_cooldown.is_stopped() and $ability_active.is_stopped(): 
 		$ability_active.start()
@@ -96,7 +102,7 @@ func _on_possession():
 		$sprite.visible = false
 		$hitbox.disabled = true
 		#set the possession target
-		PlayerInfo.possession_target = selected_host
+		possession_target = selected_host
 		#send a signal to the target to let it know that it is possessed.
 		selected_host.emit_signal('possession')
 		#if the player was using ability
@@ -104,10 +110,10 @@ func _on_possession():
 
 func _on_cancel_possession():
 	#delete enemy
-	PlayerInfo.possession_target.immortal = false
-	PlayerInfo.possession_target._on_defeat()
+	possession_target.immortal = false
+	possession_target._on_defeat()
 	#reset the possession target
-	PlayerInfo.possession_target = null
+	possession_target = null
 	#Target is updated for all enemies 
 	for enemy : Enemy in get_tree().get_nodes_in_group("enemy"):
 		enemy._on_retarget_cooldown_timeout()
@@ -136,19 +142,34 @@ func _on_break_possession() -> void:
 	$sprite.visible = true
 	$hitbox.set_deferred("disabled", false)
 	#reset the possession target
-	PlayerInfo.possession_target = null
+	possession_target = null
 
 func _on_ability_active_timeout() -> void:
 	$ability_cooldown.start(ability_cooldown)
 	
 #Method to get the current ability cooldown/active remaining time.
 func get_ability_cooldown() -> float:
-	if PlayerInfo.possession_target: return PlayerInfo.possession_target.get_ability_cooldown()
+	if possession_target: return possession_target.get_ability_cooldown()
 	if not $ability_active.is_stopped():
 		return $ability_active.time_left/$ability_active.wait_time
 	elif not $ability_cooldown.is_stopped():
 		return 1-$ability_cooldown.time_left/$ability_cooldown.wait_time
 	return 1
 
-func on_hit_particle(pos :Vector2) -> void:
+func difficulty_scale() -> void:
+	max_health = round(base_max_health / PlayerInfo.difficulty)
+	current_health = max_health
+
+##Method to get the player's direction according to the input
+func get_player_direction() -> Vector2:
+	var direction: Vector2 = Vector2.ZERO
+	#horizontal movement
+	if Input.is_action_pressed("move_right"): direction.x += 1
+	if Input.is_action_pressed("move_left"): direction.x -= 1
+	#vertical movement
+	if Input.is_action_pressed("move_up"): direction.y -= 1
+	if Input.is_action_pressed("move_down"): direction.y += 1
+	return direction.normalized()
+
+func on_hit_particle(pos: Vector2) -> void:
 	pass

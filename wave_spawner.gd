@@ -16,27 +16,26 @@ var stage: Stage = Stage.INTERMISSION
 var status_text: String = ""
 
 var endless: bool = true
+var wave: int = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if endless:
-		var enemy_data: EnemyData = load("res://enemies/enemy_data.gd")
+		var enemy_data = load("res://enemies/enemy_data.gd")
 		bosses = enemy_data.bosses
 		enemies = enemy_data.enemies
-	
-	
 	_begin_intermission()
 
 func _process(_delta: float) -> void:
 	match stage:
 		Stage.INTERMISSION:
-			if (PlayerInfo.wave) % BOSS_EVERY == 0:
+			if (wave) % BOSS_EVERY == 0:
 				status_text = "Something's not right..."
 			else:
-				status_text = "Wave %d begins in %d" % [PlayerInfo.wave, ceili(time_left)]
+				status_text = "Wave %d begins in %d" % [wave, ceili(time_left)]
 
 		Stage.ACTIVE:
-			if (PlayerInfo.wave + 1) % BOSS_EVERY == 0:
+			if (wave + 1) % BOSS_EVERY == 0:
 				status_text = "You can feel your sins crawling up your back..."
 				stop()
 			else:
@@ -54,10 +53,10 @@ func alive_enemy_count() -> int:
 
 ## Method for determining what types of enemies to spawn
 func generate_enemies() -> void:
-	var max_wave_total : int = PlayerInfo.wave + 2
+	var max_wave_total : int = wave + 2
 	var current_wave_total : int = 0
 	var count: int = 0
-	var available_enemies: Array[Dictionary] = enemies.filter(func(e: Dictionary): return e.get("endless_appearance") <= PlayerInfo.wave)
+	var available_enemies: Array[Dictionary] = enemies.filter(func(e: Dictionary): return e.get("endless_appearance") <= wave)
 	while current_wave_total < max_wave_total and count <= 5:
 		var random_enemy: Dictionary = available_enemies.pick_random()
 		var endless_appearance : int = random_enemy["endless_appearance"]
@@ -92,7 +91,7 @@ func get_valid_enemy_spawn_position() -> Vector2:
 func _on_timeout() -> void:
 	match stage:
 		Stage.INTERMISSION: 
-			if PlayerInfo.wave % BOSS_EVERY == 0:
+			if wave % BOSS_EVERY == 0:
 				activate_spawners()
 				$"../cam/ui".show_message("THE BOSS AWAKENS", 4.0, Color.YELLOW)
 				$"../cam/ui".flash_vignette()
@@ -107,18 +106,18 @@ func _on_timeout() -> void:
 
 func _begin_intermission() -> void:
 	stage = Stage.INTERMISSION
-	if PlayerInfo.wave % BOSS_EVERY == 0: 
+	if wave % BOSS_EVERY == 0: 
 		var random_boss: Dictionary = bosses.pick_random()
 		spawn_spawner(random_boss["resource"])
 	else: generate_enemies()
 	start(intermission_time)
 
 func _finish_wave(cleared: bool) -> void:
-	if cleared: PlayerInfo.add_score(50 * PlayerInfo.wave)
-	PlayerInfo.wave += 1
+	if cleared: get_tree().current_scene.add_score(50 * wave)
+	wave += 1
 	_begin_intermission()
 
 func _boss_defeated() -> void:
-	PlayerInfo.wave += 1
+	wave += 1
 	$"../cam/ui".show_message("BOSS DEFEATED", 3.0, Color.YELLOW)
 	_begin_intermission()

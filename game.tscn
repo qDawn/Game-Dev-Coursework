@@ -335,11 +335,13 @@ script = ExtResource("1_7jktm")
 [node name="Background" type="Sprite2D" parent="." unique_id=550293809]
 
 [node name="Player" parent="." unique_id=737089679 instance=ExtResource("2_ryrav")]
+unique_name_in_owner = true
 
 [node name="DeathMenu" type="CanvasLayer" parent="." unique_id=1492261293]
 script = ExtResource("3_7jktm")
 
 [node name="wave_spawner" parent="." unique_id=51660128 instance=ExtResource("4_hve3p")]
+unique_name_in_owner = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=544543118]
 show_behind_parent = true

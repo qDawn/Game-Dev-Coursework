@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 PlayerInfo="*uid://cl56mk6ggg66i"
-Highscores="*uid://dmjs4dh0qkc8o"
 Options="*uid://ca3tnnt84sln4"
 
 [display]
