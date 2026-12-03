@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://rat5iihyv232"]
+
+[ext_resource type="PackedScene" uid="uid://mq4hucp4nyfe" path="res://projectiles/basic_bullet.tscn" id="1_vxfgg"]
+[ext_resource type="Texture2D" uid="uid://cma1sats43rt3" path="res://assets/sprites/projectiles/spirit.png" id="2_4n7jf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rewwm"]
+radius = 8.0
+
+[node name="basic_bullet_spirit" unique_id=2096292205 instance=ExtResource("1_vxfgg")]
+
+[node name="sprite" parent="." index="0" unique_id=1491523117]
+texture = ExtResource("2_4n7jf")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=310515303]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_rewwm")

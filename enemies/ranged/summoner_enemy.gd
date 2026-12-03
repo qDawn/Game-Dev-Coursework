@@ -20,6 +20,7 @@ func _ready() -> void:
 	ability_cooldown = 10.0
 	max_summons = 5
 	ability_duration = 1.0
+	default_bullet = load("res://projectiles/basic_bullet_spirit.tscn")
 
 func _physics_process(delta: float) -> void:
 	if not $ability_active.is_stopped(): return
