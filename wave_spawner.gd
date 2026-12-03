@@ -33,7 +33,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	match stage:
 		Stage.INTERMISSION:
-			if (wave) % BOSS_EVERY == 0:
+			if (wave) % BOSS_EVERY == 0 and PlayerInfo.endless:
 				status_text = "Something's not right..."
 			else:
 				status_text = "Wave %d begins in %d" % [wave, ceili(time_left)]
@@ -95,7 +95,7 @@ func get_valid_enemy_spawn_position() -> Vector2:
 func _on_timeout() -> void:
 	match stage:
 		Stage.INTERMISSION: 
-			if wave % BOSS_EVERY == 0:
+			if wave % BOSS_EVERY == 0 and PlayerInfo.endless:
 				activate_spawners()
 				$"../cam/ui".show_message("THE BOSS AWAKENS", 4.0, Color.YELLOW)
 				$"../cam/ui".flash_vignette()
@@ -104,7 +104,8 @@ func _on_timeout() -> void:
 			else:
 				activate_spawners()
 				stage = Stage.ACTIVE
-				start(wave_time_limit)
+				if PlayerInfo.endless: 
+					start(wave_time_limit)
 				#$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
 		Stage.ACTIVE: _finish_wave(false)
 
@@ -124,8 +125,9 @@ func _begin_intermission() -> void:
 func _finish_wave(cleared: bool) -> void:
 	if cleared: 
 		get_tree().current_scene.add_score(50 * wave)
+	
 
-	if not PlayerInfo.endless and not waves:
+	if not PlayerInfo.endless and waves.is_empty():
 		PlayerInfo.increment_level()
 		get_tree().change_scene_to_file("res://menus/main_menu.tscn")
 		return
