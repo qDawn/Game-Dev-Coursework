@@ -11,7 +11,7 @@ var minion_types: Array[String] = ["res://enemies/ranged/shooters/basic_shooter.
 									"res://enemies/melee/jump_melee.tscn"]
 
 var bullet_arms: int = 2
-var fire_interval: float = 0.5
+var fire_interval: float = 0.4
 var turn_speed: float = 1.2
 var bullet_speed: float = 200
 var bullet_damage: float = 10

@@ -49,7 +49,8 @@ func _process(_delta: float) -> void:
 					status_text = "Clear the wave! (%d)" % ceili(time_left)
 				else:
 					status_text = "Clear the wave!"
-			if alive_enemy_count() == 0 and not get_tree().get_nodes_in_group("enemy_spawner"): _finish_wave(true)
+			if alive_enemy_count() == 0 and not get_tree().get_nodes_in_group("enemy_spawner"): 
+				_finish_wave(true)
 		
 		Stage.BOSS:
 			status_text = "Defeat the boss!"
@@ -98,23 +99,23 @@ func get_valid_enemy_spawn_position() -> Vector2:
 	
 func _on_timeout() -> void:
 	match stage:
-		Stage.INTERMISSION: 
-				if PlayerInfo.endless:
-					if wave % BOSS_EVERY == 0 or boss_prepped:
-						activate_spawners()
-						$"../cam/ui".show_message("THE BOSS AWAKENS", 4.0, Color.YELLOW)
-						$"../cam/ui".flash_vignette()
-						await get_tree().create_timer(0.1).timeout
-						stage = Stage.BOSS
-						boss_prepped = false
-						return
-					start(wave_time_limit)
-					#$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
-					
-				activate_spawners()
-				stage = Stage.ACTIVE
+		Stage.INTERMISSION:
+			if wave % BOSS_EVERY == 0 or boss_prepped:
+					activate_spawners()
+					$"../cam/ui".show_message("THE BOSS AWAKENS", 4.0, Color.YELLOW)
+					$"../cam/ui".flash_vignette()
+					await get_tree().create_timer(0.1).timeout
+					stage = Stage.BOSS
+					boss_prepped = false
+					return
+			if PlayerInfo.endless:
+				start(wave_time_limit)
+				#$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
+			activate_spawners()
+			stage = Stage.ACTIVE
 			
-		Stage.ACTIVE: _finish_wave(false)
+		Stage.ACTIVE: 
+			_finish_wave(false)
 
 func _begin_intermission() -> void:
 	stage = Stage.INTERMISSION

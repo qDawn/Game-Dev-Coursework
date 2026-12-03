@@ -37,5 +37,5 @@ metadata/_custom_type_script = "uid://dabdihv58cuif"
 [resource]
 script = ExtResource("1_dknnk")
 waves = Array[ExtResource("2_ntcjd")]([SubResource("Resource_5ehki"), SubResource("Resource_ywnu0"), SubResource("Resource_mq218"), SubResource("Resource_6sapl"), SubResource("Resource_id8m8")])
-title = "In the name of the holy order~!"
+title = "In the name of the holy order~☆!"
 metadata/_custom_type_script = "uid://ci1gxk5avjk8k"
