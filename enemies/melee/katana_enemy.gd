@@ -43,16 +43,16 @@ func _on_ability() -> bool:
 	if not super(): return false
 	damage = base_damage * 2
 	speed = base_speed * 1.5
-	$weapon.scale = Vector2(2,2)
-	$weapon_collision.scale = Vector2(2,2)
+	$sprite_ability.visible = true
+	$weapon/spr_ability.visible = true
 	return true
 
 func _on_ability_active_timeout() -> void:
 	super()
 	damage = base_damage
 	speed = base_speed
-	$weapon.scale = Vector2(1,1)
-	$weapon_collision.scale = Vector2(1,1)
+	$sprite_ability.visible = false
+	$weapon/spr_ability.visible = false
 	
 func _on_possession() -> void:
 	super()
