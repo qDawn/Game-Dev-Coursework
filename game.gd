@@ -14,6 +14,7 @@ func _ready() -> void:
 	connect("gameover",_on_gameover)
 	
 func _on_gameover() -> void:
+	PlayerInfo.last_score = score
 	PlayerInfo.add_high_score(score)
 	get_tree().call_deferred("change_scene_to_file","res://menus/death_menu.tscn")
 

@@ -3,8 +3,8 @@ extends Node
 var difficulty : float = 1
 var highest_level: int = 1
 var current_level: int = 1
-
 var endless: bool = true
+var last_score: float = 0
 
 var high_scores: Array[int] = []
 const SAVE_FILE_PATH: String = "user://high_scores.save"

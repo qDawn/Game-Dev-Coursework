@@ -6,14 +6,12 @@ script/source = "extends CanvasLayer
 @onready var score_label: Label = $CenterContainer/VBoxContainer/ScoreLabel
 
 func _ready() -> void:
-	score_label.text = \"Final score: %s\" % PlayerInfo.score
+	score_label.text = \"Final score: %s\" % PlayerInfo.last_score
 
 func _on_restart_button_pressed() -> void:
-	PlayerInfo.start_new_run()
 	get_tree().change_scene_to_file(\"res://game.tscn\")
 
 func _on_menu_button_pressed() -> void:
-	PlayerInfo.start_new_run()
 	get_tree().change_scene_to_file(\"res://menus/main_menu.tscn\")
 
 func _on_quit_button_pressed() -> void:

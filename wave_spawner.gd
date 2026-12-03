@@ -27,9 +27,7 @@ func _ready() -> void:
 	else:
 		var all_levels: LevelData = load("res://levels/level_data.gd").new()
 		var current_level: Level = all_levels.levels[PlayerInfo.current_level - 1]
-		print(current_level.waves)
-		
-		
+		waves = current_level.waves
 	_begin_intermission()
 
 func _process(_delta: float) -> void:
