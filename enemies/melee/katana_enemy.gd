@@ -28,12 +28,6 @@ func _process(delta: float) -> void:
 					if body.state == "dead":
 						reset_ability = true
 
-		if reset_ability:
-			$ability_active.start()
-		elif not $ability_active.is_stopped():
-			$ability_active.stop()
-			_on_ability_active_timeout()
-
 func _on_attack(direction: Vector2) -> bool:
 	if not super(direction): return false
 	reset_ability = false
@@ -54,6 +48,10 @@ func _on_ability_active_timeout() -> void:
 	$sprite_ability.visible = false
 	$weapon/spr_ability.visible = false
 	
+func _on_attack_end():
+	if not reset_ability:
+		_on_ability_active_timeout()
+
 func _on_possession() -> void:
 	super()
 	base_damage *= 1.5
