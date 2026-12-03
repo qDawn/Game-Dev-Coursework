@@ -8,8 +8,10 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_xfsss"]
 radius = 78.10249
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ncer4"]
+radius = 78.08969
+
 [node name="spike_enemy" unique_id=1378295628 instance=ExtResource("1_2quno")]
-collision_mask = 129
 script = ExtResource("2_jxsrh")
 
 [node name="sprite" parent="." index="1" unique_id=1078032425]
@@ -24,5 +26,15 @@ visible = false
 
 [node name="SparkParticle" parent="." index="14" unique_id=508475414 instance=ExtResource("4_4op5k")]
 top_level = true
-emitting = false
-one_shot = true
+
+[node name="damage_area" type="Area2D" parent="." index="15" unique_id=427523598]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damage_area" index="0" unique_id=541316831]
+shape = SubResource("CircleShape2D_ncer4")
+
+[node name="damage_timer" type="Timer" parent="." index="16" unique_id=1275089206]
+wait_time = 0.3
+autostart = true
+
+[connection signal="timeout" from="damage_timer" to="." method="_on_damage_timer_timeout"]

@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://dgdmcmtslvtyj"]
+
+[ext_resource type="Script" uid="uid://ci1gxk5avjk8k" path="res://levels/level.gd" id="1_y6che"]
+[ext_resource type="Script" uid="uid://dabdihv58cuif" path="res://levels/wave.gd" id="2_q7a7k"]
+[ext_resource type="PackedScene" uid="uid://bno1bbsktwtt8" path="res://enemies/ranged/shooters/basic_shooter.tscn" id="3_ugkxo"]
+[ext_resource type="PackedScene" uid="uid://4bjlne2f0iwv" path="res://enemies/ranged/shooters/spread_shooter.tscn" id="4_isqio"]
+[ext_resource type="PackedScene" uid="uid://d2mkh4wjcesqf" path="res://enemies/melee/spike_enemy.tscn" id="5_ojqyf"]
+[ext_resource type="PackedScene" uid="uid://bj6iw06pnx22b" path="res://enemies/ranged/shooters/smite_shooter.tscn" id="6_hcqhq"]
+[ext_resource type="PackedScene" uid="uid://bcbyxbm1txx8i" path="res://enemies/melee/katana_enemy.tscn" id="7_1rb4q"]
+[ext_resource type="PackedScene" uid="uid://bn26uw2a530px" path="res://enemies/melee/jump_melee.tscn" id="8_l1v1h"]
+[ext_resource type="PackedScene" uid="uid://cgeglg8plfcut" path="res://enemies/ranged/aoe_dot_shooter.tscn" id="9_ugkxo"]
+[ext_resource type="PackedScene" uid="uid://cjii0aebj2eeo" path="res://enemies/ranged/shooters/sniper_shooter.tscn" id="10_cl2g1"]
+
+[sub_resource type="Resource" id="Resource_o6pjr"]
+script = ExtResource("2_q7a7k")
+enemies = Array[PackedScene]([ExtResource("3_ugkxo"), ExtResource("4_isqio")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_4n7vl"]
+script = ExtResource("2_q7a7k")
+enemies = Array[PackedScene]([ExtResource("5_ojqyf")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_ngesy"]
+script = ExtResource("2_q7a7k")
+enemies = Array[PackedScene]([ExtResource("6_hcqhq"), ExtResource("6_hcqhq"), ExtResource("5_ojqyf")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_efgwy"]
+script = ExtResource("2_q7a7k")
+enemies = Array[PackedScene]([ExtResource("7_1rb4q"), ExtResource("8_l1v1h"), ExtResource("3_ugkxo")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_mu4vb"]
+script = ExtResource("2_q7a7k")
+enemies = Array[PackedScene]([ExtResource("5_ojqyf"), ExtResource("5_ojqyf"), ExtResource("9_ugkxo")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_sbjo6"]
+script = ExtResource("2_q7a7k")
+enemies = Array[PackedScene]([ExtResource("5_ojqyf"), ExtResource("5_ojqyf"), ExtResource("5_ojqyf"), ExtResource("10_cl2g1")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[resource]
+script = ExtResource("1_y6che")
+waves = Array[ExtResource("2_q7a7k")]([SubResource("Resource_o6pjr"), SubResource("Resource_4n7vl"), SubResource("Resource_ngesy"), SubResource("Resource_efgwy"), SubResource("Resource_mu4vb"), SubResource("Resource_sbjo6")])
+title = "Priest ball run."
+metadata/_custom_type_script = "uid://ci1gxk5avjk8k"

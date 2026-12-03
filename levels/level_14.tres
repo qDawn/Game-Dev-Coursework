@@ -48,5 +48,5 @@ metadata/_custom_type_script = "uid://dabdihv58cuif"
 [resource]
 script = ExtResource("1_uj2vm")
 waves = Array[ExtResource("2_j1vpg")]([SubResource("Resource_xfjkv"), SubResource("Resource_e5vkd"), SubResource("Resource_570x6"), SubResource("Resource_ed2kg"), SubResource("Resource_o501q"), SubResource("Resource_0ktog")])
-title = "(Competent) Heroes for hire!"
+title = "Calling all (Competent) Heroes!"
 metadata/_custom_type_script = "uid://ci1gxk5avjk8k"
