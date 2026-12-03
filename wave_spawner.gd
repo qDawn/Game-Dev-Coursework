@@ -69,9 +69,9 @@ func generate_enemies() -> void:
 			spawn_spawner(random_enemy["resource"])
 
 ## Method for spawning spawner
-func spawn_spawner(enemy_resource : String) -> void:
+func spawn_spawner(enemy_resource : PackedScene) -> void:
 	var enemy_spawn_ui: EnemySpawner = load(ENEMY_SPAWNER).instantiate()
-	enemy_spawn_ui.enemy = load(enemy_resource)
+	enemy_spawn_ui.enemy = enemy_resource
 	enemy_spawn_ui.global_position = get_valid_enemy_spawn_position()
 	add_child(enemy_spawn_ui)
 
@@ -116,12 +116,21 @@ func _begin_intermission() -> void:
 			spawn_spawner(random_boss["resource"])
 		else: 
 			generate_enemies()
-	
-			
+	else:
+		for enemy in waves.pop_front().enemies:
+			spawn_spawner(enemy)
 	start(intermission_time)
 
 func _finish_wave(cleared: bool) -> void:
-	if cleared: get_tree().current_scene.add_score(50 * wave)
+	if cleared: 
+		get_tree().current_scene.add_score(50 * wave)
+
+	
+	if not PlayerInfo.endless and not waves:
+		PlayerInfo.increment_level()
+		get_tree().change_scene_to_file("res://menus/main_menu.tscn")
+		return
+		
 	wave += 1
 	_begin_intermission()
 

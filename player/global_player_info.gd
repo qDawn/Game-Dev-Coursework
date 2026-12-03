@@ -10,8 +10,9 @@ var high_scores: Array[int] = []
 const SAVE_FILE_PATH: String = "user://high_scores.save"
 
 func increment_level() -> void:
-	highest_level += 1
-	current_level = highest_level
+	if current_level == highest_level:
+		highest_level += 1
+		current_level = highest_level
 
 ##Function for adding a new high score to the array of highscores
 func add_high_score(new_score: int) -> void:
