@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://daxubcfvc0jyf"]
+
+[ext_resource type="Script" uid="uid://ci1gxk5avjk8k" path="res://levels/level.gd" id="1_bpgma"]
+[ext_resource type="Script" uid="uid://dabdihv58cuif" path="res://levels/wave.gd" id="2_ywm6e"]
+[ext_resource type="PackedScene" uid="uid://bno1bbsktwtt8" path="res://enemies/ranged/shooters/basic_shooter.tscn" id="3_t3ewd"]
+[ext_resource type="PackedScene" uid="uid://darqnheyb4cf" path="res://enemies/special/suicide_bomber.tscn" id="4_ontb4"]
+[ext_resource type="PackedScene" uid="uid://4bjlne2f0iwv" path="res://enemies/ranged/shooters/spread_shooter.tscn" id="5_r441p"]
+
+[sub_resource type="Resource" id="Resource_avyc7"]
+script = ExtResource("2_ywm6e")
+enemies = Array[PackedScene]([ExtResource("3_t3ewd"), ExtResource("3_t3ewd")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_t3ewd"]
+script = ExtResource("2_ywm6e")
+enemies = Array[PackedScene]([ExtResource("4_ontb4"), ExtResource("4_ontb4")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_ontb4"]
+script = ExtResource("2_ywm6e")
+enemies = Array[PackedScene]([ExtResource("4_ontb4"), ExtResource("3_t3ewd"), ExtResource("3_t3ewd"), ExtResource("5_r441p")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_r441p"]
+script = ExtResource("2_ywm6e")
+enemies = Array[PackedScene]([ExtResource("3_t3ewd"), ExtResource("3_t3ewd"), ExtResource("4_ontb4"), ExtResource("4_ontb4"), ExtResource("4_ontb4")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[resource]
+script = ExtResource("1_bpgma")
+waves = Array[ExtResource("2_ywm6e")]([SubResource("Resource_avyc7"), SubResource("Resource_t3ewd"), SubResource("Resource_ontb4"), SubResource("Resource_r441p")])
+metadata/_custom_type_script = "uid://ci1gxk5avjk8k"

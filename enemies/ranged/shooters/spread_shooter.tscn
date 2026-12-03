@@ -8,10 +8,10 @@
 [node name="spread_shooter" unique_id=107408206 instance=ExtResource("1_t2xlx")]
 script = ExtResource("2_8iq72")
 
-[node name="sprite" parent="." index="0" unique_id=1078032425]
+[node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_ymdic")
 
-[node name="halo" parent="." index="1" unique_id=817740564]
+[node name="halo" parent="." index="2" unique_id=817740564]
 visible = true
 self_modulate = Color(1, 1, 1, 0)
 

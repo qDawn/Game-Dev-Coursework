@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://xixcuaptocff"]
+
+[ext_resource type="Script" uid="uid://ci1gxk5avjk8k" path="res://levels/level.gd" id="1_uno3a"]
+[ext_resource type="Script" uid="uid://dabdihv58cuif" path="res://levels/wave.gd" id="2_amtoq"]
+[ext_resource type="PackedScene" uid="uid://bno1bbsktwtt8" path="res://enemies/ranged/shooters/basic_shooter.tscn" id="3_wraee"]
+[ext_resource type="PackedScene" uid="uid://4bjlne2f0iwv" path="res://enemies/ranged/shooters/spread_shooter.tscn" id="4_26ukm"]
+
+[sub_resource type="Resource" id="Resource_wraee"]
+script = ExtResource("2_amtoq")
+enemies = Array[PackedScene]([ExtResource("3_wraee"), ExtResource("3_wraee")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_26ukm"]
+script = ExtResource("2_amtoq")
+enemies = Array[PackedScene]([ExtResource("4_26ukm"), ExtResource("3_wraee")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_32tqp"]
+script = ExtResource("2_amtoq")
+enemies = Array[PackedScene]([ExtResource("3_wraee"), ExtResource("3_wraee"), ExtResource("4_26ukm")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_flxvl"]
+script = ExtResource("2_amtoq")
+enemies = Array[PackedScene]([ExtResource("4_26ukm"), ExtResource("4_26ukm"), ExtResource("3_wraee"), ExtResource("3_wraee")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[resource]
+script = ExtResource("1_uno3a")
+waves = Array[ExtResource("2_amtoq")]([SubResource("Resource_wraee"), SubResource("Resource_26ukm"), SubResource("Resource_32tqp"), SubResource("Resource_flxvl")])
+metadata/_custom_type_script = "uid://ci1gxk5avjk8k"
