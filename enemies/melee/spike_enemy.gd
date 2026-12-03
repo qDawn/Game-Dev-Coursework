@@ -1,25 +1,21 @@
 extends "res://enemies/superclasses/enemy.gd"
 
+## How fast the ball moves
 var roll_speed: float = 250
-var possessed_speed_bonus: float = 1.5
-var drift: float = 0.5
-var hit_cooldown: float = 0.5
-var hit_zone_scale: float = 1.25
+var drift: float = 1
+## How fast the ball spins
 var spin_speed: float = 6.0
 
-var bounce_boost: float = 1.5
+## How much bouncing increases speed
+var bounce_boost: float = 1.2
 var boost_recovery: float = 300
 var squash_amount: float = 0.7
-var enemy_squash_amount: float = 0.5
 
-var armour: float = 0.5
-var ability_armour: float = 0.8
 var ability_speed_bonus: float = 1.4
 var ability_bounce_bonus: float = 1.5
 
 var roll_velocity: Vector2 = Vector2.ZERO
 var boost_speed: float = 0
-var hit_area: Area2D
 var sprite_base_scale: Vector2
 var squash_tween: Tween
 
@@ -41,7 +37,7 @@ func _on_possession() -> void:
 	max_health *= 1.5
 	current_health = max_health
 	roll_speed = 400
-	drift = 1.2
+	drift = 1.5
 	
 func _process(delta: float) -> void:
 	super(delta)
