@@ -27,6 +27,7 @@ func _ready() -> void:
 		$endless_button.hide()
 		$compendium_button.hide()
 		%difficulty_button.hide()
+		%level_selector.hide()
 
 func _on_difficulty_button_item_selected(index: int) -> void:
 	match index:
