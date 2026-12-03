@@ -4,13 +4,11 @@ var segments: int = 3
 var segment: int = 3
 const BASIC_BULLET = preload("uid://mq4hucp4nyfe")
 
-const BASIC_SHOOTER = preload("uid://bno1bbsktwtt8")
-const SPREAD_SHOOTER = preload("uid://4bjlne2f0iwv")
-const SNIPER_SHOOTER = preload("uid://cjii0aebj2eeo")
-const SUICIDE_BOMBER = preload("res://enemies/special/suicide_bomber.tscn")
-const JUMP_MELEE = preload("res://enemies/melee/jump_melee.tscn")
-
-var minion_types: Array[Resource] = [BASIC_SHOOTER, SPREAD_SHOOTER, SNIPER_SHOOTER, SUICIDE_BOMBER, JUMP_MELEE]
+var minion_types: Array[String] = ["res://enemies/ranged/shooters/basic_shooter.tscn", 
+									"res://enemies/ranged/shooters/spread_shooter.tscn", 
+									"res://enemies/ranged/shooters/sniper_shooter.tscn", 
+									"res://enemies/special/suicide_bomber.tscn", 
+									"res://enemies/melee/jump_melee.tscn"]
 
 var bullet_arms: int = 2
 var fire_interval: float = 0.5
@@ -67,7 +65,7 @@ func _physics_process(delta: float) -> void:
 func summon_minions(qty: int) -> void:
 	$'../cam/ui'.show_message("Take down the minions to break her shield!", 2)
 	for i in range(qty):
-		var minion: Enemy = minion_types.pick_random().instantiate()
+		var minion: Enemy = load(minion_types.pick_random()).instantiate()
 		minion.global_position = Vector2(global_position.x + randf_range(-600,600), global_position.y + randf_range(-600,600))
 		get_tree().current_scene.call_deferred("add_child", minion)
 		minion.difficulty_scale()

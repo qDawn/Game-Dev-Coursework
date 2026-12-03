@@ -1,26 +1,9 @@
 extends Timer
 
-#bosses
-const bosses: Array[String] = ["res://enemies/bosses/summoner_boss.tscn", "res://enemies/bosses/hero_party.tscn", "res://enemies/bosses/grand_priest.tscn"]
-const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/basic_shooter.tscn", "level_appearance": 1},
-									{"resource": "res://enemies/ranged/shooters/spread_shooter.tscn", "level_appearance": 1},
-									{"resource": "res://enemies/special/suicide_bomber.tscn", "level_appearance": 3},
-									{"resource": "res://enemies/ranged/shooters/sniper_shooter.tscn", "level_appearance": 3},
-									{"resource": "res://enemies/ranged/shooters/burst_shooter.tscn", "level_appearance": 5},
-									{"resource": "res://enemies/melee/jump_melee.tscn", "level_appearance": 5},
-									{"resource": "res://enemies/ranged/shooters/smite_shooter.tscn", "level_appearance": 7},
-									{"resource": "res://enemies/melee/katana_enemy.tscn", "level_appearance": 7},
-									{"resource": "res://enemies/ranged/shooters/aoe_dot_shooter.tscn", "level_appearance": 9},
-									{"resource": "res://enemies/ranged/bomber.tscn", "level_appearance": 9},
-									{"resource": "res://enemies/ranged/summoner_enemy.tscn", "level_appearance": 11},
-									{"resource": "res://enemies/melee/spike_enemy.tscn", "level_appearance": 11},
-									{"resource": "res://enemies/melee/reflect_enemy.tscn", "level_appearance": 13},
-									{"resource": "res://enemies/ranged/boulder_enemy.tscn", "level_appearance": 13},
-									{"resource": "res://enemies/melee/hammer_enemy.tscn", "level_appearance": 15},
-									{"resource": "res://enemies/melee/paladin_enemy.tscn", "level_appearance": 15},
-									]
-
+var bosses: Array[Dictionary]
+var enemies: Array[Dictionary]
 const ENEMY_SPAWNER = "res://spawnables/enemy_spawner.tscn"
+
 const BOSS_EVERY: int = 5
 var intermission_time: float = 3
 var wave_time_limit: float = 45
@@ -32,8 +15,15 @@ enum Stage {INTERMISSION, ACTIVE, BOSS}
 var stage: Stage = Stage.INTERMISSION
 var status_text: String = ""
 
+var is_endless: bool = true
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if is_endless:
+		var enemy_data = load("res://enemies/enemy_information.gd")
+		bosses = enemy_data.bosses
+		enemies = enemy_data.enemies
+	
 	_begin_intermission()
 
 func _process(_delta: float) -> void:
@@ -63,16 +53,15 @@ func alive_enemy_count() -> int:
 
 ## Method for determining what types of enemies to spawn
 func generate_enemies() -> void:
-	var max_level_appearance : int = PlayerInfo.wave + 2
-	var current_level_appearance : int = 0
+	var max_wave_total : int = PlayerInfo.wave + 2
+	var current_wave_total : int = 0
 	var count: int = 0
-	var available_enemies: Array[Dictionary] = enemies.filter(func(e: Dictionary): return e.get("level_appearance") <= PlayerInfo.wave)
-	while current_level_appearance < max_level_appearance and count <= 5:
-		# gets a random key from enemies
+	var available_enemies: Array[Dictionary] = enemies.filter(func(e: Dictionary): return e.get("endless_appearance") <= PlayerInfo.wave)
+	while current_wave_total < max_wave_total and count <= 5:
 		var random_enemy: Dictionary = available_enemies.pick_random()
-		var level_appearance : int = random_enemy["level_appearance"]
-		if level_appearance + current_level_appearance <= max_level_appearance: 
-			current_level_appearance += level_appearance
+		var endless_appearance : int = random_enemy["endless_appearance"]
+		if endless_appearance + current_wave_total <= max_wave_total: 
+			current_wave_total += endless_appearance
 			spawn_spawner(random_enemy["resource"])
 
 ## Method for spawning spawner
@@ -117,7 +106,9 @@ func _on_timeout() -> void:
 
 func _begin_intermission() -> void:
 	stage = Stage.INTERMISSION
-	if PlayerInfo.wave % BOSS_EVERY == 0: spawn_spawner(bosses.pick_random())
+	if PlayerInfo.wave % BOSS_EVERY == 0: 
+		var random_boss: Dictionary = bosses.pick_random()
+		spawn_spawner(random_boss["resource"])
 	else: generate_enemies()
 	start(intermission_time)
 
