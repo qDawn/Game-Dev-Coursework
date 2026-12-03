@@ -14,7 +14,7 @@ func _ready() -> void:
 	#level loading
 	%level_selector.add_item("Tutorial", 0)
 	
-	for i in range(1, min(PlayerInfo.highest_level+1,13) ):
+	for i in range(1, min(PlayerInfo.highest_level+1,15)):
 		%level_selector.add_item("Level %s" % i, i)
 	
 	var current_level: int = %level_selector.item_count-1

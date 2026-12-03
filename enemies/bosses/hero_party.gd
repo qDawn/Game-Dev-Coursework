@@ -21,7 +21,7 @@ func _physics_process(_delta: float) -> void:
 func _on_take_damage(d: float) -> void:
 	self.current_health -= d
 	if self.current_health < 0:
-		if %Player.possession_target.possession_target:
+		if is_inside_tree() and %Player.possession_target.possession_target:
 			%Player.possession_target.emit_signal("cancel_possession")
 		queue_free()
 
