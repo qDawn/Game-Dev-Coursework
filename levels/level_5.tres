@@ -9,7 +9,7 @@
 
 [sub_resource type="Resource" id="Resource_b2xv8"]
 script = ExtResource("2_wqbat")
-enemies = Array[PackedScene]([ExtResource("3_pjug4"), ExtResource("3_pjug4")])
+enemies = Array[PackedScene]([ExtResource("3_pjug4"), ExtResource("5_mqk30")])
 metadata/_custom_type_script = "uid://dabdihv58cuif"
 
 [sub_resource type="Resource" id="Resource_lmvv4"]

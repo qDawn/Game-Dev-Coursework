@@ -8,7 +8,7 @@
 
 [sub_resource type="Resource" id="Resource_tmfte"]
 script = ExtResource("2_hsws6")
-enemies = Array[PackedScene]([ExtResource("3_xbwtf"), ExtResource("3_xbwtf")])
+enemies = Array[PackedScene]([ExtResource("3_xbwtf"), ExtResource("5_4s1ec")])
 metadata/_custom_type_script = "uid://dabdihv58cuif"
 
 [sub_resource type="Resource" id="Resource_xbwtf"]
