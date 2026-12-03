@@ -18,16 +18,14 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	super(_delta)
 
-func _on_decay_timer_timeout() -> void:
-	#lose 5% health 
-	current_health -= int(max_health*0.1)
-	if current_health <= 0 and state == 'possessed': 
-		#send signal to player that the possessed vessel has died.
-		get_tree().get_first_node_in_group('player').emit_signal('cancel_possession')
-		revive()
-
 func _on_defeat() -> void:
-	get_tree().get_first_node_in_group('player').emit_signal('cancel_possession')
+	if state == 'possessed':
+		revive()
+		get_tree().get_first_node_in_group('player').emit_signal('cancel_possession')
+	else:
+		super()
+
+func _on_cancel_possession() -> void:
 	revive()
 
 func _on_possession_window_timeout() -> void:

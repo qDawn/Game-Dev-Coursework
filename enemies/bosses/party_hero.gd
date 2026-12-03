@@ -19,7 +19,7 @@ func _ready() -> void:
 	attack_cooldown = 3
 
 func _on_attack(direction: Vector2) -> bool:
-	if PlayerInfo.possession_target and PlayerInfo.possession_target.is_in_group("hero_party"): 
+	if get_tree().current_scene.get_node('%Player').possession_target and get_tree().current_scene.get_node('%Player').possession_target.is_in_group("hero_party"): 
 		$dialogue.visible = true
 		return false
 	$dialogue.visible = false
@@ -27,7 +27,7 @@ func _on_attack(direction: Vector2) -> bool:
 	return super(direction)
 
 func _on_ability() -> bool:
-	if PlayerInfo.possession_target and PlayerInfo.possession_target.is_in_group("hero_party"): return false
+	if get_tree().current_scene.get_node('%Player').possession_target and get_tree().current_scene.get_node('%Player').possession_target.is_in_group("hero_party"): return false
 	if not super(): return false
 	speed *= 3
 	return true
@@ -44,7 +44,7 @@ func fire_bullet(direction: Vector2, b_speed: float, b_damage: float, bullet_typ
 	return b
 
 func _on_take_damage(d: float) -> void:
-	if PlayerInfo.possession_target and PlayerInfo.possession_target.is_in_group("hero_party"): d *= 2
+	if get_tree().current_scene.get_node('%Player').possession_target and get_tree().current_scene.get_node('%Player').possession_target.is_in_group("hero_party"): d *= 2
 	
 	var tween_damage: Tween = get_tree().create_tween()
 	tween_damage.tween_property($sprite,"self_modulate",Color(1,0,0),0.1)

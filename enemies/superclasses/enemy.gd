@@ -180,6 +180,9 @@ func _on_possession() -> void:
 	add_to_group("ally")
 	#hide the corpse timer bar
 	$corpse_timer.hide()
+	
+func _on_cancel_possession() -> void:
+	queue_free()
 
 func _on_decay_timer_timeout() -> void:
 	#lose 5% health 

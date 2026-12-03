@@ -110,13 +110,9 @@ func _on_possession():
 
 func _on_cancel_possession():
 	#delete enemy
-	possession_target.immortal = false
-	possession_target._on_defeat()
+	possession_target._on_cancel_possession()
 	#reset the possession target
 	possession_target = null
-	#Target is updated for all enemies 
-	for enemy : Enemy in get_tree().get_nodes_in_group("enemy"):
-		enemy._on_retarget_cooldown_timeout()
 	#reset visibility and hitbox
 	$sprite.visible = true
 	$hitbox.disabled = false
