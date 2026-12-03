@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://2xaovhhue8xj"]
 
-[ext_resource type="Script" uid="uid://dobb42kyhilr3" path="res://particles/explosion_particle.gd" id="1_1beiy"]
+[ext_resource type="Script" uid="uid://hbu4o3dqirsj" path="res://particles/spark_particle.gd" id="1_1beiy"]
 
 [sub_resource type="Curve" id="Curve_ag6qe"]
 _data = [Vector2(0.012315273, 0.8444444), 0.0, 0.0, 0, 0, Vector2(1, 0.26111108), 0.0, 0.0, 0, 0]

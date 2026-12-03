@@ -136,3 +136,5 @@ func _on_take_damage(d: float) -> void:
 		d *= 1.0 - (ability_armour if ability_active() else armour)
 	super(d)
 	
+func on_hit_particle(pos : Vector2) -> void:
+	spawn_particle(hit_particle, pos, "Spark")

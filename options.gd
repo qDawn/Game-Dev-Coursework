@@ -1,8 +1,9 @@
 extends Node
 
+
 const CONFIG_PATH: String = "user://config.ini"
 var config : ConfigFile = ConfigFile.new()
-
+var particle_option = {}
 
 func save_options() -> void:
 	config.save(CONFIG_PATH)
@@ -11,6 +12,8 @@ func save_options() -> void:
 func set_option(section : String, key : String, value: String) -> void:
 	config.set_value(section, key, value)
 	
+func set_option_bool(section : String, key : String, value: bool) -> void:
+	config.set_value(section, key, value)
 
 func set_controls_option(section : String, key : String, value: Dictionary) -> void:
 	config.set_value(section, key, value)	
@@ -19,6 +22,7 @@ func load_options() -> void:
 	var err = config.load(CONFIG_PATH)
 	if err == OK:	
 		load_controls()
+		load_particles()
 	
 func load_controls() -> void:
 	for action in config.get_section_keys("controls"):
@@ -34,3 +38,16 @@ func load_controls() -> void:
 			
 		InputMap.action_erase_events(action)
 		InputMap.action_add_event(action, event)
+
+func load_visuals() -> void:
+	load_particles()
+	
+func load_particles() -> void:
+	for particle in config.get_section_keys("particle"):
+		var val = config.get_value("particle", particle)
+		particle_option[particle] = val
+		 
+func particle_toggled(particle : String) -> bool:
+	if particle_option.has(particle):
+		return particle_option[particle]
+	return false

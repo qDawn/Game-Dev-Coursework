@@ -2,7 +2,7 @@ extends "res://enemies/superclasses/melee_enemy.gd"
 
 var ability_range : int
 const BASE_SPEED: float = 250
-const REFLECT_PARTICLE = preload("uid://2xaovhhue8xj")
+const SPARK_PARTICLE = preload("uid://2xaovhhue8xj")
 
 func _ready() -> void:
 	super()
@@ -50,10 +50,5 @@ func _on_reflect_area_area_entered(area: Area2D) -> void:
 		area.direction = -area.direction
 		area.attacking_group = "ally" if is_in_group("enemy") else "enemy"
 		area.add_to_group("reflected")
-		on_reflect_particle(area.global_position)
+		spawn_particle(SPARK_PARTICLE, global_position, "Spark")
 		
-func on_reflect_particle(pos) -> void:
-	var particle : GPUParticles2D = REFLECT_PARTICLE.instantiate()
-	particle.global_position = pos
-	particle.restart()
-	get_tree().current_scene.add_child(particle)

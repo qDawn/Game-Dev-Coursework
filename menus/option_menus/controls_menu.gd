@@ -14,12 +14,6 @@ func _ready() -> void:
 		button.get_node("bind").text = bind
 		is_duplicate(bind)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	if $Return.button_pressed:
-		get_parent().get_node("OptionMenu").show()
-		queue_free()
-
 func is_duplicate(bind : String) -> bool:
 	if binds.has(bind):
 		cur_button.get_node("bind").text = "Selected bind is already used"
@@ -65,5 +59,7 @@ func save_bind(event : InputEvent) -> void:
 	
 func get_bind(button : Button) -> String:
 	return InputMap.action_get_events(button.name)[0].as_text().trim_suffix(" - Physical")
-	
-		
+
+func _on_return_pressed() -> void:
+	get_parent().get_node("OptionMenu").show()
+	queue_free()

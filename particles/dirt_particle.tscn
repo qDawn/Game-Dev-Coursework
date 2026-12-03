@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dns6xfl7l5dqm"]
+
+[ext_resource type="Script" uid="uid://c42gf128m2hre" path="res://particles/dirt_particle.gd" id="1_0juw2"]
+
+[sub_resource type="Curve" id="Curve_ag6qe"]
+_data = [Vector2(0.012315273, 0.8444444), 0.0, 0.0, 0, 0, Vector2(1, 0.4076087), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_a3iqw"]
+curve = SubResource("Curve_ag6qe")
+
+[sub_resource type="Curve" id="Curve_wug2q"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9482758, 0.4048913), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_wug2q"]
+curve = SubResource("Curve_wug2q")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qiun7"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+direction = Vector3(0, 1, 0)
+spread = 135.0
+initial_velocity_min = 255.62999
+initial_velocity_max = 395.46
+gravity = Vector3(0, 100, 0)
+scale_min = 10.0
+scale_max = 25.0
+scale_curve = SubResource("CurveTexture_wug2q")
+color = Color(0.5115209, 0.43105707, 0.20996183, 1)
+alpha_curve = SubResource("CurveTexture_a3iqw")
+
+[node name="DirtParticle" type="GPUParticles2D" unique_id=2001941817]
+emitting = false
+amount = 32
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_qiun7")
+script = ExtResource("1_0juw2")

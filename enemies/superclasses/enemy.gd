@@ -230,12 +230,16 @@ func _on_retarget_cooldown_timeout() -> void:
 			best = d
 			target = t
 
-# Spawns a particle when the enemy is hit. Default to blood	
+# Spawns a particle at given position
+func spawn_particle(particle : PackedScene, pos : Vector2, type : String) -> void:
+	if Options.particle_toggled(type):
+		var p : GPUParticles2D = particle.instantiate()
+		p.global_position = pos
+		p.restart()
+		get_tree().current_scene.add_child(p)
+		
 func on_hit_particle(pos : Vector2) -> void:
-	var particle : GPUParticles2D = hit_particle.instantiate()
-	particle.global_position = pos
-	particle.restart()
-	get_tree().current_scene.add_child(particle)
+	spawn_particle(hit_particle, pos, "Blood")
 	
 func difficulty_scale() -> void:
 	#changes some stats of the enemy to scale with difficulty

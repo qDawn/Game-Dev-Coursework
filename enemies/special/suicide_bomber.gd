@@ -1,5 +1,6 @@
 extends "res://enemies/superclasses/enemy.gd"
 
+const EXPLOSION_PARTICLE = preload("uid://r8tbki02yhy")
 ##how close to the player it needs to be to begin explosion timer
 var trigger_range: float = 90
 ##seconds it takes to explode once triggered
@@ -7,6 +8,7 @@ var fuse_time: float = 0.4
 ##radius of the explosion
 var blast_radius: float = 120
 var exploded : bool = false
+
 
 func _ready() -> void:
 	super()
@@ -72,11 +74,7 @@ func _spawn_blast_effect() -> void:
 	tween_fade.tween_property(flash, "modulate:a", 0.0, 0.3)
 	tween_fade.tween_callback(flash.queue_free)
 	
-	# explosion particles
-	var explosion_particle : GPUParticles2D = preload("uid://r8tbki02yhy").instantiate()
-	explosion_particle.global_position = global_position
-	explosion_particle.restart()
-	get_tree().current_scene.add_child(explosion_particle)
+	spawn_particle(EXPLOSION_PARTICLE, global_position, "Explosion")
 
 func _on_natural_timer_timeout() -> void:
 	emit_signal("take_damage",self.max_health*0.1)

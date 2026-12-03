@@ -40,3 +40,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Return
 "
+
+[connection signal="pressed" from="VBoxContainer/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="VBoxContainer/Visuals" to="." method="_on_visuals_pressed"]
+[connection signal="pressed" from="VBoxContainer/Return" to="." method="_on_return_pressed"]

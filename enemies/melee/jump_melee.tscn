@@ -29,10 +29,10 @@ texture = ExtResource("3_gnc3i")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="aoe" index="1" unique_id=1939297899]
 shape = SubResource("CircleShape2D_ncer4")
 
-[node name="sprite" parent="." index="1" unique_id=1078032425]
+[node name="sprite" parent="." index="2" unique_id=1078032425]
 texture = ExtResource("4_gnc3i")
 
-[node name="collision_shape" parent="." index="3" unique_id=1561700062]
+[node name="collision_shape" parent="." index="4" unique_id=1561700062]
 position = Vector2(-2, -2.5)
 shape = SubResource("RectangleShape2D_m4fy7")
 

@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://kxrvwgq308ln"]
+
+[ext_resource type="Script" uid="uid://dmgajlo4mke6j" path="res://menus/option_menus/visuals_menu.gd" id="1_wr7pk"]
+
+[node name="VisualsMenu" type="CanvasLayer" unique_id=1329202241]
+process_mode = 2
+script = ExtResource("1_wr7pk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=70219905]
+process_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.25252834, 0.2528548, 0.24476275, 1)
+
+[node name="Return" type="Button" parent="." unique_id=907113061]
+offset_left = 465.0
+offset_top = 530.0
+offset_right = 661.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 48
+text = "RETURN"
+
+[node name="Control" type="Control" parent="." unique_id=1360243757]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Blood" type="CheckButton" parent="Control" unique_id=419888530]
+layout_mode = 0
+offset_left = 19.0
+offset_top = -1.0
+offset_right = 243.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 48
+text = "Blood
+"
+
+[node name="Impact" type="CheckButton" parent="Control" unique_id=1253336052]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 82.0
+offset_right = 237.0
+offset_bottom = 157.0
+theme_override_font_sizes/font_size = 48
+text = "Impact"
+
+[node name="Holy" type="CheckButton" parent="Control" unique_id=1985153535]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 179.0
+offset_right = 238.0
+offset_bottom = 254.0
+theme_override_font_sizes/font_size = 48
+text = "Holy"
+
+[node name="Environment" type="CheckButton" parent="Control" unique_id=827637170]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 267.0
+offset_right = 359.0
+offset_bottom = 342.0
+theme_override_font_sizes/font_size = 48
+text = "Environment"
+
+[node name="Explosion" type="CheckButton" parent="Control" unique_id=1374548978]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 353.0
+offset_right = 277.0
+offset_bottom = 428.0
+theme_override_font_sizes/font_size = 48
+text = "Explosion"
+
+[node name="Spark" type="CheckButton" parent="Control" unique_id=375404244]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 436.0
+offset_right = 229.0
+offset_bottom = 511.0
+theme_override_font_sizes/font_size = 48
+text = "Spark"
+
+[connection signal="pressed" from="Return" to="." method="_on_return_pressed"]

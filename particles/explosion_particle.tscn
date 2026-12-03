@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dobb42kyhilr3" path="res://particles/explosion_particle.gd" id="1_0yhi6"]
 
 [sub_resource type="Curve" id="Curve_ag6qe"]
-_data = [Vector2(0.012315273, 0.8444444), 0.0, 0.0, 0, 0, Vector2(1, 0.26111108), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.012315273, 0.8444444), 0.0, 0.0, 0, 0, Vector2(1, 0.4076087), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_a3iqw"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2stwbgdb60wu" path="res://spawnables/aoe_dot.gd" id="1_y77n8"]
 [ext_resource type="Texture2D" uid="uid://bn6yt7d6rhjpq" path="res://assets/sprites/ui/aoe_dot.png" id="2_y77n8"]
+[ext_resource type="PackedScene" uid="uid://d20wv0k8n81ar" path="res://particles/cross_particle.tscn" id="3_ccwvn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_40x2b"]
 radius = 128.0
@@ -24,6 +25,8 @@ autostart = true
 [node name="damage_timer" type="Timer" parent="." unique_id=1967823838]
 wait_time = 0.5
 autostart = true
+
+[node name="CrossParticle" parent="." unique_id=508475414 instance=ExtResource("3_ccwvn")]
 
 [connection signal="timeout" from="expiry_timer" to="." method="_on_expiry_timer_timeout"]
 [connection signal="timeout" from="damage_timer" to="." method="_on_damage_timer_timeout"]

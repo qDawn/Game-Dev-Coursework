@@ -20,12 +20,9 @@ func _process(_delta: float) -> void:
 		$ColorRect.visible = true
 		paused = true
 
-	elif Input.is_action_just_pressed("pause") and paused:
-		_on_resume_pressed()
 
 func _on_main_menu_pressed() -> void:
 	get_tree().paused = false
-	PlayerInfo.start_new_run()
 	get_tree().change_scene_to_file(MAIN_MENU)
 
 func _on_resume_pressed() -> void:
