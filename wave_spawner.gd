@@ -24,9 +24,7 @@ func _ready() -> void:
 		bosses = enemy_data.bosses
 		enemies = enemy_data.enemies
 		
-	spawn_enemy("res://enemies/bosses/hero_party.tscn")
-	activate_spawners()
-	#_begin_intermission()
+	_begin_intermission()
 
 func _process(_delta: float) -> void:
 	match stage:

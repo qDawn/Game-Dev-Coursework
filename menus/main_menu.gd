@@ -45,7 +45,7 @@ func _on_story_button_pressed() -> void:
 		get_tree().change_scene_to_file("res://tutorial.tscn")
 	else:
 		var level_data: LevelData = load("res://levels/level_data.gd").new()
-		if PlayerInfo.level < level_data.levels.size():
+		if PlayerInfo.current_level < level_data.levels.size():
 			PlayerInfo.endless = false
 		else:
 			PlayerInfo.endless = true
