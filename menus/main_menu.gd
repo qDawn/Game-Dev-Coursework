@@ -67,4 +67,3 @@ func _on_credits_button_pressed() -> void:
 
 func _on_level_selector_item_selected(index: int) -> void:
 	PlayerInfo.current_level = index
-	print(PlayerInfo.current_level)
