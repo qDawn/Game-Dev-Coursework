@@ -15,15 +15,16 @@ enum Stage {INTERMISSION, ACTIVE, BOSS}
 var stage: Stage = Stage.INTERMISSION
 var status_text: String = ""
 
-var endless: bool = true
 var wave: int = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if endless:
-		var enemy_data = load("res://enemies/enemy_data.gd")
+	if PlayerInfo.endless:
+		var enemy_data: EnemyData = load("res://enemies/enemy_data.gd").new()
 		bosses = enemy_data.bosses
 		enemies = enemy_data.enemies
+		
+		
 	_begin_intermission()
 
 func _process(_delta: float) -> void:
@@ -106,10 +107,14 @@ func _on_timeout() -> void:
 
 func _begin_intermission() -> void:
 	stage = Stage.INTERMISSION
-	if wave % BOSS_EVERY == 0: 
-		var random_boss: Dictionary = bosses.pick_random()
-		spawn_spawner(random_boss["resource"])
-	else: generate_enemies()
+	if PlayerInfo.endless:
+		if wave % BOSS_EVERY == 0: 
+			var random_boss: Dictionary = bosses.pick_random()
+			spawn_spawner(random_boss["resource"])
+		else: 
+			generate_enemies()
+	
+			
 	start(intermission_time)
 
 func _finish_wave(cleared: bool) -> void:

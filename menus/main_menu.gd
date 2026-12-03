@@ -1,48 +1,58 @@
 extends Control
 
 func _ready() -> void:
+	#highscore loading
 	PlayerInfo.load_high_scores()
 	var highscore_str: String = "Top highscores\n"
 	for highscore in PlayerInfo.high_scores:
 		highscore_str += "%s\n" % highscore
 	$highscores_label.text = highscore_str
-	%difficulty_button.select(difficulty_to_index(PlayerInfo.difficulty))
-	$story_button/Label.text = "Story- %s" % PlayerInfo.level
 	
-	if PlayerInfo.level < 1:
+	#difficulty loading
+	%difficulty_button.select(difficulty_to_index(PlayerInfo.difficulty))
+	
+	#level loading
+	$story_button/level_selector.add_item("Tutorial", 0)
+	
+	for i in range(1, PlayerInfo.highest_level+1):
+		$story_button/level_selector.add_item("Level %s" % i, i)
+	$story_button/level_selector.select(PlayerInfo.highest_level)
+	
+	#first play
+	if PlayerInfo.highest_level < 1:
 		$endless_button.hide()
 		$compendium_button.hide()
 		%difficulty_button.hide()
 
 func _on_difficulty_button_item_selected(index: int) -> void:
 	match index:
-		0:
-			PlayerInfo.difficulty = 0.75 # easy
-		1:
-			PlayerInfo.difficulty = 1.0 # normal
-		2:
-			PlayerInfo.difficulty = 1.25 # hard
-	PlayerInfo.difficulty_scale()
+		0: PlayerInfo.difficulty = 0.75 # easy
+		1: PlayerInfo.difficulty = 1.0 # normal
+		2: PlayerInfo.difficulty = 1.25 # hard
 
 func difficulty_to_index(difficulty : float) -> int:
 	match difficulty:
-		0.75:
-			return 0
-		1.0:
-			return 1
-		1.25:
-			return 2
+		0.75: return 0
+		1.0: return 1
+		1.25: return 2
 	return -1
 
 func _on_settings_button_pressed() -> void:
 	pass # Replace with function body.
 
 func _on_story_button_pressed() -> void:
-	if PlayerInfo.level == 0:
+	if PlayerInfo.current_level == 0:
 		get_tree().change_scene_to_file("res://tutorial.tscn")
-	
+	else:
+		var level_data: LevelData = load("res://levels/level_data.gd").new()
+		if PlayerInfo.level < level_data.levels.size():
+			PlayerInfo.endless = false
+		else:
+			PlayerInfo.endless = true
+		get_tree().change_scene_to_file("res://game.tscn")
 
 func _on_endless_button_pressed() -> void:
+	PlayerInfo.endless = true
 	Options.load_options()
 	get_tree().change_scene_to_file("res://game.tscn")
 
@@ -54,3 +64,7 @@ func _on_compendium_button_pressed() -> void:
 
 func _on_credits_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://menus/credit_menu.tscn")
+
+func _on_level_selector_item_selected(index: int) -> void:
+	PlayerInfo.current_level = index
+	print(PlayerInfo.current_level)
