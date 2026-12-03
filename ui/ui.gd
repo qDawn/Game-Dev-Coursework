@@ -18,7 +18,6 @@ var boss_dividers: Array[ColorRect] = []
 var message_tween: Tween
 
 func _ready() -> void:
-	add_to_group("hud")
 	connect("health_changed",on_health_changed)
 	connect("possession_health_changed", on_possession_health_changed)
 	connect("score_changed",on_score_changed)
@@ -27,8 +26,6 @@ func _ready() -> void:
 	emit_signal("score_changed")
 
 func _process(_delta: float) -> void:
-	score_label.text = "Score  %d" % get_tree().current_scene.score
-	
 	#possession health ui
 	if %Player.possession_target:
 		$possession_health_bar.visible = true

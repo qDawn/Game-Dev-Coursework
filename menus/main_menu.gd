@@ -1,6 +1,5 @@
 extends Control
 
-
 func _ready() -> void:
 	PlayerInfo.load_high_scores()
 	var highscore_str: String = "Top highscores\n"

@@ -3,6 +3,7 @@ extends Node
 var difficulty : float = 1
 var level: int = 1
 
+
 var high_scores: Array[int] = []
 const SAVE_FILE_PATH: String = "user://high_scores.save"
 
