@@ -14,9 +14,12 @@ func _ready() -> void:
 	#level loading
 	$story_button/level_selector.add_item("Tutorial", 0)
 	
-	for i in range(1, PlayerInfo.highest_level+1):
+	for i in range(1, min(PlayerInfo.highest_level+1,11) ):
 		$story_button/level_selector.add_item("Level %s" % i, i)
-	$story_button/level_selector.select(PlayerInfo.highest_level)
+	
+	var current_level: int = $story_button/level_selector.item_count-1
+	$story_button/level_selector.select(current_level)
+	PlayerInfo.current_level = current_level
 	
 	#first play
 	if PlayerInfo.highest_level < 1:
@@ -44,11 +47,7 @@ func _on_story_button_pressed() -> void:
 	if PlayerInfo.current_level == 0:
 		get_tree().change_scene_to_file("res://tutorial.tscn")
 	else:
-		var level_data: LevelData = load("res://levels/level_data.gd").new()
-		if PlayerInfo.current_level < level_data.levels.size():
-			PlayerInfo.endless = false
-		else:
-			PlayerInfo.endless = true
+		PlayerInfo.endless = false
 		get_tree().change_scene_to_file("res://game.tscn")
 
 func _on_endless_button_pressed() -> void:

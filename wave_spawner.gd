@@ -39,7 +39,7 @@ func _process(_delta: float) -> void:
 				status_text = "Wave %d begins in %d" % [wave, ceili(time_left)]
 
 		Stage.ACTIVE:
-			if (wave + 1) % BOSS_EVERY == 0:
+			if (wave + 1) % BOSS_EVERY == 0 and PlayerInfo.endless:
 				status_text = "You can feel your sins crawling up your back..."
 				stop()
 			else:
@@ -66,7 +66,7 @@ func generate_enemies() -> void:
 		var endless_appearance : int = random_enemy["endless_appearance"]
 		if endless_appearance + current_wave_total <= max_wave_total: 
 			current_wave_total += endless_appearance
-			spawn_spawner(random_enemy["resource"])
+			spawn_spawner(load(random_enemy["resource"]))
 
 ## Method for spawning spawner
 func spawn_spawner(enemy_resource : PackedScene) -> void:
@@ -125,7 +125,6 @@ func _finish_wave(cleared: bool) -> void:
 	if cleared: 
 		get_tree().current_scene.add_score(50 * wave)
 
-	
 	if not PlayerInfo.endless and not waves:
 		PlayerInfo.increment_level()
 		get_tree().change_scene_to_file("res://menus/main_menu.tscn")
