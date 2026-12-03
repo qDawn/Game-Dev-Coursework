@@ -83,10 +83,11 @@ offset_top = 128.0
 offset_right = 896.0
 offset_bottom = 256.0
 pivot_offset = Vector2(150, 230)
-theme_override_constants/outline_size = 16
-theme_override_font_sizes/font_size = 64
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="vignette" type="TextureRect" parent="." unique_id=1551147971]
 self_modulate = Color(1, 1, 1, 0)

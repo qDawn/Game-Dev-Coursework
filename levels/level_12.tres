@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://h5oitd0j0tiy"]
+
+[ext_resource type="Script" uid="uid://ci1gxk5avjk8k" path="res://levels/level.gd" id="1_j16fo"]
+[ext_resource type="Script" uid="uid://dabdihv58cuif" path="res://levels/wave.gd" id="2_dmesa"]
+
+[resource]
+script = ExtResource("1_j16fo")
+metadata/_custom_type_script = "uid://ci1gxk5avjk8k"

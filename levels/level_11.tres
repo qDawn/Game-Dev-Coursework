@@ -33,4 +33,5 @@ metadata/_custom_type_script = "uid://dabdihv58cuif"
 [resource]
 script = ExtResource("1_41jjp")
 waves = Array[ExtResource("2_r6eqt")]([SubResource("Resource_l7hyg"), SubResource("Resource_ielrl"), SubResource("Resource_8ko4d"), SubResource("Resource_pby8f"), SubResource("Resource_3ed07")])
+title = "Pyromaniac pandemonium!"
 metadata/_custom_type_script = "uid://ci1gxk5avjk8k"

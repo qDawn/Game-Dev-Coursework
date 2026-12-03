@@ -40,4 +40,5 @@ metadata/_custom_type_script = "uid://dabdihv58cuif"
 [resource]
 script = ExtResource("1_ph3nq")
 waves = Array[ExtResource("2_wqbat")]([SubResource("Resource_b2xv8"), SubResource("Resource_lmvv4"), SubResource("Resource_pjug4"), SubResource("Resource_hll5g"), SubResource("Resource_mqk30"), SubResource("Resource_dxrtt")])
+title = "Be warned! It's gonna be hot!"
 metadata/_custom_type_script = "uid://ci1gxk5avjk8k"

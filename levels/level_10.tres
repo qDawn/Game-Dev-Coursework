@@ -37,4 +37,5 @@ metadata/_custom_type_script = "uid://dabdihv58cuif"
 [resource]
 script = ExtResource("1_wk7ud")
 waves = Array[ExtResource("2_w6fxy")]([SubResource("Resource_svb0a"), SubResource("Resource_5btyn"), SubResource("Resource_uh61t"), SubResource("Resource_vb2i1"), SubResource("Resource_xar8b")])
+title = "Ten thousand hours of cultivation."
 metadata/_custom_type_script = "uid://ci1gxk5avjk8k"

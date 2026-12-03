@@ -26,9 +26,10 @@ func _ready() -> void:
 		enemies = enemy_data.enemies
 	else:
 		var all_levels: LevelData = load("res://levels/level_data.gd").new()
-		var current_level: Level = all_levels.levels[PlayerInfo.current_level - 1]
-		waves = current_level.waves
-		
+		level = all_levels.levels[PlayerInfo.current_level - 1]
+		waves = level.waves
+		await get_tree().create_timer(0.1).timeout
+		$"../cam/ui".show_message("Level %d- %s" % [PlayerInfo.current_level, level.title], 3.0, Color.RED)
 	_begin_intermission()
 
 func _process(_delta: float) -> void:
@@ -128,6 +129,7 @@ func _begin_intermission() -> void:
 			spawn_spawner(enemy)
 		if current_wave.is_boss: boss_prepped = true
 		if waves.is_empty(): $"../cam/ui".show_message("FINAL WAVE INCOMING!", 3.0)
+		
 	start(intermission_time)
 
 func _finish_wave(cleared: bool) -> void:
