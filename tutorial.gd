@@ -1,4 +1,4 @@
-extends Node2D
+extends "res://game.gd"
 
 signal player_moved
 signal player_attacked
@@ -91,8 +91,8 @@ func transition_to_next_progression():
 	if current_hint.get("step") in [2,6]:
 		spawn_spawner()
 	elif current_hint.get("step") == 9:
-		if PlayerInfo.level == 0:
-			PlayerInfo.level += 1
+		if PlayerInfo.highest_level == 0:
+			PlayerInfo.increment_level()
 		
 	progression = 0
 	progression_level += 1
@@ -126,14 +126,14 @@ func _on_player_attack():
 	if $next_action_timer.is_stopped():
 		if current_hint.get("step") == 1:
 			progression += 20
-		elif current_hint.get("step") == 5 and PlayerInfo.possession_target:
+		elif current_hint.get("step") == 5 and %Player.possession_target:
 			progression += 20
 		
 func _on_player_ability():
 	if $next_action_timer.is_stopped():
 		if current_hint.get("step") == 2:
 			progression += 33.5
-		elif current_hint.get("step") == 5 and PlayerInfo.possession_target:
+		elif current_hint.get("step") == 5 and %Player.possession_target:
 			progression += 20
 
 func _on_enemy_died():

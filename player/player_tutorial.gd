@@ -7,7 +7,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if PlayerInfo.get_player_direction().length() != 0: 
+	if %Player.get_player_direction().length() != 0: 
 		$"..".emit_signal("player_moved", delta)
 
 func _on_attack(direction: Vector2) -> bool:
@@ -21,14 +21,14 @@ func _on_ability() -> bool:
 	return true
 
 func _on_take_damage(_damage: int) -> void:
-	if PlayerInfo.current_health == 1: PlayerInfo.current_health = 2
+	if current_health == 1: current_health = 2
 	super(_damage)
 
 func _on_possession():
 	super()
 	$"..".emit_signal("possession")
 	if $"..".current_hint.get("step") in [3,4]:
-		PlayerInfo.possession_target.immortal = true
+		possession_target.immortal = true
 
 func _on_cancel_possession():
 	if 8 <= $"..".progression_level and $"..".progression_level <= 12: return

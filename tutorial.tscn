@@ -195,6 +195,7 @@ sources/0 = SubResource("TileSetAtlasSource_hu44a")
 script = ExtResource("1_5mrt3")
 
 [node name="Player" parent="." unique_id=737089679 instance=ExtResource("2_rwowx")]
+unique_name_in_owner = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1725293176]
 show_behind_parent = true
