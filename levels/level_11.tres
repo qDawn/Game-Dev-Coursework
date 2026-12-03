@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://bmvtqo4b63pi7"]
+
+[ext_resource type="Script" uid="uid://ci1gxk5avjk8k" path="res://levels/level.gd" id="1_41jjp"]
+[ext_resource type="Script" uid="uid://dabdihv58cuif" path="res://levels/wave.gd" id="2_r6eqt"]
+[ext_resource type="PackedScene" uid="uid://c2n7pwbombth1" path="res://enemies/ranged/bomber.tscn" id="3_l7hyg"]
+[ext_resource type="PackedScene" uid="uid://darqnheyb4cf" path="res://enemies/special/suicide_bomber.tscn" id="4_ielrl"]
+
+[sub_resource type="Resource" id="Resource_l7hyg"]
+script = ExtResource("2_r6eqt")
+enemies = Array[PackedScene]([ExtResource("3_l7hyg"), ExtResource("3_l7hyg")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_ielrl"]
+script = ExtResource("2_r6eqt")
+enemies = Array[PackedScene]([ExtResource("4_ielrl"), ExtResource("4_ielrl"), ExtResource("4_ielrl")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_8ko4d"]
+script = ExtResource("2_r6eqt")
+enemies = Array[PackedScene]([ExtResource("3_l7hyg"), ExtResource("4_ielrl"), ExtResource("4_ielrl")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_pby8f"]
+script = ExtResource("2_r6eqt")
+enemies = Array[PackedScene]([ExtResource("3_l7hyg"), ExtResource("3_l7hyg"), ExtResource("4_ielrl")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_3ed07"]
+script = ExtResource("2_r6eqt")
+enemies = Array[PackedScene]([ExtResource("4_ielrl"), ExtResource("4_ielrl"), ExtResource("4_ielrl"), ExtResource("4_ielrl")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[resource]
+script = ExtResource("1_41jjp")
+waves = Array[ExtResource("2_r6eqt")]([SubResource("Resource_l7hyg"), SubResource("Resource_ielrl"), SubResource("Resource_8ko4d"), SubResource("Resource_pby8f"), SubResource("Resource_3ed07")])
+metadata/_custom_type_script = "uid://ci1gxk5avjk8k"

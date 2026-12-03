@@ -3,4 +3,4 @@ class_name LevelData
 var levels: Array[Resource] = [load("res://levels/level_1.tres"), load("res://levels/level_2.tres"), load("res://levels/level_3.tres"), 
 							load("res://levels/level_4.tres"), load("res://levels/level_5.tres"), load("res://levels/level_6.tres"),
 							load("res://levels/level_7.tres"), load("res://levels/level_8.tres"), load("res://levels/level_9.tres"),
-							load("res://levels/level_10.tres")]
+							load("res://levels/level_10.tres"), load("res://levels/level_11.tres")]

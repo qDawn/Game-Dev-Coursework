@@ -127,6 +127,7 @@ func _begin_intermission() -> void:
 		for enemy: PackedScene in current_wave.enemies:
 			spawn_spawner(enemy)
 		if current_wave.is_boss: boss_prepped = true
+		if waves.is_empty(): $"../cam/ui".show_message("FINAL WAVE INCOMING!", 3.0)
 	start(intermission_time)
 
 func _finish_wave(cleared: bool) -> void:
