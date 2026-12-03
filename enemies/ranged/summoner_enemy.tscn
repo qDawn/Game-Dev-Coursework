@@ -16,10 +16,10 @@ script = ExtResource("2_y5mio")
 self_modulate = Color(1, 1, 1, 0)
 texture = ExtResource("3_y5mio")
 
-[node name="sprite" parent="." index="1" unique_id=1078032425]
+[node name="sprite" parent="." index="2" unique_id=1078032425]
 texture = ExtResource("4_sbuws")
 
-[node name="collision_shape" parent="." index="4" unique_id=1561700062]
+[node name="collision_shape" parent="." index="5" unique_id=1561700062]
 position = Vector2(0.5, 14.5)
 shape = SubResource("RectangleShape2D_rmq8h")
 

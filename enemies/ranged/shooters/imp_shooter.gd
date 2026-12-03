@@ -1,15 +1,17 @@
 extends "res://enemies/superclasses/enemy_shooter.gd"
 
+var boost: float = 1
+
 func _ready() -> void:
 	super()
-	max_health = 5
-	current_health = 5
-	speed = 80
+	max_health = 5*boost
+	current_health = max_health
+	speed = 80*boost
 	min_range = 200
 	attack_range = 400
-	damage = 5
+	damage = 3*min(boost,1.5)
 	attack_cooldown = 1.2
-	bullet_speed = 200
+	bullet_speed = 200*min(boost,1.5)
 	default_bullet = load("res://projectiles/basic_bullet_spirit.tscn")
 
 func _on_attack(_direction: Vector2) -> bool:

@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://dryrtce506km2"]
+
+[ext_resource type="Script" uid="uid://ci1gxk5avjk8k" path="res://levels/level.gd" id="1_dcvig"]
+[ext_resource type="Script" uid="uid://dabdihv58cuif" path="res://levels/wave.gd" id="2_l0i5f"]
+[ext_resource type="PackedScene" uid="uid://d0vncwxtl6wlm" path="res://enemies/ranged/summoner_enemy.tscn" id="3_l0i5f"]
+[ext_resource type="PackedScene" uid="uid://bno1bbsktwtt8" path="res://enemies/ranged/shooters/basic_shooter.tscn" id="4_183hw"]
+[ext_resource type="PackedScene" uid="uid://cgeglg8plfcut" path="res://enemies/ranged/aoe_dot_shooter.tscn" id="5_hqlvo"]
+[ext_resource type="PackedScene" uid="uid://bn26uw2a530px" path="res://enemies/melee/jump_melee.tscn" id="6_pmi4s"]
+[ext_resource type="PackedScene" uid="uid://bcbyxbm1txx8i" path="res://enemies/melee/katana_enemy.tscn" id="7_ghwbi"]
+[ext_resource type="PackedScene" uid="uid://bj6iw06pnx22b" path="res://enemies/ranged/shooters/smite_shooter.tscn" id="8_5urn1"]
+[ext_resource type="PackedScene" uid="uid://cwjgu1eo76ek0" path="res://enemies/ranged/shooters/burst_shooter.tscn" id="9_rxnrm"]
+[ext_resource type="PackedScene" uid="uid://4bjlne2f0iwv" path="res://enemies/ranged/shooters/spread_shooter.tscn" id="10_lng68"]
+[ext_resource type="PackedScene" uid="uid://cjii0aebj2eeo" path="res://enemies/ranged/shooters/sniper_shooter.tscn" id="11_lb28h"]
+
+[sub_resource type="Resource" id="Resource_dcvig"]
+script = ExtResource("2_l0i5f")
+enemies = Array[PackedScene]([ExtResource("3_l0i5f")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_nc6jr"]
+script = ExtResource("2_l0i5f")
+enemies = Array[PackedScene]([ExtResource("4_183hw"), ExtResource("4_183hw")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_kk4mm"]
+script = ExtResource("2_l0i5f")
+enemies = Array[PackedScene]([ExtResource("3_l0i5f"), ExtResource("3_l0i5f"), ExtResource("5_hqlvo")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_rx1ud"]
+script = ExtResource("2_l0i5f")
+enemies = Array[PackedScene]([ExtResource("6_pmi4s"), ExtResource("7_ghwbi"), ExtResource("3_l0i5f")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_u3dsk"]
+script = ExtResource("2_l0i5f")
+enemies = Array[PackedScene]([ExtResource("3_l0i5f"), ExtResource("8_5urn1"), ExtResource("9_rxnrm")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_ygrj5"]
+script = ExtResource("2_l0i5f")
+enemies = Array[PackedScene]([ExtResource("3_l0i5f"), ExtResource("3_l0i5f"), ExtResource("10_lng68"), ExtResource("11_lb28h")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[resource]
+script = ExtResource("1_dcvig")
+waves = Array[ExtResource("2_l0i5f")]([SubResource("Resource_dcvig"), SubResource("Resource_nc6jr"), SubResource("Resource_kk4mm"), SubResource("Resource_rx1ud"), SubResource("Resource_u3dsk"), SubResource("Resource_ygrj5")])
+title = "Unexplained occurrences happen every day. But if you possess the spirit watch..."
+metadata/_custom_type_script = "uid://ci1gxk5avjk8k"

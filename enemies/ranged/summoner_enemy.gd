@@ -4,10 +4,11 @@ const IMP_MELEE = preload("uid://deejfa80m1uu0")
 const IMP_SHOOTER = preload("uid://dgecsvfkngttb")
 
 var summon_types: Array[Resource] = [IMP_MELEE, IMP_SHOOTER]
-var summon_count: int = 2; var max_summons: int = 4
+var summon_count: int = 1; var max_summons: int = 2
 var summon_range: float = 60
 var ally_tint: Color = Color(0.6, 0.8, 1.0)
 var summons: Array[Enemy] = []
+var boost: float = 1
 
 func _ready() -> void:
 	super()
@@ -16,9 +17,7 @@ func _ready() -> void:
 	speed = 240
 	min_range = 450
 	attack_range = 600
-	summon_count = 2
 	ability_cooldown = 10.0
-	max_summons = 5
 	ability_duration = 1.0
 	default_bullet = load("res://projectiles/basic_bullet_spirit.tscn")
 
@@ -47,6 +46,7 @@ func summon_enitity() -> void:
 		var summon: Node2D = scene.instantiate()
 		summon.global_position = global_position + Vector2(randf_range(-summon_range,summon_range),randf_range(-summon_range,summon_range))
 		summon.possessable = false
+		summon.boost = boost
 		if is_in_group("ally"):
 			summon.remove_from_group("enemy")
 			summon.add_to_group("ally")
@@ -82,3 +82,14 @@ func _dismiss_summons() -> void:
 func _on_ability_active_timeout() -> void:
 	super()
 	summon_enitity()
+
+func _on_possession() -> void:
+	super()
+	boost = 3
+	summon_count = 3
+	max_summons = 6
+	
+func _on_defeat() -> void:
+	super()
+	$ability_active.stop()
+	$ability_cooldown.stop()

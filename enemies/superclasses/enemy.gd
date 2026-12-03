@@ -220,14 +220,16 @@ func get_ability_cooldown() -> float:
 
 func _on_retarget_cooldown_timeout() -> void:
 	var target_group: String = 'ally'
-	if is_in_group('ally'): target_group = 'enemy'
+	if is_in_group('ally'): 
+		target_group = 'enemy'
 
 	target = null
 	var best: float = INF
 	for t: Node2D in get_tree().get_nodes_in_group(target_group):
-		var d: float = global_position.distance_to(t.global_position)
-		if d < best:
-			best = d
+		var distance: float = global_position.distance_to(t.global_position)
+		if distance < best:
+			if is_in_group('ally') and t.state != 'alive': continue
+			best = distance
 			target = t
 
 # Spawns a particle at given position
