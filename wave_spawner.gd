@@ -10,7 +10,7 @@ var wave_time_limit: float = 45
 
 @export var level: Level
 var waves: Array[Wave]
-var current_wave: int = 0
+var boss_prepped: bool = false
 
 enum Stage {INTERMISSION, ACTIVE, BOSS}
 var stage: Stage = Stage.INTERMISSION
@@ -29,15 +29,12 @@ func _ready() -> void:
 		var current_level: Level = all_levels.levels[PlayerInfo.current_level - 1]
 		waves = current_level.waves
 		
-	spawn_enemy("res://enemies/melee/katana_enemy.tscn")
-	spawn_enemy("res://enemies/melee/katana_enemy.tscn")
-	spawn_enemy("res://enemies/melee/katana_enemy.tscn")
-	#_begin_intermission()
+	_begin_intermission()
 
 func _process(_delta: float) -> void:
 	match stage:
 		Stage.INTERMISSION:
-			if (wave) % BOSS_EVERY == 0 and PlayerInfo.endless:
+			if (wave) % BOSS_EVERY == 0 and PlayerInfo.endless or boss_prepped:
 				status_text = "Something's not right..."
 			else:
 				status_text = "Wave %d begins in %d" % [wave, ceili(time_left)]
@@ -47,17 +44,19 @@ func _process(_delta: float) -> void:
 				status_text = "You can feel your sins crawling up your back..."
 				stop()
 			else:
-				status_text = "Clear the wave! (%d)" % ceili(time_left)
+				if PlayerInfo.endless:
+					status_text = "Clear the wave! (%d)" % ceili(time_left)
+				else:
+					status_text = "Clear the wave!"
 			if alive_enemy_count() == 0 and not get_tree().get_nodes_in_group("enemy_spawner"): _finish_wave(true)
 		
 		Stage.BOSS:
-			status_text = "The boss has revealed themself!"
-			if not get_tree().get_first_node_in_group("boss"): 
-				_boss_defeated()
+			status_text = "Defeat the boss!"
+			if not get_tree().get_first_node_in_group("boss"): _boss_defeated()
 
 ## Method for getting how many enemies are still alive.
 func alive_enemy_count() -> int:
-	return get_tree().get_nodes_in_group("enemy").filter(func(e: Enemy): return e.state == "alive" and not e.is_in_group("boss")).size()
+	return get_tree().get_nodes_in_group("enemy").filter(func(e: Enemy): return e.state == "alive").size()
 
 ## Method for determining what types of enemies to spawn
 func generate_enemies() -> void:
@@ -92,25 +91,28 @@ func activate_spawners() -> void:
 
 ## Method for getting a valid coord to spawn an enemy
 func get_valid_enemy_spawn_position() -> Vector2:
-	var spawn_x: float = randf_range(-800,800)
-	var spawn_y: float = randf_range(-768,768)
+	var spawn_x: float = randf_range(-700,700)
+	var spawn_y: float = randf_range(-600,600)
 	return Vector2(spawn_x,spawn_y)
 	
 func _on_timeout() -> void:
 	match stage:
 		Stage.INTERMISSION: 
-			if wave % BOSS_EVERY == 0 and PlayerInfo.endless:
-				activate_spawners()
-				$"../cam/ui".show_message("THE BOSS AWAKENS", 4.0, Color.YELLOW)
-				$"../cam/ui".flash_vignette()
-				await get_tree().create_timer(0.1).timeout
-				stage = Stage.BOSS
-			else:
+				if wave % BOSS_EVERY == 0 or boss_prepped:
+					activate_spawners()
+					$"../cam/ui".show_message("THE BOSS AWAKENS", 4.0, Color.YELLOW)
+					$"../cam/ui".flash_vignette()
+					await get_tree().create_timer(0.1).timeout
+					stage = Stage.BOSS
+					boss_prepped = false
+					return
+				elif PlayerInfo.endless:
+					start(wave_time_limit)
+					#$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
+					
 				activate_spawners()
 				stage = Stage.ACTIVE
-				if PlayerInfo.endless: 
-					start(wave_time_limit)
-				#$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
+			
 		Stage.ACTIVE: _finish_wave(false)
 
 func _begin_intermission() -> void:
@@ -119,18 +121,18 @@ func _begin_intermission() -> void:
 		if wave % BOSS_EVERY == 0: 
 			var random_boss: Dictionary = bosses.pick_random()
 			spawn_spawner(random_boss["resource"])
-		else: 
-			generate_enemies()
+		else: generate_enemies()
 	else:
-		for enemy in waves.pop_front().enemies:
+		var current_wave: Wave = waves.pop_front()
+		for enemy: PackedScene in current_wave.enemies:
 			spawn_spawner(enemy)
+		if current_wave.is_boss: boss_prepped = true
 	start(intermission_time)
 
 func _finish_wave(cleared: bool) -> void:
 	if cleared: 
 		get_tree().current_scene.add_score(50 * wave)
 	
-
 	if not PlayerInfo.endless and waves.is_empty():
 		PlayerInfo.increment_level()
 		get_tree().change_scene_to_file("res://menus/main_menu.tscn")
@@ -140,6 +142,5 @@ func _finish_wave(cleared: bool) -> void:
 	_begin_intermission()
 
 func _boss_defeated() -> void:
-	wave += 1
 	$"../cam/ui".show_message("BOSS DEFEATED", 3.0, Color.YELLOW)
-	_begin_intermission()
+	_finish_wave(true)

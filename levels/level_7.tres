@@ -31,6 +31,7 @@ metadata/_custom_type_script = "uid://dabdihv58cuif"
 [sub_resource type="Resource" id="Resource_id8m8"]
 script = ExtResource("2_ntcjd")
 enemies = Array[PackedScene]([ExtResource("7_hbnbq")])
+is_boss = true
 metadata/_custom_type_script = "uid://dabdihv58cuif"
 
 [resource]
