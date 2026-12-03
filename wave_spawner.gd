@@ -28,7 +28,11 @@ func _ready() -> void:
 		var all_levels: LevelData = load("res://levels/level_data.gd").new()
 		var current_level: Level = all_levels.levels[PlayerInfo.current_level - 1]
 		waves = current_level.waves
-	_begin_intermission()
+		
+	spawn_enemy("res://enemies/melee/katana_enemy.tscn")
+	spawn_enemy("res://enemies/melee/katana_enemy.tscn")
+	spawn_enemy("res://enemies/melee/katana_enemy.tscn")
+	#_begin_intermission()
 
 func _process(_delta: float) -> void:
 	match stage:

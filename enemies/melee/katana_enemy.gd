@@ -49,8 +49,11 @@ func _on_ability_active_timeout() -> void:
 	$weapon/spr_ability.visible = false
 	
 func _on_attack_end():
-	if not reset_ability:
+	super()
+	if not reset_ability and not $ability_active.is_stopped():
+		$ability_active.stop()
 		_on_ability_active_timeout()
+		
 
 func _on_possession() -> void:
 	super()
