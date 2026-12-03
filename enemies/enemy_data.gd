@@ -1,6 +1,5 @@
-extends Node
-
-class_name EnemyInformation
+class_name EnemyData
+extends Resource
 
 const bosses: Array[Dictionary] = [{"resource": "res://enemies/bosses/summoner_boss.tscn", "first_appearance": 7}, 
 									{"resource": "res://enemies/bosses/hero_party.tscn", "first_appearance": 14}, 

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://vchvo6pj8ihs" path="res://game.gd" id="1_7jktm"]
 [ext_resource type="PackedScene" uid="uid://2xw46ms6io6n" path="res://player/player.tscn" id="2_ryrav"]
 [ext_resource type="Script" uid="uid://cf17t6fckymts" path="res://menus/death_menu.gd" id="3_7jktm"]
-[ext_resource type="Script" uid="uid://hkx6dakqtgub" path="res://wave_spawner.gd" id="4_j5wjh"]
+[ext_resource type="PackedScene" uid="uid://cdp1g1sd4eogy" path="res://wave_spawner.tscn" id="4_hve3p"]
 [ext_resource type="Texture2D" uid="uid://b2jjlhr4s660m" path="res://assets/kenny_dungeon/Tilemap/tilemap_packed.png" id="5_vef74"]
 [ext_resource type="Texture2D" uid="uid://c81jtejiy8aov" path="res://assets/kenny_dungeon/Tiles/corner_top_right_32x32.png" id="6_hve3p"]
 [ext_resource type="PackedScene" uid="uid://cqavnj68bppr0" path="res://menus/pause_menu.tscn" id="6_ryrav"]
@@ -339,10 +339,7 @@ script = ExtResource("1_7jktm")
 [node name="DeathMenu" type="CanvasLayer" parent="." unique_id=1492261293]
 script = ExtResource("3_7jktm")
 
-[node name="wave_spawner" type="Timer" parent="." unique_id=2018963229]
-wait_time = 20.0
-one_shot = true
-script = ExtResource("4_j5wjh")
+[node name="wave_spawner" parent="." unique_id=51660128 instance=ExtResource("4_hve3p")]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=544543118]
 show_behind_parent = true
@@ -358,5 +355,3 @@ script = ExtResource("7_j5wjh")
 
 [node name="ui" parent="cam" unique_id=1116760094 instance=ExtResource("8_vef74")]
 unique_name_in_owner = true
-
-[connection signal="timeout" from="wave_spawner" to="wave_spawner" method="_on_timeout"]

@@ -15,14 +15,15 @@ enum Stage {INTERMISSION, ACTIVE, BOSS}
 var stage: Stage = Stage.INTERMISSION
 var status_text: String = ""
 
-var is_endless: bool = true
+var endless: bool = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if is_endless:
-		var enemy_data = load("res://enemies/enemy_information.gd")
+	if endless:
+		var enemy_data: EnemyData = load("res://enemies/enemy_data.gd")
 		bosses = enemy_data.bosses
 		enemies = enemy_data.enemies
+	
 	
 	_begin_intermission()
 
