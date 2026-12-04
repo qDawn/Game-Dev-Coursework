@@ -11,7 +11,7 @@
 size = Vector2(22, 61.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_23vcf"]
-size = Vector2(73, 54.5)
+size = Vector2(73, 65.5)
 
 [node name="katana_enemy" unique_id=107408206 instance=ExtResource("1_e11d2")]
 script = ExtResource("2_73siw")
@@ -34,19 +34,19 @@ wait_time = 1.7999999999999998
 position = Vector2(23, 9)
 
 [node name="CollisionShape2D" parent="weapon_collision/melee_collision_area" index="0" unique_id=733389090]
-position = Vector2(-8.500002, -26.75)
+position = Vector2(-8.500003, -32.25)
 shape = SubResource("RectangleShape2D_23vcf")
 
 [node name="spr_ability" type="Sprite2D" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=926809258]
 visible = false
-position = Vector2(38, 1)
-scale = Vector2(0.5, 0.5)
+position = Vector2(46, 0)
+scale = Vector2(0.6, 0.5)
 texture = ExtResource("5_y3ld3")
 
 [node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="1" unique_id=2048158550]
-position = Vector2(38, 1)
+position = Vector2(46, 0)
 rotation = 0.0
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.6, 0.5)
 texture = ExtResource("4_xkugy")
 
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
