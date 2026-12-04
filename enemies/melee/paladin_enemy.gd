@@ -10,12 +10,12 @@ const ability_min_range: float = 130
 #ability changes weapon
 const GREATSWORD_SPRITE = preload("uid://yj1f8xt3sy6")
 const SPEAR_SPRITE = preload("uid://dwafnjrm73lc5")
-
+const SPARK_PARTICLE = preload("uid://2xaovhhue8xj")
 
 const base_min_range: float = 80
 const base_speed: float = 200
 const base_attack_cooldown: float = 1.2
-const max_barrier_health: float = 16 
+const max_barrier_health: float = 16
 const ability_range: float = 400
 
 var barrier_health : float = max_barrier_health
@@ -59,14 +59,24 @@ func _on_ability_active_timeout() -> void:
 	$weapon_collision/melee_collision_area/CollisionShape2D.scale = Vector2(1,1)
 	super()
 
+func _on_barrier_area_entered(area: Node2D) -> void:
+	if $ability_active.is_stopped() or barrier_health <= 0: return
+	if area.is_in_group("projectile") and ((is_in_group("enemy") and area.attacking_group == "enemy") or (is_in_group("ally") and area.attacking_group == "ally")):
+		barrier_take_damage(area.damage, area.global_position)
+		area.queue_free()
+		
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
-	#barrier absorbs the damage. If damage exceeds barrier health, enemy takes remaining damage
-	if barrier_health > 0:
-		barrier_health = barrier_health - d
-		#Barrier removes when health <= 0 and damage is taken when damage > 0
-		if barrier_health <=0:
-			$barrier.hide()
-		if barrier_health < 0:
-			super(-barrier_health)
+	if !$ability_active.is_stopped() and barrier_health > 0:
+		barrier_take_damage(d)
 	else:
 		super(d, pos)
+	
+func barrier_take_damage(damage : float, pos : Vector2 = global_position) -> void:
+	if $ability_active.is_stopped() or barrier_health <= 0: return
+	barrier_health = barrier_health - damage
+	#Barrier fully absorbs the final damage before breaking
+	if barrier_health <=0:
+		$barrier.hide()
+		# add barrier break particle
+	else:
+		spawn_particle(SPARK_PARTICLE, pos, "Impact")

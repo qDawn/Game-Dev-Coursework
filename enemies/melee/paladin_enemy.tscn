@@ -12,13 +12,16 @@ size = Vector2(32, 99)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0gwwa"]
 size = Vector2(101, 77)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_lgns8"]
+radius = 80.024994
+
 [node name="paladin_enemy" unique_id=107408206 instance=ExtResource("1_0tjqc")]
 script = ExtResource("2_ybtxm")
 
-[node name="sprite" parent="." index="0" unique_id=1078032425]
+[node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_fjn44")
 
-[node name="collision_shape" parent="." index="2" unique_id=1561700062]
+[node name="collision_shape" parent="." index="3" unique_id=1561700062]
 position = Vector2(-1, 2.5)
 shape = SubResource("RectangleShape2D_xwp62")
 
@@ -33,9 +36,15 @@ texture = ExtResource("4_fjn44")
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(3.5762787e-07, 9)
 
-[node name="barrier" type="Sprite2D" parent="." index="13" unique_id=2074488780]
-visible = false
+[node name="barrier" type="Area2D" parent="." index="15" unique_id=955388788]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="barrier" index="0" unique_id=201573454]
+shape = SubResource("CircleShape2D_lgns8")
+
+[node name="Sprite2D" type="Sprite2D" parent="barrier" index="1" unique_id=2074488780]
 modulate = Color(0.047058824, 0.1764706, 0.8784314, 0.34117648)
-position = Vector2(6.9999995, -15)
-scale = Vector2(5.921875, 5.03125)
+position = Vector2(1.4999981, 7.6293945e-06)
+scale = Vector2(5.59375, 5.375001)
 texture = ExtResource("4_0gwwa")
+
+[connection signal="area_entered" from="barrier" to="." method="_on_barrier_area_entered"]
