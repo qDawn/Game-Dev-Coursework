@@ -1,4 +1,4 @@
-extends "res://enemies/ranged/shooters/aoe_dot_shooter.gd"
+extends "res://enemies/ranged/aoe_dot_shooter.gd"
 const BASE_MAX_HEALTH: float = 40
 const BASE_SPEED: float = 200
 const BASE_DAMAGE: float = 5
