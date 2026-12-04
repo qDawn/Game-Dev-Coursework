@@ -48,6 +48,8 @@ func _on_ability() -> bool:
 	immortal = true
 	$halo.visible = true
 	$attack_cooldown.stop()
+	if Options.particle_toggled("Holy"):
+		$CrossHaloParticle.emitting = true
 	return true
 
 func _on_ability_active_timeout() -> void:
@@ -56,3 +58,4 @@ func _on_ability_active_timeout() -> void:
 	attack_cooldown = base_attack_cooldown
 	immortal = false
 	$halo.visible = false
+	$CrossHaloParticle.emitting = false

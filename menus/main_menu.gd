@@ -1,6 +1,7 @@
 extends Control
 
 func _ready() -> void:
+	Options.load_options()
 	#highscore loading
 	PlayerInfo.load_high_scores()
 	var highscore_str: String = "Top highscores\n"
@@ -10,7 +11,7 @@ func _ready() -> void:
 	
 	#difficulty loading
 	%difficulty_button.select(difficulty_to_index(PlayerInfo.difficulty))
-	
+
 	#level loading
 	%level_selector.add_item("Tutorial", 0)
 	

@@ -7,10 +7,10 @@ var damage: float = 0.5
 func _ready() -> void:
 	# Changes size of cross particle spawn area to match aoe dot area
 	if $CollisionShape2D.shape is CircleShape2D:
-		$CrossParticle.set_sphere_radius($CollisionShape2D.shape.radius)
+		$CrossAreaParticle.set_sphere_radius($CollisionShape2D.shape.radius)
 		
-	if !Options.particle_toggled("Holy"):
-		$CrossParticle.emitting = false
+	if Options.particle_toggled("Holy"):
+		$CrossAreaParticle.emitting = true
 		
 func _on_expiry_timer_timeout() -> void:
 	queue_free()

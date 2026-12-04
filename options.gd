@@ -25,6 +25,7 @@ func load_options() -> void:
 		load_particles()
 	
 func load_controls() -> void:
+	if !config.has_section("controls"):return
 	for action in config.get_section_keys("controls"):
 		
 		var event : InputEvent
@@ -43,6 +44,7 @@ func load_visuals() -> void:
 	load_particles()
 	
 func load_particles() -> void:
+	if !config.has_section("particle"):return
 	for particle in config.get_section_keys("particle"):
 		var val = config.get_value("particle", particle)
 		particle_option[particle] = val

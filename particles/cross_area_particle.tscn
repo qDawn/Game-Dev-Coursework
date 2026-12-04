@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d20wv0k8n81ar"]
 
-[ext_resource type="Texture2D" uid="uid://h4wll0us0sdg" path="res://assets/sprites/particles/cross.png" id="1_bvgp8"]
-[ext_resource type="Script" uid="uid://c76dg8op6evqn" path="res://particles/cross_particle.gd" id="2_7mxls"]
+[ext_resource type="Texture2D" uid="uid://h4wll0us0sdg" path="res://assets/sprites/particles/cross.png" id="1_33i2y"]
+[ext_resource type="Script" uid="uid://c76dg8op6evqn" path="res://particles/cross_area_particle.gd" id="2_2yuod"]
 
 [sub_resource type="Curve" id="Curve_ag6qe"]
 _data = [Vector2(0.02536998, 0.99767447), 0.0, 0.0, 0, 0, Vector2(0.9978859, 0), 0.0, 0.0, 0, 0]
@@ -23,8 +23,8 @@ emission_shape = 1
 emission_sphere_radius = 200.0
 direction = Vector3(0, 1, 0)
 spread = 180.0
-initial_velocity_min = 74.29
-initial_velocity_max = 110.64
+initial_velocity_min = 52.55
+initial_velocity_max = 67.159996
 gravity = Vector3(0, -125, 0)
 radial_accel_min = -34.710003
 radial_accel_max = 50.619995
@@ -32,9 +32,9 @@ scale_max = 3.0
 scale_curve = SubResource("CurveTexture_wug2q")
 alpha_curve = SubResource("CurveTexture_a3iqw")
 
-[node name="CrossParticle" type="GPUParticles2D" unique_id=508475414]
+[node name="CrossAreaParticle" type="GPUParticles2D" unique_id=508475414]
 amount = 16
-texture = ExtResource("1_bvgp8")
+texture = ExtResource("1_33i2y")
 lifetime = 0.6
 process_material = SubResource("ParticleProcessMaterial_g75og")
-script = ExtResource("2_7mxls")
+script = ExtResource("2_2yuod")
