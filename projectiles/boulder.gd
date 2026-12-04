@@ -44,6 +44,8 @@ func _ready() -> void:
 	angular_velocity = 1.6 if launch_direction.x >= 0.0 else -1.6
 	call_deferred("_check_initial_overlap")
 
+func _process(delta: float) -> void:
+	$BoulderParticle.global_position = Vector2(global_position.x, global_position.y + $CollisionShape2D.shape.radius)
 func _check_initial_overlap() -> void:
 	if not is_inside_tree(): return
 	if penetrating:
@@ -77,7 +79,7 @@ func _shove(body: Node) -> void:
 			push_direction = direction
 		body.apply_knockback(push_direction.normalized() * knockback_speed)
 	if body.has_signal("take_damage"):
-		body.emit_signal("take_damage")
+		body.emit_signal("take_damage", damage)
 
 func _on_decay_timer_timeout() -> void:
 	queue_free()

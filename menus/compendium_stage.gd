@@ -128,6 +128,8 @@ func _on_enemy_selected(index: int) -> void:
 	var desc: String = "%s\nWeapon: %s\nAbility: %s\n\n%s" % [enemy_entries[index]["title"], enemy_entries[index]["weapon"], enemy_entries[index]["ability"], enemy_entries[index]["description"]]
 	description.text = desc
 	current_id = index
+	
+	#spawn the enemy
 	if enemy_entries[index].has("spawn_repeat"):
 		spawn_repeat = true
 		spawn_repeated(load(enemy_entries[index]["resource"]), index)

@@ -4,7 +4,7 @@ const SMITE_AREA = preload("uid://o081a2w788tq")
 var smite_damage: int = 15
 var smite_range : int = 700
 var smite_scale: Vector2 = Vector2.ONE
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	super()
 	max_health = 25
@@ -30,7 +30,6 @@ func _process(delta : float) -> void:
 		if distance <= smite_range and $ability_cooldown.is_stopped():
 			_on_ability()
 
-##This method describes how the enemy attacks
 func _on_attack(direction: Vector2) -> bool:
 	if not super(direction): return false
 	fire_bullet(direction, bullet_speed, damage, default_bullet)
@@ -38,6 +37,15 @@ func _on_attack(direction: Vector2) -> bool:
 
 func _on_ability() -> bool:
 	if not super(): return false
+	spawn_smite()
+	_on_take_effect("stun", 1)
+	#halo
+	var tween_flash: Tween = create_tween()
+	tween_flash.tween_property($spell_circle,"self_modulate",Color(1,1,1,1),0.5)
+	tween_flash.tween_property($spell_circle,"self_modulate",Color(1,1,1,0),0.5)
+	return true
+
+func spawn_smite() -> void:
 	var smite: Area2D = SMITE_AREA.instantiate()
 	if is_in_group("enemy"):
 		smite.global_position = target.global_position + target.velocity*35
@@ -47,9 +55,3 @@ func _on_ability() -> bool:
 		smite.attack_group = "enemy"
 	smite.scale = smite_scale
 	get_tree().current_scene.add_child(smite)
-	_on_take_effect("stun", 1)
-	#halo
-	var tween_flash: Tween = create_tween()
-	tween_flash.tween_property($spell_circle,"self_modulate",Color(1,1,1,1),0.5)
-	tween_flash.tween_property($spell_circle,"self_modulate",Color(1,1,1,0),0.5)
-	return true

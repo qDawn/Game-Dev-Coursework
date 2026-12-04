@@ -61,6 +61,7 @@ func _on_ability() -> bool:
 	return false
 	
 
+#spawns lasers. Originates from the enemy centre
 func spawn_lasers(count : int):
 	var laser_delay : float = 0.03 / difficulty
 	_on_take_effect('stun',laser_delay*count + 1)
@@ -92,8 +93,7 @@ func smite_pattern_1(ring_count : int, smite_gap : int) -> void:
 	# Spawns smites in rings that goes outwards
 	var pos : Vector2 = target.global_position
 	spawn_smite(pos)
-	# Default radius of smite is 128
-	
+
 	# Spawns a ring of smites around the target
 	for i in range(1, ring_count):
 		var circum = 2 * PI * smite_gap * i
@@ -105,9 +105,10 @@ func smite_pattern_1(ring_count : int, smite_gap : int) -> void:
 			spawn_smite(pos + offset)
 		await wait(0.25 / difficulty)
 	await wait(2)
-		
+	
+#Spawns a row of smites from above and below the player.	
+#Count amount of rows of smites are spawned. 7 smites in each row
 func smite_pattern_2(count : int, smite_gap : int) -> void:
-	#Spawns a row of smites from above and below the player.
 	var pos : Vector2 = target.global_position
 	for i in range(-ceil(count/2.0), floor(count/2.0)):
 		for j in range(-3,3):
@@ -142,6 +143,7 @@ func bullet_pattern_2() -> void:
 	shoot_bullets(5, 285, 295)
 	await wait(0.5)
 
+# Shoots bullets in a spiral pattern
 func bullet_pattern_3(bullet_num : int) -> void:
 	var spiral_angle : float = 0
 	for i in range(bullet_num):
@@ -150,6 +152,7 @@ func bullet_pattern_3(bullet_num : int) -> void:
 		spiral_angle += TAU / bullet_num
 		await wait(0.05)
 			
+# Shoots bullets in a cone shape
 func shoot_bullets(count : int, min_speed: int, max_speed: int) -> void:
 	for i in range(-ceil(count/2.0), floor(count/2.0)):
 		var angle : float = PI * i / count

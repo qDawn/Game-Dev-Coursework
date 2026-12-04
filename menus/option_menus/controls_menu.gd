@@ -7,6 +7,7 @@ var binds : Dictionary = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# Every button that can be mapped to input is connected to a function
 	for button in $Control.get_children():
 		button.pressed.connect(_on_control_button_pressed.bind(button))
 		#shows which key is binded to that action
@@ -28,21 +29,19 @@ func _on_control_button_pressed(button : Button):
 
 func _input(event: InputEvent) -> void:
 	if cur_button == null: return
-	
 	# Only keyboard and mouse button presses are valid
 	if event is InputEventKey or event is InputEventMouseButton:
-		
 		change_bind(event)
 			
 func change_bind(event : InputEvent)-> void:
 	var old_bind : String = get_bind(cur_button)
-	# Only updated if the binds are different
+	# Only updated if the old bind and new bind is different
 	if old_bind == event.as_text(): 
 		cur_button.get_node("bind").text = old_bind
 		cur_button = null
 		return
 	
-	# If it is a duplicate then keep prompting the user to select an input
+	# If the binds are the same then keep prompting the user to select an input
 	if !is_duplicate(event.as_text()):
 		binds.erase(old_bind)
 		InputMap.action_erase_events(cur_button.name)

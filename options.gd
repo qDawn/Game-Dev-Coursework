@@ -30,6 +30,7 @@ func load_controls() -> void:
 		
 		var event : InputEvent
 		var val : Dictionary = config.get_value("controls", action)
+		# keyboard and mouse inputs get assigned different inputs
 		if val.get("type") == "keyboard":
 			event = InputEventKey.new()
 			event.physical_keycode = val.get("val")
@@ -48,7 +49,8 @@ func load_particles() -> void:
 	for particle in config.get_section_keys("particle"):
 		var val = config.get_value("particle", particle)
 		particle_option[particle] = val
-		 
+
+# Returns false if particle is toggled off. True otherwise
 func particle_toggled(particle : String) -> bool:
 	if !particle_option.has(particle):
 		return true

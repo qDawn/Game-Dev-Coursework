@@ -9,3 +9,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	pass
+
+func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
+	super(d, pos)
+	print("hm")

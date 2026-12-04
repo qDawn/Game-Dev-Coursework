@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dk8boulder01a" path="res://projectiles/boulder.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dt4tdfbi07q6x" path="res://assets/sprites/projectiles/boulder.png" id="2_boulder"]
+[ext_resource type="PackedScene" uid="uid://d2wo2xlg3t1cv" path="res://particles/boulder_particle.tscn" id="3_5pmt3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_boulder"]
 radius = 28.0
@@ -26,9 +27,11 @@ scale = Vector2(0.22, 0.22)
 texture = ExtResource("2_boulder")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=825245831]
+visible = false
 shape = SubResource("CircleShape2D_boulder")
 
 [node name="hit_area" type="Area2D" parent="." unique_id=267147142]
+visible = false
 collision_layer = 0
 monitoring = false
 monitorable = false
@@ -40,6 +43,9 @@ shape = SubResource("CircleShape2D_hit")
 wait_time = 2.0
 one_shot = true
 autostart = true
+
+[node name="BoulderParticle" parent="." unique_id=2001941817 instance=ExtResource("3_5pmt3")]
+position = Vector2(0, 6)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_entered" from="hit_area" to="." method="_on_hit_area_body_entered"]

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://drm25mgtuv5nn"]
+
+[ext_resource type="Script" uid="uid://b3ibokr5yngik" path="res://particles/barrier_break_particle.gd" id="1_ys8fc"]
+
+[sub_resource type="Curve" id="Curve_ggwsd"]
+_data = [Vector2(0.012315273, 0.8444444), 0.0, 0.0, 0, 0, Vector2(1, 0.4076087), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ih7kv"]
+curve = SubResource("Curve_ggwsd")
+
+[sub_resource type="Curve" id="Curve_wcjep"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9482758, 0.4048913), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ei1ka"]
+curve = SubResource("Curve_wcjep")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t5t25"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 85.0
+emission_ring_inner_radius = 55.0
+emission_ring_cone_angle = 90.0
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+direction = Vector3(0, 0, 0)
+spread = 180.0
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 9.49949e-08
+radial_velocity_min = 116.669975
+radial_velocity_max = 449.99997
+gravity = Vector3(0, 0, 0)
+scale_min = 6.0
+scale_max = 15.0
+scale_curve = SubResource("CurveTexture_ei1ka")
+color = Color(0.6191402, 0.78022146, 1, 1)
+alpha_curve = SubResource("CurveTexture_ih7kv")
+
+[node name="BarrierBreakParticle" type="GPUParticles2D" unique_id=508475414]
+emitting = false
+amount = 64
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_t5t25")
+script = ExtResource("1_ys8fc")

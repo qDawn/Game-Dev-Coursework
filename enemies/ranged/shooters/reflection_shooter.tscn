@@ -25,7 +25,6 @@ shape = SubResource("RectangleShape2D_p5m13")
 visible = false
 
 [node name="reflect_area" type="Area2D" parent="." index="15" unique_id=1418558876]
-visible = false
 z_index = -1
 monitoring = false
 monitorable = false

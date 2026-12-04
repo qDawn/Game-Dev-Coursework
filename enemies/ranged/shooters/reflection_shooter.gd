@@ -1,7 +1,8 @@
 extends "res://enemies/superclasses/enemy_shooter.gd"
 var ability_range : int = 500
 const SPARK_PARTICLE = preload("uid://2xaovhhue8xj")
-
+const BARRIER_BREAK_PARTICLE = preload("uid://drm25mgtuv5nn")
+		
 func _ready() -> void:
 	super()
 	max_health = 30
@@ -23,9 +24,10 @@ func _process(delta : float) -> void:
 			var distance: float = global_position.distance_to(target.global_position)
 			if distance <= ability_range and $ability_cooldown.is_stopped():
 				_on_ability()
+		# Enemies that enter the reflection area receive the slow effect
 		if not $ability_active.is_stopped():
 			for body in $reflect_area.get_overlapping_bodies():
-				if body != self:
+				if body != self and body.is_in_group("enemy"):
 					body.emit_signal("take_effect", "slow", 0.5)
 		
 func _on_possession() -> void:
@@ -49,7 +51,9 @@ func _on_ability_active_timeout() -> void:
 	super()
 	$reflect_area.visible = false
 	$reflect_area.monitoring = false
+	spawn_particle(BARRIER_BREAK_PARTICLE, $reflect_area.global_position, "Impact")
 
+# Reflects projectiles that enters the reflect_area by reversing the direction.
 func _on_reflect_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("projectile"):
 		if is_in_group("ally") and area.attacking_group == "ally" or is_in_group("enemy") and area.attacking_group == "enemy":
@@ -58,5 +62,5 @@ func _on_reflect_area_area_entered(area: Area2D) -> void:
 			area.direction = -area.direction
 			area.attacking_group = "ally" if is_in_group("enemy") else "enemy"
 			area.add_to_group("reflected")
-			spawn_particle(SPARK_PARTICLE, global_position, "Impact")
+			spawn_particle(SPARK_PARTICLE, area.global_position, "Impact")
 			$ability_active.start(min($ability_active.wait_time,$ability_active.time_left+0.5))

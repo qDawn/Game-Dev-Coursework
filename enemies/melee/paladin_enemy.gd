@@ -1,5 +1,6 @@
 extends "res://enemies/superclasses/melee_enemy.gd"
 
+const BARRIER_BREAK_PARTICLE = preload("uid://drm25mgtuv5nn")
 const max_ability_speed: float = 410
 #Attacks faster during ability
 const ability_attack_cooldown : float = 0.8
@@ -36,7 +37,9 @@ func _process(delta: float) -> void:
 	super(delta)
 	if state != "possessed" and state != "dead" and global_position.distance_to(target.global_position) < ability_range:
 		_on_ability()
-	if barrier_health > 0: speed = min(max_ability_speed, speed + 50*delta)
+	#Enemy speeds up while ability is active
+	if $ability_active.is_stopped(): 
+		speed = min(max_ability_speed, speed + 50*delta)
 
 func _on_ability() -> bool:
 	if not super(): return false
@@ -44,7 +47,7 @@ func _on_ability() -> bool:
 	min_range = ability_min_range
 	barrier_health = max_barrier_health
 	damage = base_damage * 1.5
-	#show barrier
+	#show barrier and change to greatsword weapon
 	$barrier.show()
 	$weapon/spr.texture = GREATSWORD_SPRITE
 	$weapon_collision/melee_collision_area/CollisionShape2D.scale = Vector2(1.2,1.2)
@@ -57,34 +60,44 @@ func _on_possession() -> void:
 	super()
 
 func _on_ability_active_timeout() -> void:
+	#Spawn barrier breaking particle if barrier was not broken before
+	if barrier_health > 0:
+		spawn_particle(BARRIER_BREAK_PARTICLE, global_position, "Impact")
+		
 	speed = base_speed
 	attack_cooldown = base_attack_cooldown
 	min_range = base_min_range
 	damage = base_damage
 	barrier_health = 0
+	#hide barrier and return to spear weapon
 	$barrier.hide()
 	$weapon/spr.texture = SPEAR_SPRITE
 	$weapon_collision/melee_collision_area/CollisionShape2D.scale = Vector2(1,1)
 	super()
 
+# If a projectile entered the barier and is not in the same enemy/ally group, it is removed if barrier is present.
 func _on_barrier_area_entered(area: Node2D) -> void:
 	if $ability_active.is_stopped() or barrier_health <= 0: return
 	if area.is_in_group("projectile") and ((is_in_group("enemy") and area.attacking_group == "enemy") or (is_in_group("ally") and area.attacking_group == "ally")):
-		barrier_take_damage(area.damage, area.global_position)
-		area.queue_free()
+		#Projectile is removed only when the barrier absorbed the damage
+		if barrier_take_damage(area.damage, area.global_position):
+			area.queue_free()
 		
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
+	#Barrier takes damage before the enemy
 	if !$ability_active.is_stopped() and barrier_health > 0:
 		barrier_take_damage(d)
 	else:
 		super(d, pos)
 	
-func barrier_take_damage(damage : float, pos : Vector2 = global_position) -> void:
-	if $ability_active.is_stopped() or barrier_health <= 0: return
+# Returns true if the barrier absorbed the damage. False otherwise
+func barrier_take_damage(damage : float, pos : Vector2 = global_position) -> bool:
+	if $ability_active.is_stopped() or barrier_health <= 0: return false
 	barrier_health = barrier_health - damage
 	#Barrier fully absorbs the final damage before breaking
 	if barrier_health <=0:
 		$barrier.hide()
-		# add barrier break particle
+		spawn_particle(BARRIER_BREAK_PARTICLE, pos, "Impact")
 	else:
 		spawn_particle(SPARK_PARTICLE, pos, "Impact")
+	return true
