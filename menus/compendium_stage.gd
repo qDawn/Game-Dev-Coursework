@@ -49,7 +49,8 @@ var enemy_entries: Array[Dictionary] = [
 	"weapon": "N/A- gets close before exploding.",
 	"ability": "Holy flames- cannot be possessed.",
 	"description": "'Despite how it looks', they say, 'being blessed with holy fire isn't actually too bad, you know?'.\n'People are usually so scared of getting burned that I never have to queue for anything!'\n'Though, it is kinda cold sometimes...'",
-	"melee": true},
+	"melee": true,
+	"spawn_repeat": true},
 	{
 	"resource": "res://enemies/melee/hammer_enemy.tscn",
 	"title": "Hammer",
@@ -108,6 +109,7 @@ var enemy_entries: Array[Dictionary] = [
 	]
 
 var current_enemy: Enemy
+var spawn_repeat : = false
 var current_id: int = 0
 
 @onready var enemy_list: ItemList = $CanvasLayer/enemy_list
@@ -125,8 +127,27 @@ func _ready() -> void:
 func _on_enemy_selected(index: int) -> void:
 	var desc: String = "%s\nWeapon: %s\nAbility: %s\n\n%s" % [enemy_entries[index]["title"], enemy_entries[index]["weapon"], enemy_entries[index]["ability"], enemy_entries[index]["description"]]
 	description.text = desc
-	_spawn_preview(load(enemy_entries[index]["resource"]))
+	current_id = index
+	if enemy_entries[index].has("spawn_repeat"):
+		spawn_repeat = true
+		spawn_repeated(load(enemy_entries[index]["resource"]), index)
+	else:
+		_spawn_preview(load(enemy_entries[index]["resource"]))
 
+func spawn_repeated(packed: PackedScene, index : int) -> void:
+	_clear_preview()
+	current_enemy = packed.instantiate()
+	current_enemy.position = Vector2(0, 128)
+	add_child(current_enemy)
+	# Spawns the enemy again if it doesn't exist anymore. Stop when the selected enemy is changed
+	while spawn_repeat and index == current_id:
+		if !is_instance_valid(current_enemy):
+			current_enemy = packed.instantiate()
+			current_enemy.position = Vector2(0, 128)
+			add_child(current_enemy)
+		await get_tree().create_timer(1.5).timeout
+	spawn_repeat = false
+		
 func _spawn_preview(packed: PackedScene) -> void:
 	_clear_preview()
 	current_enemy = packed.instantiate()

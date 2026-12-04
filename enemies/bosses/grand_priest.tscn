@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dhvcl8f06upfi" path="res://enemies/superclasses/enemy.tscn" id="1_h3pjh"]
 [ext_resource type="Script" uid="uid://53wapwx4jx1g" path="res://enemies/bosses/grand_priest.gd" id="2_34bya"]
 [ext_resource type="Texture2D" uid="uid://b0d5wiwtc7761" path="res://assets/sprites/enemies/grand_priest.png" id="3_x5iiq"]
+[ext_resource type="PackedScene" uid="uid://d20wv0k8n81ar" path="res://particles/cross_area_particle.tscn" id="4_3gces"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3gces"]
 size = Vector2(70, 126)
@@ -10,18 +11,21 @@ size = Vector2(70, 126)
 [node name="grand_priest" unique_id=1378295628 groups=["boss"] instance=ExtResource("1_h3pjh")]
 script = ExtResource("2_34bya")
 
-[node name="sprite" parent="." index="0" unique_id=1078032425]
+[node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_x5iiq")
 
-[node name="collision_shape" parent="." index="2" unique_id=1561700062]
+[node name="collision_shape" parent="." index="3" unique_id=1561700062]
 position = Vector2(1, 62)
 shape = SubResource("RectangleShape2D_3gces")
 
-[node name="ability_cooldown" parent="." index="4" unique_id=286294713]
+[node name="ability_cooldown" parent="." index="5" unique_id=286294713]
 wait_time = 8.0
 
-[node name="weapon" parent="." index="11" unique_id=911033185]
+[node name="weapon" parent="." index="12" unique_id=911033185]
 visible = false
 
 [node name="spr" parent="weapon" index="0" unique_id=2048158550]
 position = Vector2(68, 0)
+
+[node name="CrossAreaParticle" parent="." index="14" unique_id=508475414 instance=ExtResource("4_3gces")]
+amount = 4
