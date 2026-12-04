@@ -10,6 +10,9 @@ var enhance_count: int = 0
 ## Probability that the ability automatically activates
 var activation_chance: float = 0.1
 
+var sprites: Array[CompressedTexture2D] = [load("res://assets/sprites/enemies/monk_ability.png"), load("res://assets/sprites/enemies/monk_ability_1.png"),
+											load("res://assets/sprites/enemies/monk_ability_2.png"), load("res://assets/sprites/enemies/monk_ability_3.png")]
+
 func _ready() -> void:
 	super()
 	max_health = 20
@@ -48,11 +51,11 @@ func _on_ability() -> bool:
 
 func enhance() -> void:
 	if enhance_count < 3:
-		$ability_spr.visible = true
 		$ability_active.start(ability_cooldown)
 		enhance_count += 1
 		burst_max_count += 1
 		attack_cooldown -= 0.5
+	$sprite.texture = sprites[enhance_count]
 
 func _on_ability_active_timeout() -> void:
 	super()
@@ -60,7 +63,7 @@ func _on_ability_active_timeout() -> void:
 	attack_cooldown = BASE_ATTACK_COOLDOWN
 	inaccuracy = BASE_INACCURACY
 	enhance_count = 0
-	$ability_spr.visible = false
+	$sprite.texture = sprites[enhance_count]
 
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	super(d, pos)
