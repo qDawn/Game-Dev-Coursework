@@ -51,7 +51,6 @@ func _on_ability() -> bool:
 
 func _on_ability_active_timeout() -> void:
 	super()
-	_on_take_effect("stun",0.5)
 	spawn_particle(DIRT_PARTICLE, global_position + Vector2(0,$collision_shape.shape.get_rect().size.y / 1.8), "Environment")
 	speed = base_speed
 	for body: Node2D in $aoe.get_overlapping_bodies():

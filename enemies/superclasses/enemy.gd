@@ -71,10 +71,9 @@ func _process(_delta: float) -> void:
 		if state == 'possessed':
 			direction = global_position.direction_to(get_global_mouse_position())
 			aim(direction)
-		elif target and state != 'possessed':
+		elif target:
 			direction = global_position.direction_to(target.global_position)
 			aim(direction)
-			
 			distance = global_position.distance_to(target.global_position)
 			#if player is in attack range, attack
 			if distance <= attack_range and $attack_cooldown.is_stopped() and $hesitation_timer.is_stopped() and not effects.has("stun"):
@@ -86,7 +85,8 @@ func _process(_delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	# Skip if enemy is dead or stunned in effects
-	if effects.has("stun") or (not target and state != 'possessed'): return
+	if state == "dead" or (not target and state != 'possessed'): return
+	if effects.has("stun"): return
 	velocity = Vector2.ZERO
 	if state == 'alive':
 		var distance: float = global_position.distance_to(target.global_position)
@@ -167,8 +167,9 @@ func _on_possession() -> void:
 	#recover hp + bonus hp
 	max_health *= 1.5 / difficulty
 	current_health = max_health
-	#reset movement
+	#reset effects
 	effects.clear()
+	update_status_label()
 	#damage bonus
 	damage *= 1.5
 	#speed bonus
@@ -195,9 +196,22 @@ func _on_effect_timer_timeout() -> void:
 	for effect in effects:
 		effects[effect] -= 0.5
 		if effects[effect] <= 0: effects.erase(effect)
+	update_status_label()
+	
+func update_status_label() -> void:
+	if effects:
+		var first_effect: String = effects.keys()[0]
+		$status_label.text = first_effect
+		match first_effect:
+			"stun": $status_label.self_modulate = Color.YELLOW
+			"Downed": $status_label.self_modulate = Color.RED
+			"slow": $status_label.self_modulate = Color.BLUE
+	else:
+		$status_label.text = ''
 
 func _on_take_effect(effect: String, duration: float) -> void:
 	effects[effect] = max(effects.get(effect,0),duration)
+	update_status_label()
 
 #Method for aiming the weapon
 func aim(direction: Vector2):
@@ -267,17 +281,27 @@ func _on_defeat() -> void:
 		get_tree().current_scene.add_score(score)
 		state = 'dead'
 		$possession_window.start()
+		
 		#set up and show the corpse timer bar
 		$corpse_timer.max_value = $possession_window.wait_time
 		$corpse_timer.value = $possession_window.wait_time
 		$corpse_timer.show()
+		
+		#make intangible
 		set_collision_layer_value(1,false)
 		set_collision_layer_value(2,true)
+		
+		#make sprite transparent
 		$sprite.self_modulate = Color(1,1,1,0.5)
+		
+		#clear other status effects
+		effects.clear()
+		
+		#Add the Downed status effect
+		_on_take_effect("Downed", 5)
+		update_status_label()
+
 	elif state == 'possessed':
-		#  Target is updated for all enemies 
-		for enemy : Enemy in get_tree().get_nodes_in_group("enemy"):
-			enemy._on_retarget_cooldown_timeout()
 		#send signal to player that the possessed vessel has died.	
 		get_tree().get_first_node_in_group('player').emit_signal('break_possession')
 		queue_free()
