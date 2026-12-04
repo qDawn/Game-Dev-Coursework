@@ -60,8 +60,8 @@ func _physics_process(delta: float) -> void:
 	if effects.has("slow"): velocity *= 0.5
 	move_and_collide(velocity)
 	
-func _on_take_damage(d: float) -> void:
-	super(d)
+func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
+	super(d, pos)
 	if state == "dead":
 		ability_on = false
 		speed = max_normal_speed

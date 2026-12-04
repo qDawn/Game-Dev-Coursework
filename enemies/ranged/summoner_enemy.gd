@@ -64,9 +64,9 @@ func _on_ability() -> bool:
 	circle_tween.tween_property($catchphrase,"visible",false,0)
 	return true
 
-func _on_take_damage(d: float) -> void:
+func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	var was_alive: bool = state == 'alive'
-	super(d)
+	super(d, pos)
 	if was_alive and state == 'dead': _dismiss_summons()
 
 ## summons also vanish when a possessed summoner dies

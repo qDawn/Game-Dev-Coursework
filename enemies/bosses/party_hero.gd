@@ -43,7 +43,7 @@ func fire_bullet(direction: Vector2, b_speed: float, b_damage: float, bullet_typ
 	get_tree().current_scene.add_child(b)
 	return b
 
-func _on_take_damage(d: float) -> void:
+func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	if get_tree().current_scene.get_node('%Player').possession_target and get_tree().current_scene.get_node('%Player').possession_target.is_in_group("hero_party"): d *= 2
 	
 	var tween_damage: Tween = get_tree().create_tween()

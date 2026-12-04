@@ -77,7 +77,7 @@ func _shove(body: Node) -> void:
 			push_direction = direction
 		body.apply_knockback(push_direction.normalized() * knockback_speed)
 	if body.has_signal("take_damage"):
-		body.emit_signal("take_damage", damage)
+		body.emit_signal("take_damage")
 
 func _on_decay_timer_timeout() -> void:
 	queue_free()

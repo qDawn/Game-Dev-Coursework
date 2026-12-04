@@ -34,12 +34,12 @@ func _physics_process(delta: float) -> void:
 		return
 	super(delta)
 
-func _on_take_damage(d: float) -> void:
+func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	if !exploded and current_health - d <=0:
 		exploded = true
 		_explode()
 	else:
-		super(d)
+		super(d, pos)
 
 func _start_fuse() -> void:
 	$fuse_timer.start(fuse_time)

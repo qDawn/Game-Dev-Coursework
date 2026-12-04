@@ -99,11 +99,11 @@ func shoot(direction: Vector2) -> void:
 	bullet.add_to_group("boss_bullet")
 	get_tree().current_scene.add_child(bullet)
 
-func _on_take_damage(d: float) -> void:
+func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	if shield_up: 
 		_show_blocked()
 		return
-	super(d)
+	super(d, pos)
 	var segment_floor: float = max_health / segments * (segment - 1)
 	if current_health < segment_floor and current_health > 0:
 		segment -= 1

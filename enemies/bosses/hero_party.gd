@@ -18,8 +18,9 @@ func _process(_delta: float) -> void:
 func _physics_process(_delta: float) -> void:
 	pass
 
-func _on_take_damage(d: float) -> void:
+func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	self.current_health -= d
+	on_hit_particle(pos)
 	if self.current_health < 0:
 		if is_inside_tree() and %Player.possession_target.possession_target:
 			%Player.possession_target.emit_signal("cancel_possession")

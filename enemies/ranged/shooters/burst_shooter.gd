@@ -58,8 +58,8 @@ func _on_ability_active_timeout() -> void:
 	attack_cooldown = BASE_ATTACK_COOLDOWN
 	inaccuracy = BASE_INACCURACY
 
-func _on_take_damage(d: float) -> void:
-	super(d)
+func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
+	super(d, pos)
 	if state == "dead":
 		_on_ability_active_timeout()
 

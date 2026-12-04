@@ -59,7 +59,7 @@ func _on_ability_active_timeout() -> void:
 	$weapon_collision/melee_collision_area/CollisionShape2D.scale = Vector2(1,1)
 	super()
 
-func _on_take_damage(d: float) -> void:
+func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	#barrier absorbs the damage. If damage exceeds barrier health, enemy takes remaining damage
 	if barrier_health > 0:
 		barrier_health = barrier_health - d
@@ -69,4 +69,4 @@ func _on_take_damage(d: float) -> void:
 		if barrier_health < 0:
 			super(-barrier_health)
 	else:
-		super(d)
+		super(d, pos)

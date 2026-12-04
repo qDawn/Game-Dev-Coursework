@@ -29,11 +29,11 @@ func _on_attack(direction: Vector2) -> bool:
 	fire_bullet(direction, bullet_speed, damage, default_bullet)
 	return true
 
-func _on_take_damage(num: float) -> void:
+func _on_take_damage(num: float, pos : Vector2 = global_position) -> void:
 	#at less than half hp, use ability.
 	if current_health - num <= max_health*0.5 and $ability_cooldown.is_stopped() and state != "possessed" and not used_ability:
 		_on_ability()
-	super(num)
+	super(num, pos)
 
 func _on_possession() -> void:
 	super()

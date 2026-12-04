@@ -119,8 +119,9 @@ func _on_ability() -> bool:
 		return true
 	return false
 
-func _on_take_damage(d: float) -> void:
+func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	current_health -= d
+	on_hit_particle(pos)
 	if immortal and current_health <= 0: current_health = 1
 	if current_health <= 0: _on_defeat()
 	#damage indication
