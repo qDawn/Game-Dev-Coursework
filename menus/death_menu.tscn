@@ -57,11 +57,5 @@ text = "Try Again"
 layout_mode = 2
 text = "Main Menu"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=800005777]
-layout_mode = 2
-text = "Quit
-"
-
 [connection signal="pressed" from="CenterContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

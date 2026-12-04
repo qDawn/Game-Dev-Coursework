@@ -61,6 +61,7 @@ func _on_take_damage(_damage: int, pos : Vector2 = global_position) -> void:
 	_on_start_invincibility(1)
 	#send a signal to the HUD
 	$'../cam/ui'.emit_signal("health_changed")
+	#spawn_particle(hit_particle, pos, "Blood")
 
 func _on_attack(direction: Vector2) -> bool:
 	if $attack_cooldown.is_stopped(): 
@@ -169,5 +170,9 @@ func get_player_direction() -> Vector2:
 	if Input.is_action_pressed("move_down"): direction.y += 1
 	return direction.normalized()
 
-func on_hit_particle(pos: Vector2) -> void:
-	pass
+func spawn_particle(particle : PackedScene, pos : Vector2, type : String) -> void:
+	if Options.particle_toggled(type):
+		var p : GPUParticles2D = particle.instantiate()
+		p.global_position = pos
+		p.restart()
+		get_tree().current_scene.add_child(p)

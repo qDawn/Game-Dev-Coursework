@@ -38,37 +38,37 @@ func _on_attack(direction: Vector2) -> bool:
 func _on_ability() -> bool:
 	if super():
 		ability_on = true
-		var rand = randi_range(1,5) # 5 ability patterns
+		var rand = randi_range(1,6) # 6 ability patterns
 		while !$ability_active.is_stopped():
-			var smite_gap : int = max(256,320 / difficulty)
+			var smite_gap : int = max(280,320 / difficulty)
 			match rand:
 				1:
 					await smite_pattern_1(min(5,round(3*difficulty)), smite_gap)
 				2:
-					await bullet_pattern_1()
+					await smite_pattern_2(5, smite_gap)
 				3:
-					await bullet_pattern_2()
+					await bullet_pattern_1()
 				4:
-					await smite_pattern_2(5, 256)
+					await bullet_pattern_2()	
 				5:
-					await spawn_lasers(11)
-					shoot_bullets(9, 200, 220)
+					await bullet_pattern_3(30)
+				6:
+					await spawn_lasers(round(11 * difficulty))
 					
-			await wait(0.5)
 		ability_on = false
 		return true
 	return false
 	
 
 func spawn_lasers(count : int):
-	var laser_delay : float = 0.03
+	var laser_delay : float = 0.03 / difficulty
 	_on_take_effect('stun',laser_delay*count + 1)
 	var direction : Vector2 = global_position.direction_to(target.global_position)
 	for i in range(0, count):
 		var angle : float = 2 * PI * i / count
 		spawn_laser(direction.rotated(angle))
 		await wait(laser_delay)
-	await wait(0.25)
+	await wait(0.4 / difficulty)
 	
 func spawn_laser(direction : Vector2):
 	var space_state = get_world_2d().direct_space_state
@@ -102,8 +102,8 @@ func smite_pattern_1(ring_count : int, smite_gap : int) -> void:
 			var angle : float = 2 * PI * j / smite_count
 			var offset : Vector2 = Vector2(smite_gap * i * cos(angle), smite_gap * i * sin(angle))
 			spawn_smite(pos + offset)
-		await wait(0.25)
-	await wait(1.5)
+		await wait(0.25 / difficulty)
+	await wait(2)
 		
 func smite_pattern_2(count : int, smite_gap : int) -> void:
 	#Spawns a row of smites from above and below the player.
@@ -112,16 +112,16 @@ func smite_pattern_2(count : int, smite_gap : int) -> void:
 		for j in range(-3,3):
 			var offset : Vector2 = Vector2(j*smite_gap, i*smite_gap)
 			spawn_smite(pos + offset)
-		await wait(0.2)
+		await wait(0.2 / difficulty)
 		
-	await wait(0.7)
+	await wait(0.7 / difficulty)
 	pos  = target.global_position
 	for i in range(-ceil(count/2.0), floor(count/2.0)):
 		for j in range(-3,3):
 			var offset : Vector2 = Vector2(j*smite_gap, -i*smite_gap)
 			spawn_smite(pos + offset)
-		await wait(0.2)
-	
+		await wait(0.2 / difficulty)
+	await wait(1)
 		
 func spawn_smite(pos : Vector2) -> void:
 	var smite : Area2D = SMITE_AREA.instantiate()
@@ -130,29 +130,39 @@ func spawn_smite(pos : Vector2) -> void:
 	get_tree().current_scene.add_child(smite)
 	
 func bullet_pattern_1() -> void:
-	shoot_bullets(10, 130, 160)
+	shoot_bullets(10, 230, 260)
 	await wait(1)
-	shoot_bullets(10, 110, 120)
+	shoot_bullets(10, 210, 220)
+	await wait(0.5)
 	
 func bullet_pattern_2() -> void:
-	shoot_bullets(7, 140, 160)
+	shoot_bullets(7, 240, 260)
 	await wait(1)
-	shoot_bullets(5, 185, 195)
-	
+	shoot_bullets(5, 285, 295)
+	await wait(0.5)
+
+func bullet_pattern_3(bullet_num : int) -> void:
+	var spiral_angle : float = 0
+	for i in range(bullet_num):
+		shoot_bullet( Vector2.from_angle(spiral_angle), 250)
+		shoot_bullet( Vector2.from_angle(spiral_angle - PI), 250)
+		spiral_angle += TAU / bullet_num
+		await wait(0.05)
+			
 func shoot_bullets(count : int, min_speed: int, max_speed: int) -> void:
 	for i in range(-ceil(count/2.0), floor(count/2.0)):
 		var angle : float = PI * i / count
 		var direction : Vector2 = global_position.direction_to(target.global_position).rotated(angle)
-		var bullet_speed = randi_range(min_speed, max_speed) * difficulty
-		shoot_basic_bullet(direction, bullet_speed)
+		var bullet_speed = randi_range(min_speed, max_speed)
+		shoot_bullet(direction, bullet_speed)
 
 
-func shoot_basic_bullet(direction : Vector2, bullet_speed : int) -> void:
+func shoot_bullet(direction : Vector2, bullet_speed : int) -> void:
 	var b = BASIC_BULLET.instantiate()
 	b.global_position = $weapon/spr/origin.global_position
 	b.direction = direction
 	b.damage = 10
-	b.speed = bullet_speed
+	b.speed = bullet_speed * difficulty
 	b.attacking_group = "ally"
 	get_tree().current_scene.add_child(b)
 	

@@ -50,6 +50,6 @@ func load_particles() -> void:
 		particle_option[particle] = val
 		 
 func particle_toggled(particle : String) -> bool:
-	if particle_option.has(particle):
-		return particle_option[particle]
-	return false
+	if !particle_option.has(particle):
+		return true
+	return particle_option[particle]

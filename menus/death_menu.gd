@@ -32,7 +32,6 @@ func _ready() -> void:
 
 	restart_button = _make_button("Try again", column, _on_restart_pressed)
 	_make_button("Main menu", column, _on_menu_pressed)
-	_make_button("Quit", column, get_tree().quit)
 
 
 func _make_button(text: String, parent: Node, callback: Callable) -> Button:

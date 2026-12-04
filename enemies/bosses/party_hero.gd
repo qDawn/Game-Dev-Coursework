@@ -57,6 +57,7 @@ func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	get_tree().current_scene.add_child(damage_ui)
 	$"..".emit_signal("take_damage",d)
 	current_health = $"..".current_health
+	spawn_particle(hit_particle, pos, "Blood")
 
 func _on_heal(h: float) -> void:
 	var damage_ui: Label = preload("res://ui/damage_ui.tscn").instantiate()
