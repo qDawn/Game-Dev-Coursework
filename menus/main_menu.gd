@@ -1,5 +1,7 @@
 extends Control
 
+var unlock_all_press_count: int = 0
+
 func _ready() -> void:
 	Options.load_options()
 	#highscore loading
@@ -71,3 +73,9 @@ func _on_credits_button_pressed() -> void:
 
 func _on_level_selector_item_selected(index: int) -> void:
 	PlayerInfo.current_level = index
+	
+func _on_unlock_all_button_pressed() -> void:
+	unlock_all_press_count += 1
+	if unlock_all_press_count == 10:
+		PlayerInfo.highest_level = 100
+		get_tree().reload_current_scene()

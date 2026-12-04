@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dlmcpo27jstpn" path="res://assets/sprites/ui/exit_button_selected.png" id="8_vmd75"]
 [ext_resource type="Texture2D" uid="uid://cn5cvikccy0a7" path="res://assets/sprites/ui/enemy_almanac.png" id="9_caclp"]
 [ext_resource type="Texture2D" uid="uid://c0b0y1ej276ab" path="res://assets/sprites/ui/enemy_almanac_selected.png" id="10_nc6jr"]
+[ext_resource type="Texture2D" uid="uid://bkixlc3usq3n3" path="res://assets/sprites/ui/ghost_button.png" id="12_kk4mm"]
 
 [node name="MainMenu" type="Control" unique_id=60041413]
 layout_mode = 3
@@ -157,6 +158,15 @@ offset_right = 87.5
 offset_bottom = -3.0
 text = "Difficulty"
 
+[node name="unlock_all_button" type="TextureButton" parent="." unique_id=262408363]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 152.0
+offset_right = 86.0
+offset_bottom = 322.0
+texture_normal = ExtResource("12_kk4mm")
+texture_hover = ExtResource("12_kk4mm")
+
 [connection signal="pressed" from="story_button" to="." method="_on_story_button_pressed"]
 [connection signal="item_selected" from="story_button/level_selector" to="." method="_on_level_selector_item_selected"]
 [connection signal="pressed" from="endless_button" to="." method="_on_endless_button_pressed"]
@@ -165,3 +175,4 @@ text = "Difficulty"
 [connection signal="pressed" from="exit_button" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="compendium_button" to="." method="_on_compendium_button_pressed"]
 [connection signal="item_selected" from="difficulty_button" to="." method="_on_difficulty_button_item_selected"]
+[connection signal="pressed" from="unlock_all_button" to="." method="_on_unlock_all_button_pressed"]
