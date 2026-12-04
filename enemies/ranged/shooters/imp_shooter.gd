@@ -10,7 +10,7 @@ func _ready() -> void:
 	min_range = 200
 	attack_range = 400
 	damage = 3*min(boost,1.5)
-	attack_cooldown = 1.2
+	attack_cooldown = 1.5
 	bullet_speed = 200*min(boost,1.5)
 	default_bullet = load("res://projectiles/basic_bullet_spirit.tscn")
 

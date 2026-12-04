@@ -27,7 +27,7 @@ func _ready() -> void:
 	speed = base_speed
 	min_range = base_min_range
 	attack_range = 150
-	damage = 10
+	damage = 8
 	attack_cooldown = 1.2
 	ability_duration = 4
 

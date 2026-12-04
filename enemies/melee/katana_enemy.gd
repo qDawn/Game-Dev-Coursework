@@ -13,7 +13,7 @@ func _ready() -> void:
 	attack_range = 150
 	damage = base_damage
 	swing_speed = 0.05
-	attack_cooldown = 0.8
+	attack_cooldown = 1
 	ability_duration = 3
 	ability_cooldown = 8
 

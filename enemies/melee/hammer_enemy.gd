@@ -2,16 +2,16 @@ extends "res://enemies/superclasses/melee_enemy.gd"
 
 var stun_duration: float = 1
 var winding_up: bool = false
-
+var wind_up_time: float = 1
 func _ready() -> void:
 	super()
 	# Keep whatever position was set on weapon/spr in the editor.
 	max_health = 50
 	current_health = 50
-	speed = 100
+	speed = 150
 	min_range = 80
 	attack_range = 150
-	damage = 12
+	damage = 9
 	swing_speed = 0.3
 	# The bat recovers in 0.5 seconds. This swing is slower, so the pause is longer.
 	attack_cooldown = 1.5
@@ -33,9 +33,9 @@ func _on_ability() -> bool:
 
 	# Raise the hammer while the stun circle grows to the slam radius.
 	var tween_windup := create_tween().set_parallel(true)
-	tween_windup.tween_property($weapon, "rotation_degrees", -90.0, 0.55)
-	tween_windup.tween_property(warning, "scale", Vector2.ONE, 0.55)
-	tween_windup.tween_property(warning, "modulate:a", 1.0, 0.55)
+	tween_windup.tween_property($weapon, "rotation_degrees", -90.0, wind_up_time)
+	tween_windup.tween_property(warning, "scale", Vector2.ONE, wind_up_time)
+	tween_windup.tween_property(warning, "modulate:a", 1.0, wind_up_time)
 	tween_windup.chain().tween_callback(_slam_down)
 	return true
 

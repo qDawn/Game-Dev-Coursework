@@ -19,6 +19,9 @@ func _ready() -> void:
 	attack_range = 600
 	ability_cooldown = 10.0
 	ability_duration = 1.0
+	
+	damage = 4
+	attack_cooldown = 1.5
 	default_bullet = load("res://projectiles/basic_bullet_spirit.tscn")
 
 func _physics_process(delta: float) -> void:

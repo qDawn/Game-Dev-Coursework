@@ -29,6 +29,8 @@ func _ready() -> void:
 		$compendium_button.hide()
 		%difficulty_button.hide()
 		%level_selector.hide()
+	if PlayerInfo.highest_level < 18:
+		$endless_button.hide()
 
 func _on_difficulty_button_item_selected(index: int) -> void:
 	match index:

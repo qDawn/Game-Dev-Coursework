@@ -16,8 +16,8 @@ func _ready() -> void:
 	speed = 150
 	min_range = 260
 	attack_range = 420
-	attack_cooldown = 4
-	damage = 3
+	attack_cooldown = 2
+	damage = 5
 	ability_cooldown = 8
 
 func _process(delta: float) -> void:

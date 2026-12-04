@@ -16,7 +16,7 @@ func _ready() -> void:
 	#how far it attacks from
 	attack_range = 500
 	#how fast it can attack
-	attack_cooldown = 2
+	attack_cooldown = 1.5
 	#how fast its projectiles move
 	bullet_speed = 500
 	#how much damage the projectiles do

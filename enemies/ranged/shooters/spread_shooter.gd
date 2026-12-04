@@ -14,11 +14,11 @@ func _ready() -> void:
 	#how fast it moves
 	speed = 200
 	#how close it gets to the player
-	min_range = 100
+	min_range = 200
 	#how far it attacks from
 	attack_range = 500
 	#how fast it can attack
-	attack_cooldown = 3.5
+	attack_cooldown = 2.5
 	#how fast its projectiles move
 	bullet_speed = 500
 	#how much damage the projectiles do

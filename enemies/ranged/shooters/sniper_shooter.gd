@@ -10,9 +10,9 @@ func _ready() -> void:
 	speed = 200
 	min_range = 400
 	attack_range = 600
-	attack_cooldown = 3
+	attack_cooldown = 2.5
 	bullet_speed = 1000
-	damage = 6
+	damage = 15
 	ability_duration = 7
 	ability_cooldown = 12
 	

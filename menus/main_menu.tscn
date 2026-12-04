@@ -56,7 +56,7 @@ offset_right = 88.0
 offset_bottom = 43.0
 theme_override_colors/font_color = Color(1, 0.5529412, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "Story"
+text = "Start"
 
 [node name="level_selector" type="OptionButton" parent="story_button" unique_id=1265541257]
 unique_name_in_owner = true
