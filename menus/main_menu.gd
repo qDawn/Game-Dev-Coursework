@@ -1,6 +1,7 @@
 extends Control
 
 var unlock_all_press_count: int = 0
+var last_level: int = 18
 
 func _ready() -> void:
 	Options.load_options()
@@ -17,7 +18,7 @@ func _ready() -> void:
 	#level loading
 	%level_selector.add_item("Tutorial", 0)
 	
-	for i in range(1, min(PlayerInfo.highest_level+1,18)):
+	for i in range(1, min(PlayerInfo.highest_level+1,last_level+1)):
 		%level_selector.add_item("Level %s" % i, i)
 	
 	var current_level: int = %level_selector.item_count-1
@@ -31,7 +32,7 @@ func _ready() -> void:
 		$compendium_button.hide()
 		%difficulty_button.hide()
 		%level_selector.hide()
-	if PlayerInfo.highest_level < 18:
+	if PlayerInfo.highest_level < last_level+1:
 		$endless_button.hide()
 
 func _on_difficulty_button_item_selected(index: int) -> void:

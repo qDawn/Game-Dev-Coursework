@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://q6nt0v3y8baq"]
+
+[ext_resource type="Script" uid="uid://ci1gxk5avjk8k" path="res://levels/level.gd" id="1_ktjgi"]
+[ext_resource type="Script" uid="uid://dabdihv58cuif" path="res://levels/wave.gd" id="2_jisk4"]
+[ext_resource type="PackedScene" uid="uid://d2mkh4wjcesqf" path="res://enemies/melee/spike_enemy.tscn" id="3_f0c3q"]
+[ext_resource type="PackedScene" uid="uid://bno1bbsktwtt8" path="res://enemies/ranged/shooters/basic_shooter.tscn" id="4_l45ay"]
+[ext_resource type="PackedScene" uid="uid://d0vncwxtl6wlm" path="res://enemies/ranged/summoner_enemy.tscn" id="5_ejkfj"]
+[ext_resource type="PackedScene" uid="uid://darqnheyb4cf" path="res://enemies/special/suicide_bomber.tscn" id="6_mcxap"]
+
+[sub_resource type="Resource" id="Resource_ntjn7"]
+script = ExtResource("2_jisk4")
+enemies = Array[PackedScene]([ExtResource("3_f0c3q"), ExtResource("3_f0c3q")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_rk1d8"]
+script = ExtResource("2_jisk4")
+enemies = Array[PackedScene]([ExtResource("4_l45ay"), ExtResource("4_l45ay"), ExtResource("3_f0c3q")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_f0c3q"]
+script = ExtResource("2_jisk4")
+enemies = Array[PackedScene]([ExtResource("3_f0c3q"), ExtResource("3_f0c3q"), ExtResource("5_ejkfj")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_l45ay"]
+script = ExtResource("2_jisk4")
+enemies = Array[PackedScene]([ExtResource("6_mcxap"), ExtResource("6_mcxap"), ExtResource("3_f0c3q")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_ejkfj"]
+script = ExtResource("2_jisk4")
+enemies = Array[PackedScene]([ExtResource("3_f0c3q"), ExtResource("3_f0c3q")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_mcxap"]
+script = ExtResource("2_jisk4")
+enemies = Array[PackedScene]([ExtResource("3_f0c3q"), ExtResource("3_f0c3q"), ExtResource("3_f0c3q"), ExtResource("3_f0c3q")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[resource]
+script = ExtResource("1_ktjgi")
+waves = Array[ExtResource("2_jisk4")]([SubResource("Resource_ntjn7"), SubResource("Resource_rk1d8"), SubResource("Resource_f0c3q"), SubResource("Resource_l45ay"), SubResource("Resource_ejkfj"), SubResource("Resource_mcxap")])
+title = "Priest Pachinko"
+metadata/_custom_type_script = "uid://ci1gxk5avjk8k"
