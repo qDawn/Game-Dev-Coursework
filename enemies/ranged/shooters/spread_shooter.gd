@@ -16,7 +16,7 @@ func _ready() -> void:
 	#how close it gets to the player
 	min_range = 100
 	#how far it attacks from
-	attack_range = 300
+	attack_range = 500
 	#how fast it can attack
 	attack_cooldown = 3.5
 	#how fast its projectiles move

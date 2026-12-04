@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed('cancel_possession') and possession_target:
 		_on_cancel_possession()
 
-func _on_take_damage(_damage: int, pos : Vector2 = global_position) -> void:
+func _on_take_damage(_damage: int, _pos : Vector2 = global_position) -> void:
 	if not $invincible_timer.is_stopped(): return
 	current_health -= 1
 	if current_health <= 0:

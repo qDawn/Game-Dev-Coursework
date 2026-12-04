@@ -20,9 +20,9 @@ func _on_ability() -> bool:
 	$"..".emit_signal("player_ability")
 	return true
 
-func _on_take_damage(_damage: int) -> void:
+func _on_take_damage(_damage: int, _pos : Vector2 = global_position) -> void:
 	if current_health == 1: current_health = 2
-	super(_damage)
+	super(_damage, _pos)
 
 func _on_possession():
 	super()

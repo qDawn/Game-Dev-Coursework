@@ -1,7 +1,7 @@
 extends Node
 
 var difficulty : float = 1
-var highest_level: int = 7
+var highest_level: int = 0
 var current_level: int = highest_level
 var endless: bool = true
 var last_score: float = 0
