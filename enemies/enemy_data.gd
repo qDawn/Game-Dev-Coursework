@@ -1,8 +1,8 @@
 class_name EnemyData
 extends Resource
 
-const bosses: Array[Dictionary] = [#{"resource": "res://enemies/bosses/summoner_boss.tscn", "first_appearance": 7}, 
-									#{"resource": "res://enemies/bosses/hero_party.tscn", "first_appearance": 14}, 
+const bosses: Array[Dictionary] = [{"resource": "res://enemies/bosses/summoner_boss.tscn", "first_appearance": 7}, 
+									{"resource": "res://enemies/bosses/hero_party.tscn", "first_appearance": 14}, 
 									{"resource": "res://enemies/bosses/grand_priest.tscn", "first_appearance": 22}]
 
 const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/basic_shooter.tscn", "endless_appearance": 1, "first_appearance": 1},
