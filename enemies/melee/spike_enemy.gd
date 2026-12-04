@@ -2,7 +2,7 @@ extends "res://enemies/superclasses/enemy.gd"
 
 ## How fast the ball moves
 var roll_speed: float = 250
-var drift: float = 1
+var drift: float = 2
 ## How fast the ball spins
 var spin_speed: float = 6.0
 
@@ -34,10 +34,10 @@ func _ready() -> void:
 
 func _on_possession() -> void:
 	super()
-	max_health *= 1.5
+	max_health *= 5
 	current_health = max_health
-	roll_speed = 400
-	drift = 1.5
+	roll_speed *= 2
+	drift *= 2
 	
 func _process(delta: float) -> void:
 	super(delta)
@@ -48,8 +48,7 @@ func _physics_process(delta: float) -> void:
 	if state == 'dead':
 		super(delta)
 		return
-	if effects.has("stun"): return
-	
+
 	var wanted: Vector2
 	var turn: float
 	var cruise
@@ -71,7 +70,6 @@ func _physics_process(delta: float) -> void:
 	boost_speed = move_toward(boost_speed, 0, boost_recovery * delta)
 
 	var motion: Vector2 = roll_velocity * delta
-	if effects.has("slow"): motion *= 0.5
 	velocity = motion
 	var collision: KinematicCollision2D = move_and_collide(motion)
 	if collision: _bounce(collision, cruise)
