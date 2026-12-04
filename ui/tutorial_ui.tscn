@@ -34,10 +34,10 @@ show_percentage = false
 
 [node name="hint" type="Label" parent="." index="8" unique_id=1502737973]
 custom_minimum_size = Vector2(896, 96)
-custom_maximum_size = Vector2(896, 96)
-offset_left = 128.0
+custom_maximum_size = Vector2(768, 96)
+offset_left = 192.0
 offset_top = 96.0
-offset_right = 1024.0
+offset_right = 960.0
 offset_bottom = 192.0
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32

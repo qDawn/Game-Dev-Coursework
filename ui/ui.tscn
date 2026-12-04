@@ -79,9 +79,9 @@ vertical_alignment = 1
 
 [node name="attack_bar" type="ProgressBar" parent="." unique_id=1982921146]
 offset_left = 1032.0
-offset_top = 128.0
+offset_top = 192.0
 offset_right = 1080.0
-offset_bottom = 448.0
+offset_bottom = 512.0
 fill_mode = 3
 show_percentage = false
 
