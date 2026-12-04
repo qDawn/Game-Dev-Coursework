@@ -27,15 +27,14 @@ func _ready() -> void:
 
 func _on_attack(direction: Vector2) -> bool:
 	if not super(direction): return false
+	if randf() <= activation_chance and enhance_count < 3: enhance()
 	burst_current_count = 0
 	$burst_timer.start()
 	return true
 
 func _on_burst_timer_timeout() -> void:
 	#if the max burst has been reached, stop calling itself
-	if state == "dead" or burst_current_count == burst_max_count: 
-		if randf() <= activation_chance and enhance_count < 3: enhance()
-		return
+	if state == "dead" or burst_current_count == burst_max_count: return
 	#spawn bullet
 	var direction: Vector2 = Vector2.from_angle($weapon.rotation)
 	fire_bullet(direction,bullet_speed,damage,default_bullet)
@@ -45,11 +44,11 @@ func _on_burst_timer_timeout() -> void:
 func _on_ability() -> bool:
 	if not super(): return false
 	enhance()
-	$ability_spr.visible = true
 	return true
 
 func enhance() -> void:
 	if enhance_count < 3:
+		$ability_spr.visible = true
 		$ability_active.start(ability_cooldown)
 		enhance_count += 1
 		burst_max_count += 1
