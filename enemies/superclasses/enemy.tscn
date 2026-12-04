@@ -29,11 +29,12 @@ position = Vector2(34, -45)
 texture = ExtResource("3_a6vjd")
 
 [node name="status_label" type="Label" parent="." unique_id=784721]
-offset_left = -32.0
-offset_top = -104.0
-offset_right = 32.0
-offset_bottom = -81.0
+offset_left = -48.0
+offset_top = -112.0
+offset_right = 48.0
+offset_bottom = -72.0
 theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
 

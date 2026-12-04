@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cw2ylq2isvbkx"]
+
+[ext_resource type="PackedScene" uid="uid://cqavnj68bppr0" path="res://menus/pause_menu.tscn" id="1_dw4ns"]
+[ext_resource type="Script" uid="uid://gmhal4cxikus" path="res://menus/pause_menu_tutorial.gd" id="2_t2dar"]
+
+[node name="pause_menu_tutorial" unique_id=308968707 instance=ExtResource("1_dw4ns")]
+script = ExtResource("2_t2dar")

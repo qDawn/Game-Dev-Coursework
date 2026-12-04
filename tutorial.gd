@@ -68,13 +68,13 @@ func _process(delta: float) -> void:
 	if current_hint.has("continuous"): 
 		progression += current_hint.get("fill_scale", 30) * delta
 
-	if $cam/ui.get_progress() == 1: transition_to_next_progression()
-	$cam/ui.emit_signal("progression_change", progression)
+	if %ui.get_progress() == 1: transition_to_next_progression()
+	%ui.emit_signal("progression_change", progression)
 
 func _on_next_action_timer_timeout() -> void:
 	if progression_level < progression_hints.size():
 		current_hint = progression_hints[progression_level]
-		$cam/ui.emit_signal("hint_change", current_hint.get("hint"))
+		%ui.emit_signal("hint_change", current_hint.get("hint"))
 		if current_hint.get("step") in [3,7,9]: 
 			if get_tree().get_nodes_in_group("enemy_spawner"):
 				activate_spawners()
@@ -83,9 +83,9 @@ func _on_next_action_timer_timeout() -> void:
 		
 		if current_hint.get("wave_spawn_flag"): for i in range(2): spawn_spawner()
 		
-		if current_hint.get("free_mode_buttons_flag"): $'cam/ui/free_mode_buttons'.visible = true
-		if current_hint.get("continuous"): $'cam/ui/skip_button'.visible = true
-		else: $'cam/ui/skip_button'.visible = false
+		if current_hint.get("free_mode_buttons_flag"): $'%ui/free_mode_buttons'.visible = true
+		if current_hint.get("continuous"): $'%ui/skip_button'.visible = true
+		else: $'%ui/skip_button'.visible = false
 
 func transition_to_next_progression():
 	if current_hint.get("step") in [2,6]:
@@ -97,7 +97,7 @@ func transition_to_next_progression():
 	progression = 0
 	progression_level += 1
 	if not current_hint.has("continuous"): 
-		$cam/ui.emit_signal("hint_change", "Nice work!")
+		%ui.emit_signal("hint_change", "Nice work!")
 		$next_action_timer.start()
 	else:
 		_on_next_action_timer_timeout()
@@ -157,7 +157,7 @@ func _on_failed_possession():
 	if current_hint.get("step") == 4:
 		progression_level = 7
 		progression = 0
-		$cam/ui.emit_signal("hint_change", "Uh oh! You didn't possess in time!")
+		%ui.emit_signal("hint_change", "Uh oh! You didn't possess in time!")
 		$next_action_timer.start()
 
 func _on_cancel_possession():
@@ -169,5 +169,6 @@ func activate_spawners() -> void:
 		spawner.emit_signal("spawn")
 
 func skip_hint() -> void:
+	print('a')
 	if current_hint.get("continuous"):
 		progression = 100
