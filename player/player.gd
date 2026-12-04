@@ -146,7 +146,7 @@ func _on_break_possession() -> void:
 func _on_ability_active_timeout() -> void:
 	$ability_cooldown.start(ability_cooldown)
 	
-#Method to get the current ability cooldown/active remaining time.
+## Method to get the current ability cooldown/active remaining time.
 func get_ability_cooldown() -> float:
 	if possession_target: return possession_target.get_ability_cooldown()
 	if not $ability_active.is_stopped():
@@ -154,6 +154,11 @@ func get_ability_cooldown() -> float:
 	elif not $ability_cooldown.is_stopped():
 		return 1-$ability_cooldown.time_left/$ability_cooldown.wait_time
 	return 1
+
+## Method to get the attack cooldown remaining time.
+func get_attack_cooldown() -> float:
+	if possession_target: return possession_target.get_attack_cooldown()
+	return $attack_cooldown.time_left
 
 func difficulty_scale() -> void:
 	max_health = round(base_max_health / PlayerInfo.difficulty)

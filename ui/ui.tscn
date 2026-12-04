@@ -26,6 +26,16 @@ value = 100.0
 texture_under = ExtResource("2_ag0dx")
 texture_progress = ExtResource("3_atbq8")
 
+[node name="Label" type="Label" parent="player_health_bar" unique_id=248830467]
+layout_mode = 0
+offset_top = 32.0
+offset_right = 256.0
+offset_bottom = 77.0
+theme_override_font_sizes/font_size = 32
+text = "Health"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="score_label" type="Label" parent="." unique_id=248566692]
 unique_name_in_owner = true
 offset_right = 40.0
@@ -51,10 +61,21 @@ horizontal_alignment = 1
 [node name="ability_bar" type="ProgressBar" parent="." unique_id=52886374]
 custom_minimum_size = Vector2(80, 8)
 offset_left = 384.0
-offset_top = 560.0
+offset_top = 584.0
 offset_right = 768.0
-offset_bottom = 587.0
+offset_bottom = 632.0
 show_percentage = false
+
+[node name="Label" type="Label" parent="ability_bar" unique_id=735132795]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 320.0
+offset_bottom = 45.0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "Ability meter"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="next_wave_ui" type="Label" parent="." unique_id=1208639342]
 offset_left = 448.0
@@ -78,6 +99,7 @@ texture_under = ExtResource("2_ag0dx")
 texture_progress = ExtResource("3_atbq8")
 
 [node name="message_label" type="Label" parent="." unique_id=1643129198]
+custom_maximum_size = Vector2(640, 128)
 offset_left = 256.0
 offset_top = 128.0
 offset_right = 896.0
