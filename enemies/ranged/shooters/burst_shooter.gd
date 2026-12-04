@@ -13,10 +13,10 @@ func _ready() -> void:
 	max_health = 20
 	current_health = 20
 	speed = 220
-	min_range = 160
-	attack_range = 340
+	min_range = 250
+	attack_range = 350
 	attack_cooldown = 2
-	damage = 2
+	damage = 4
 	attack_cooldown = BASE_ATTACK_COOLDOWN
 	bullet_speed = 700
 	ability_duration = 4
