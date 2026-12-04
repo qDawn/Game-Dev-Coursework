@@ -100,7 +100,7 @@ func get_valid_enemy_spawn_position() -> Vector2:
 func _on_timeout() -> void:
 	match stage:
 		Stage.INTERMISSION:
-			if wave % BOSS_EVERY == 0 or boss_prepped:
+			if wave % BOSS_EVERY == 0 and PlayerInfo.endless or boss_prepped:
 					activate_spawners()
 					$"../cam/ui".show_message("THE BOSS AWAKENS", 4.0, Color.YELLOW)
 					$"../cam/ui".flash_vignette()
