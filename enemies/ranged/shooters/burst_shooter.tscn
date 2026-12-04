@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dl7fp1ijpp6r" path="res://enemies/superclasses/enemy_shooter.tscn" id="1_s6bwl"]
 [ext_resource type="Script" uid="uid://bas77bi1acgrn" path="res://enemies/ranged/shooters/burst_shooter.gd" id="2_sr42r"]
+[ext_resource type="Texture2D" uid="uid://4lgqhmktkhyc" path="res://assets/sprites/enemies/monk_ability.png" id="3_efqmw"]
 [ext_resource type="Texture2D" uid="uid://diyx6hisxstre" path="res://assets/sprites/enemies/monk.png" id="3_ohgwe"]
 [ext_resource type="Texture2D" uid="uid://dggnaaihmxsj3" path="res://assets/sprites/weapons/mala_beads.png" id="4_efqmw"]
 
@@ -11,14 +12,18 @@ size = Vector2(35, 82)
 [node name="burst_shooter" unique_id=107408206 instance=ExtResource("1_s6bwl")]
 script = ExtResource("2_sr42r")
 
-[node name="sprite" parent="." index="1" unique_id=1078032425]
+[node name="ability_spr" type="Sprite2D" parent="." index="1" unique_id=1044233882]
+visible = false
+texture = ExtResource("3_efqmw")
+
+[node name="sprite" parent="." index="2" unique_id=1078032425]
 texture = ExtResource("3_ohgwe")
 
-[node name="collision_shape" parent="." index="4" unique_id=1561700062]
+[node name="collision_shape" parent="." index="5" unique_id=1561700062]
 position = Vector2(-0.5, 15)
 shape = SubResource("RectangleShape2D_843cg")
 
-[node name="burst_timer" type="Timer" parent="." index="13" unique_id=1962931980]
+[node name="burst_timer" type="Timer" parent="." index="14" unique_id=1962931980]
 wait_time = 0.05
 one_shot = true
 

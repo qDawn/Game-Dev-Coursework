@@ -7,6 +7,8 @@ const BASE_INACCURACY: float = 1.2
 var burst_max_count: int = 3
 var burst_current_count: int = 0
 var enhance_count: int = 0
+## Probability that the ability automatically activates
+var activation_chance: float = 0.1
 
 func _ready() -> void:
 	super()
@@ -32,8 +34,7 @@ func _on_attack(direction: Vector2) -> bool:
 func _on_burst_timer_timeout() -> void:
 	#if the max burst has been reached, stop calling itself
 	if state == "dead" or burst_current_count == burst_max_count: 
-		if randf() <= 0.1 and enhance_count < 3:
-			enhance()
+		if randf() <= activation_chance and enhance_count < 3: enhance()
 		return
 	#spawn bullet
 	var direction: Vector2 = Vector2.from_angle($weapon.rotation)
@@ -44,19 +45,23 @@ func _on_burst_timer_timeout() -> void:
 func _on_ability() -> bool:
 	if not super(): return false
 	enhance()
+	$ability_spr.visible = true
 	return true
 
 func enhance() -> void:
-	$ability_active.start(ability_cooldown)
-	enhance_count += 1
-	burst_max_count += 1
-	attack_cooldown -= 0.5
+	if enhance_count < 3:
+		$ability_active.start(ability_cooldown)
+		enhance_count += 1
+		burst_max_count += 1
+		attack_cooldown -= 0.5
 
 func _on_ability_active_timeout() -> void:
 	super()
 	burst_max_count = BASE_BURST_MAX_COUNT
 	attack_cooldown = BASE_ATTACK_COOLDOWN
 	inaccuracy = BASE_INACCURACY
+	enhance_count = 0
+	$ability_spr.visible = false
 
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	super(d, pos)
@@ -66,3 +71,4 @@ func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 func _on_possession() -> void:
 	super()
 	ability_duration *= 1.5
+	activation_chance *= 2
