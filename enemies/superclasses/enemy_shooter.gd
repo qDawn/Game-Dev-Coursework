@@ -1,6 +1,6 @@
 extends "res://enemies/superclasses/enemy.gd"
 
-var default_bullet = preload("uid://mq4hucp4nyfe")
+var default_bullet: Resource = preload("uid://mq4hucp4nyfe")
 
 ##how fast its bullets move
 var bullet_speed: int = 500
