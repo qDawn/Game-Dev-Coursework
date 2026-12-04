@@ -69,7 +69,7 @@ var enemy_entries: Array[Dictionary] = [
 	"ability": "Leaps into the air and slams down, stunning whoever it lands on and dealing damage.",
 	"description": "You might be wondering, just how is this fighter able to hit ghosts?\n'I just pour the water that peddler sells all over my sword', he says.\n'I mean, yeah, it is kinda pricey to do it every hour, but at least it's not ME paying for it, it's the church'.",
 	"melee": true},
-	{"resource": "res://enemies/melee/reflect_enemy.tscn",
+	{"resource": "res://enemies/ranged/shooters/reflection_shooter.tscn",
 	"title": "Reflector",
 	"weapon": "",
 	"ability": "Reflects and buffs projectiles within range for a period.",
