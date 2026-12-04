@@ -39,6 +39,10 @@ func _process(_delta: float) -> void:
 	if %Player.possession_locked and Input.is_action_just_pressed("possess"):
 		show_message("POSSESSION SEALED", 1.5, Color.RED)
 		
+	#attack ui
+	if not %Player.possession_target: on_attack_changed($"../../Player".get_attack_cooldown())
+	else: on_attack_changed(%Player.possession_target.get_attack_cooldown())
+		
 	var boss: Enemy = get_tree().get_first_node_in_group("boss")
 	if not boss:
 		wave_label.text = "Wave: %s" % %wave_spawner.wave
@@ -107,3 +111,7 @@ func on_score_changed() -> void:
 ## method to adjust the ability ui
 func on_ability_changed(fill_fraction: float) -> void:
 	$ability_bar.value = fill_fraction*100
+
+## method to adjust the attack ui
+func on_attack_changed(fill_fraction: float) -> void:
+	$attack_bar.value = 100-fill_fraction*100

@@ -77,6 +77,25 @@ text = "Ability meter"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="attack_bar" type="ProgressBar" parent="." unique_id=1982921146]
+offset_left = 1032.0
+offset_top = 128.0
+offset_right = 1080.0
+offset_bottom = 448.0
+fill_mode = 3
+show_percentage = false
+
+[node name="Label" type="Label" parent="attack_bar" unique_id=413551507]
+layout_mode = 0
+offset_left = -72.0
+offset_top = -40.0
+offset_right = 120.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "Attack meter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="next_wave_ui" type="Label" parent="." unique_id=1208639342]
 offset_left = 448.0
 offset_top = 96.0
