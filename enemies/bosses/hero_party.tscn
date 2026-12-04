@@ -9,17 +9,17 @@
 [node name="hero_party" unique_id=1378295628 groups=["boss"] instance=ExtResource("1_gh01o")]
 script = ExtResource("2_rjke2")
 
-[node name="sprite" parent="." index="0" unique_id=1078032425]
+[node name="sprite" parent="." index="1" unique_id=1078032425]
 visible = false
 
-[node name="collision_shape" parent="." index="2" unique_id=1561700062]
+[node name="collision_shape" parent="." index="3" unique_id=1561700062]
 visible = false
 disabled = true
 
-[node name="effect_timer" parent="." index="8" unique_id=472479290]
+[node name="effect_timer" parent="." index="9" unique_id=472479290]
 autostart = false
 
-[node name="weapon" parent="." index="11" unique_id=911033185]
+[node name="weapon" parent="." index="12" unique_id=911033185]
 visible = false
 
 [node name="party_healer" parent="." index="13" unique_id=1727762752 groups=["hero_party"] instance=ExtResource("5_4dmus")]

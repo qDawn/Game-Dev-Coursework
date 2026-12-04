@@ -46,7 +46,7 @@ func _make_button(text: String, parent: Node, callback: Callable) -> Button:
 
 func _on_player_died() -> void:
 	await get_tree().create_timer(0.6).timeout
-	score_label.text = "Score  %d" % PlayerInfo.score
+	score_label.text = "Score  %d" % PlayerInfo.last_score
 	show()
 	get_tree().paused = true
 	restart_button.grab_focus()

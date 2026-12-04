@@ -122,7 +122,7 @@ func _begin_intermission() -> void:
 	if PlayerInfo.endless:
 		if wave % BOSS_EVERY == 0: 
 			var random_boss: Dictionary = bosses.pick_random()
-			spawn_spawner(random_boss["resource"])
+			spawn_spawner(load(random_boss["resource"]))
 		else: generate_enemies()
 	else:
 		var current_wave: Wave = waves.pop_front()
