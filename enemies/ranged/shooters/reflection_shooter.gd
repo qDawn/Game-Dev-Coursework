@@ -65,3 +65,4 @@ func _on_reflect_area_area_entered(area: Area2D) -> void:
 			area.add_to_group("reflected")
 			spawn_particle(SPARK_PARTICLE, area.global_position, "Impact")
 			$ability_active.start(min($ability_active.wait_time,$ability_active.time_left+0.5))
+			$deflection_sfx.play()
