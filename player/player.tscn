@@ -7,7 +7,6 @@
 [ext_resource type="AudioStream" uid="uid://cileolhlny3wx" path="res://assets/sounds/sfx/possession_sfx.ogg" id="5_qjkh3"]
 [ext_resource type="AudioStream" uid="uid://dqvitw2t0jsu1" path="res://assets/sounds/sfx/player_damage.ogg" id="6_g6k8r"]
 [ext_resource type="AudioStream" uid="uid://dhy86ypxefeog" path="res://assets/sounds/sfx/player_low_health.ogg" id="7_boad6"]
-[ext_resource type="AudioStream" uid="uid://bsfrm5kmwibl6" path="res://assets/sounds/sfx/possession_break.ogg" id="8_rgyib"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i8dmy"]
 radius = 13.999808
@@ -71,9 +70,6 @@ stream = ExtResource("6_g6k8r")
 
 [node name="low_health_sfx" type="AudioStreamPlayer2D" parent="." unique_id=964274536]
 stream = ExtResource("7_boad6")
-
-[node name="possession_break_sfx" type="AudioStreamPlayer2D" parent="." unique_id=158852295]
-stream = ExtResource("8_rgyib")
 
 [connection signal="timeout" from="invincible_timer" to="." method="_on_invincible_timer_timeout"]
 [connection signal="timeout" from="attack_cooldown" to="." method="_on_attack_cooldown_timeout"]

@@ -116,6 +116,7 @@ func _on_possession():
 		#if the player was using ability
 		_on_invincible_timer_timeout()
 		
+		$possession_sfx.stream = load("res://assets/sounds/sfx/possession_sfx.ogg")
 		$possession_sfx.play()
 
 func _on_cancel_possession():
@@ -127,7 +128,11 @@ func _on_cancel_possession():
 	$sprite.visible = true
 	$hitbox.disabled = false
 	#reset ability cooldown immediately
+	$ability_active.stop()
 	$ability_cooldown.stop()
+	
+	$possession_sfx.stream = load("res://assets/sounds/sfx/cancel_possession.ogg")
+	$possession_sfx.play()
 
 func _on_invincible_timer_timeout() -> void:
 	speed = BASE_SPEED
@@ -149,7 +154,9 @@ func _on_break_possession() -> void:
 	$hitbox.set_deferred("disabled", false)
 	#reset the possession target
 	possession_target = null
-	$possession_break_sfx.play()
+	
+	$possession_sfx.stream = load("res://assets/sounds/sfx/possession_break.ogg")
+	$possession_sfx.play()
 
 func _on_ability_active_timeout() -> void:
 	$ability_cooldown.start(ability_cooldown)
