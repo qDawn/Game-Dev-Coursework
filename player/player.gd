@@ -149,6 +149,7 @@ func _on_break_possession() -> void:
 	$hitbox.set_deferred("disabled", false)
 	#reset the possession target
 	possession_target = null
+	$possession_break_sfx.play()
 
 func _on_ability_active_timeout() -> void:
 	$ability_cooldown.start(ability_cooldown)
