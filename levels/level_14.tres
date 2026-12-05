@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://c2n7pwbombth1" path="res://enemies/ranged/bomber.tscn" id="10_5mgvq"]
 [ext_resource type="PackedScene" uid="uid://darqnheyb4cf" path="res://enemies/special/suicide_bomber.tscn" id="11_u34hy"]
 [ext_resource type="PackedScene" uid="uid://cgeglg8plfcut" path="res://enemies/ranged/aoe_dot_shooter.tscn" id="12_43kvo"]
+[ext_resource type="AudioStream" uid="uid://cyvl0rpl3c861" path="res://assets/sounds/music/hero_party_boss.ogg" id="13_mohay"]
 [ext_resource type="PackedScene" uid="uid://wkxmxu5x27w3" path="res://enemies/bosses/hero_party.tscn" id="13_nepce"]
 
 [sub_resource type="Resource" id="Resource_xfjkv"]
@@ -43,6 +44,7 @@ metadata/_custom_type_script = "uid://dabdihv58cuif"
 script = ExtResource("2_j1vpg")
 enemies = Array[PackedScene]([ExtResource("13_nepce")])
 is_boss = true
+custom_song = ExtResource("13_mohay")
 metadata/_custom_type_script = "uid://dabdihv58cuif"
 
 [resource]
