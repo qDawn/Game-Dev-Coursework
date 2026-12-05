@@ -13,6 +13,12 @@ height = 50.00077
 [sub_resource type="CircleShape2D" id="CircleShape2D_tydw7"]
 radius = 96.0
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_isjxl"]
+random_pitch = 1.0594631
+random_volume_offset_db = 0.5
+streams_count = 1
+stream_0/stream = ExtResource("3_g1dw6")
+
 [node name="Player" type="CharacterBody2D" unique_id=737089679 groups=["ally", "player"]]
 collision_mask = 128
 slide_on_ceiling = false
@@ -49,7 +55,7 @@ wait_time = 3.0
 one_shot = true
 
 [node name="attack_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1085894383]
-stream = ExtResource("3_g1dw6")
+stream = SubResource("AudioStreamRandomizer_isjxl")
 
 [node name="ability_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1251200159]
 stream = ExtResource("4_qjkh3")
