@@ -62,6 +62,9 @@ func _on_take_damage(_damage: int, pos : Vector2 = global_position) -> void:
 	#send a signal to the HUD
 	$'../cam/ui'.emit_signal("health_changed")
 	#spawn_particle(hit_particle, pos, "Blood")
+	$damage_sfx.play()
+	$'../cam/ui'.flash_vignette(Color.RED)
+	if current_health == 1: $low_health_sfx.play()
 
 func _on_attack(direction: Vector2) -> bool:
 	if $attack_cooldown.is_stopped(): 
