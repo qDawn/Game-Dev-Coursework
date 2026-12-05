@@ -127,11 +127,13 @@ func _on_ability() -> bool:
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	current_health -= d
 	$damage_sfx.play()
-	spawn_hit_particle(pos)
 	if immortal and current_health <= 0: current_health = 1
+	#Death particle spawns when enemy dies. Normal blood particle otherwise
 	if current_health <= 0:
 		spawn_particle(hit_particle, pos, "Blood") 
 		_on_defeat()
+	else:
+		spawn_hit_particle(pos)
 	#damage indication
 	if not state == "dead":
 		var tween_damage: Tween = get_tree().create_tween()
