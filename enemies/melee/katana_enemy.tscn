@@ -60,4 +60,3 @@ position = Vector2(-52, -2)
 
 [node name="ability_sfx" parent="." index="19" unique_id=377031304]
 stream = SubResource("AudioStreamRandomizer_vjccl")
-pitch_scale = 1.0
