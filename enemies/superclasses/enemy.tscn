@@ -119,7 +119,6 @@ volume_db = 5.0
 [node name="ability_sfx" type="AudioStreamPlayer2D" parent="." unique_id=377031304]
 stream = SubResource("AudioStreamRandomizer_ncer4")
 volume_db = -5.0
-pitch_scale = 2.0
 
 [connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]
 [connection signal="timeout" from="ability_active" to="." method="_on_ability_active_timeout"]

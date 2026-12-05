@@ -36,12 +36,13 @@ func _on_ability() -> bool:
 	$weapon.visible = false
 	#sprite tween
 	var leap_tween: Tween = create_tween()
-	leap_tween.tween_property($sprite,"position:y",-200,ability_duration*3/4)
+	leap_tween.tween_property($sprite,"position:y",-200,ability_duration/4)
+	leap_tween.tween_property($sprite,"position:y",-250,ability_duration/2)
 	leap_tween.tween_property($sprite,"position:y",0,ability_duration/4)
 	
 	#area tween
 	var area_indication_tween: Tween = create_tween()
-	area_indication_tween.tween_property($aoe/Sprite2D,"self_modulate:a",0.5,ability_duration)
+	area_indication_tween.tween_property($aoe/Sprite2D,"self_modulate:a",0.2,ability_duration)
 	area_indication_tween.tween_property($aoe/Sprite2D,"self_modulate:a",0,0.2)
 	$ability_active.start()
 	
