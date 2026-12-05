@@ -13,8 +13,9 @@ var current_id: int = 0
 
 func _ready() -> void:
 	for enemy: Dictionary in enemies:
-		enemy_list.add_item(enemy["title"])
-		enemy_list.set_item_metadata(enemy_list.item_count - 1, enemy["title"])
+		if enemy["first_appearance"] <= PlayerInfo.highest_level:
+			enemy_list.add_item(enemy["title"])
+			enemy_list.set_item_metadata(enemy_list.item_count - 1, enemy["title"])
 		
 	if enemy_list.item_count > 0:
 		enemy_list.select(0)
