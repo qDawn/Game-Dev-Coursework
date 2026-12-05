@@ -33,6 +33,7 @@ alpha_curve = SubResource("CurveTexture_a3iqw")
 
 [node name="DamageParticle" type="GPUParticles2D" unique_id=508475414]
 emitting = false
+amount = 12
 texture = ExtResource("2_ag6qe")
 lifetime = 0.6
 one_shot = true

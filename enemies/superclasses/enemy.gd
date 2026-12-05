@@ -17,7 +17,6 @@ var current_health: float = 10
 @export var ability_desc: String = 'missing ability desc'
 @export var desc: String = 'missing desc'
 
-
 ##how fast the enemy moves
 var speed: float = 200
 ##how close the enemy moves to the player
@@ -54,8 +53,7 @@ var attacking : bool = false
 var aim_speed : float = 5
 #whether the enemy is currently moving weapon to aim
 var target: CharacterBody2D
-
-#Particle effect when enemy is hit
+#particle effect for when enemy dies
 var hit_particle = preload("uid://dhb54tnq2tis2")
 
 func _ready() -> void:
@@ -129,9 +127,11 @@ func _on_ability() -> bool:
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	current_health -= d
 	$damage_sfx.play()
-	on_hit_particle(pos)
+	spawn_hit_particle(pos)
 	if immortal and current_health <= 0: current_health = 1
-	if current_health <= 0: _on_defeat()
+	if current_health <= 0:
+		spawn_particle(hit_particle, pos, "Blood") 
+		_on_defeat()
 	#damage indication
 	if not state == "dead":
 		var tween_damage: Tween = get_tree().create_tween()
@@ -267,8 +267,12 @@ func spawn_particle(particle : PackedScene, pos : Vector2, type : String) -> voi
 		p.restart()
 		get_tree().current_scene.add_child(p)
 		
-func on_hit_particle(pos : Vector2) -> void:
-	spawn_particle(hit_particle, pos, "Blood")
+	
+#Blood particles uses local coordinates hence drawn near the player at all times
+func spawn_hit_particle(pos : Vector2) -> void:
+	if Options.particle_toggled("Blood"):
+		$BloodParticle.global_position = pos
+		$BloodParticle.restart()
 	
 func difficulty_scale() -> void:
 	#changes some stats of the enemy to scale with difficulty

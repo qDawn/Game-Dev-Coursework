@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://cyqjsp3o252f0" path="res://assets/sounds/sfx/enemy_death.ogg" id="6_uadwf"]
 [ext_resource type="AudioStream" uid="uid://dphmk8j0mrl4s" path="res://assets/sounds/sfx/enemy_damage.ogg" id="7_2i0nq"]
 [ext_resource type="AudioStream" uid="uid://hsrqhh08i7e1" path="res://assets/sounds/sfx/enemy_ability.ogg" id="8_4ccqt"]
+[ext_resource type="PackedScene" uid="uid://dhb54tnq2tis2" path="res://particles/blood_particle.tscn" id="9_032fu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_we58l"]
 size = Vector2(59, 66)
@@ -119,6 +120,10 @@ volume_db = 5.0
 [node name="ability_sfx" type="AudioStreamPlayer2D" parent="." unique_id=377031304]
 stream = SubResource("AudioStreamRandomizer_ncer4")
 volume_db = -5.0
+
+[node name="BloodParticle" parent="." unique_id=508475414 instance=ExtResource("9_032fu")]
+amount = 8
+local_coords = true
 
 [connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]
 [connection signal="timeout" from="ability_active" to="." method="_on_ability_active_timeout"]

@@ -61,7 +61,9 @@ func _on_take_damage(_damage: int, pos : Vector2 = global_position) -> void:
 	_on_start_invincibility(1)
 	#send a signal to the HUD
 	$'../cam/ui'.emit_signal("health_changed")
-	#spawn_particle(hit_particle, pos, "Blood")
+	print(pos)
+	print(global_position)
+	spawn_blood_particle(pos, "Blood")
 	$damage_sfx.play()
 	$'../cam/ui'.flash_vignette(Color.RED)
 	if current_health == 1: $low_health_sfx.play()
@@ -196,3 +198,9 @@ func spawn_particle(particle : PackedScene, pos : Vector2, type : String) -> voi
 		p.global_position = pos
 		p.restart()
 		get_tree().current_scene.add_child(p)
+
+#Spirit Blood particles uses local coordinates hence drawn near the player at all times
+func spawn_blood_particle(pos : Vector2, type: String) -> void:
+	if Options.particle_toggled(type):
+		$SpiritBloodParticle.global_position = pos
+		$SpiritBloodParticle.restart()

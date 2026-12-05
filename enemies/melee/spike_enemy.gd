@@ -28,10 +28,10 @@ func _ready() -> void:
 	ability_cooldown = 6
 	attack_range = 0
 	sprite_base_scale = $sprite.scale
-	hit_particle = preload("uid://2xaovhhue8xj")
 
 	roll_velocity = Vector2.from_angle(randf() * TAU) * roll_speed
-
+	hit_particle = preload("uid://2xaovhhue8xj")
+	
 func _on_possession() -> void:
 	super()
 	max_health *= 5
@@ -93,9 +93,12 @@ func _touch_damage() -> void:
 			if body != self:
 				body.emit_signal("take_damage", damage)
 
-func on_hit_particle(pos : Vector2) -> void:
-	spawn_particle(hit_particle, pos, "Impact")
-
+#Spark hit particles uses local coordinates hence drawn near the player at all times
+func spawn_hit_particle(pos : Vector2) -> void:
+	if Options.particle_toggled("Impact"):
+		$SparkParticle.global_position = pos
+		$SparkParticle.restart()
+		
 func _on_damage_timer_timeout() -> void:
 	if self.current_health > 0:
 		_touch_damage()

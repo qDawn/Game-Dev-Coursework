@@ -20,7 +20,7 @@ func _physics_process(_delta: float) -> void:
 
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	self.current_health -= d
-	on_hit_particle(pos)
+	spawn_hit_particle(pos)
 	if self.current_health < 0:
 		if is_inside_tree() and get_tree().current_scene.get_node('Player').possession_target:
 			get_tree().current_scene.get_node('Player').possession_target.emit_signal("cancel_possession")

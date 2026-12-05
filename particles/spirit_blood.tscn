@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dwsujgm16b4nw"]
+
+[ext_resource type="Texture2D" uid="uid://crlxsrafem6n4" path="res://assets/sprites/projectiles/bullet.png" id="1_u7saj"]
+[ext_resource type="Script" uid="uid://cxylcnhdhhfuv" path="res://particles/blood_particle.gd" id="2_o5mr8"]
+
+[sub_resource type="Curve" id="Curve_fsy03"]
+_data = [Vector2(0.02536998, 0.99767447), 0.0, 0.0, 0, 0, Vector2(0.9978859, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_kcd2n"]
+curve = SubResource("Curve_fsy03")
+
+[sub_resource type="Curve" id="Curve_oejyk"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.97290635, 0.7907609), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_jkmjt"]
+curve = SubResource("Curve_oejyk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bhw13"]
+particle_flag_disable_z = true
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 74.29
+initial_velocity_max = 110.64
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -34.710003
+radial_accel_max = 50.619995
+scale_min = 0.19999999
+scale_max = 0.39999998
+scale_curve = SubResource("CurveTexture_jkmjt")
+alpha_curve = SubResource("CurveTexture_kcd2n")
+
+[node name="SpiritBloodParticle" type="GPUParticles2D" unique_id=508475414]
+emitting = false
+texture = ExtResource("1_u7saj")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_bhw13")
+script = ExtResource("2_o5mr8")
