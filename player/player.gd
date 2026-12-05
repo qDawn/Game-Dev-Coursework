@@ -78,7 +78,7 @@ func _on_attack(direction: Vector2) -> bool:
 			bullet.speed = 500
 			get_tree().current_scene.add_child(bullet)
 			$attack_cooldown.start()
-		$attack_sfx.play()
+			$attack_sfx.play()
 		return true
 	return false
 	
