@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://byynjc3bypen4" path="res://assets/sprites/ui/exclamation.png" id="3_a6vjd"]
 [ext_resource type="AudioStream" uid="uid://cyqjsp3o252f0" path="res://assets/sounds/sfx/enemy_death.ogg" id="6_uadwf"]
 [ext_resource type="AudioStream" uid="uid://dphmk8j0mrl4s" path="res://assets/sounds/sfx/enemy_damage.ogg" id="7_2i0nq"]
+[ext_resource type="AudioStream" uid="uid://hsrqhh08i7e1" path="res://assets/sounds/sfx/enemy_ability.ogg" id="8_4ccqt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_we58l"]
 size = Vector2(59, 66)
@@ -22,6 +23,12 @@ random_pitch = 1.122462
 random_volume_offset_db = 0.5
 streams_count = 1
 stream_0/stream = ExtResource("7_2i0nq")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ncer4"]
+random_pitch = 1.0594631
+random_volume_offset_db = 0.5
+streams_count = 1
+stream_0/stream = ExtResource("8_4ccqt")
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1378295628 groups=["enemy"]]
 collision_mask = 128
@@ -108,6 +115,11 @@ stream = SubResource("AudioStreamRandomizer_uadwf")
 [node name="damage_sfx" type="AudioStreamPlayer2D" parent="." unique_id=2087346321]
 stream = SubResource("AudioStreamRandomizer_2i0nq")
 volume_db = 5.0
+
+[node name="ability_sfx" type="AudioStreamPlayer2D" parent="." unique_id=377031304]
+stream = SubResource("AudioStreamRandomizer_ncer4")
+volume_db = -5.0
+pitch_scale = 2.0
 
 [connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]
 [connection signal="timeout" from="ability_active" to="." method="_on_ability_active_timeout"]
