@@ -17,4 +17,10 @@ func _on_expiry_timer_timeout() -> void:
 		area.attacking_group = attacking_group
 		area.damage = dot_damage
 		get_tree().current_scene.call_deferred("add_child",area)
+		
+		var player: AudioStreamPlayer = AudioStreamPlayer.new()
+		player.stream = load("res://assets/sounds/sfx/shatter.ogg")
+		player.finished.connect(player.queue_free)
+		get_tree().current_scene.add_child(player)
+		player.play()
 	super()
