@@ -11,11 +11,6 @@ var summons: Array[Enemy] = []
 var boost: float = 1
 
 func _ready() -> void:
-	title = "Spirit whisperer"
-	weapon_desc = "Spirit watch- fires small orbs from afar that deal little damage."
-	ability_desc = "Summons spirit 'friends' to assist in battle."
-	desc = "The young, self-proclaimed exorcist who summons other spirits to fight for him- in the name of 'friendship' of course.\nThe church's HR department had a nightmare trying to process his application."
-	
 	super()
 	max_health = 25
 	current_health = 25

@@ -12,11 +12,6 @@ var winding_up: bool = false
 var held_scale: Vector2 = Vector2.ONE
 
 func _ready() -> void:
-	title = "Boulder thrower"
-	weapon_desc = "NOT DONE YET"
-	ability_desc = "Charges for a brief delay before launching a larger boulder."
-	desc = "NOT DONE YET"
-	
 	super()
 	max_health = 40
 	current_health = 40

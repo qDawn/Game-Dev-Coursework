@@ -4,11 +4,6 @@ var base_speed: float = 200
 const base_attack_cooldown: float = 1
 var used_ability: bool = false
 func _ready() -> void:
-	title = "Devout follower"
-	weapon_desc = "Salt shaker- fires a single shot from medium range."
-	ability_desc = "Increases firing speed, movement speed and grants death immunity for a period."
-	desc = "'Stop calling me a newbie!' says the Devout follower who only joined the faith a couple of days ago. 'See? Using salt to splash spirits totally works!'\n'...What do you mean I got scammed?'"
-	
 	super()
 	max_health = 25
 	current_health = 25

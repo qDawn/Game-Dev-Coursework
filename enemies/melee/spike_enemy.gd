@@ -20,11 +20,6 @@ var sprite_base_scale: Vector2
 var squash_tween: Tween
 
 func _ready() -> void:
-	title = "Priest ball"
-	weapon_desc = "Balling- Opponents that get too close take continuous damage."
-	ability_desc = "Increased bounciness for a short period."
-	desc = "'For the record', he says, 'I NEVER agreed to participate in this experiment'.\nI just can't understand why the holy lord would want something like this..."
-	
 	super()
 	max_health = 30
 	current_health = 30

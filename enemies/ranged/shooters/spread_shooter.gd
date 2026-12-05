@@ -8,11 +8,7 @@ var bullet_qty: int = 3
 var attack_count: int = 0
 
 func _ready() -> void:
-	title = "Candle carrier"
-	weapon_desc = "Candle- fires a spread of shots."
-	ability_desc = "Every third shot, the fires split into more fire!"
-	desc = "Those candles, how do they never go out? Just what could they be made of?\nCandle carrier says 'That's a trade secret. But if you really wanna know, ask the holy water peddler.'"
-	
+
 	super()
 	max_health = 30
 	current_health = 30

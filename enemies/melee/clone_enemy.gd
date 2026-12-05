@@ -11,11 +11,6 @@ var clone_count : int = max_clone_count
 var leader : clone_enemy
 
 func _ready() -> void:
-	title = "Clone"
-	weapon_desc = "NOT DONE YET"
-	ability_desc = "Creates a copy of itself (maximum of 2)"
-	desc = "NOT DONE YET"
-	
 	super()
 	max_health = 20
 	current_health = 20

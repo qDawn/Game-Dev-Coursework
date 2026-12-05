@@ -4,10 +4,7 @@ const SPARK_PARTICLE = preload("uid://2xaovhhue8xj")
 const BARRIER_BREAK_PARTICLE = preload("uid://drm25mgtuv5nn")
 		
 func _ready() -> void:
-	title = "T̶h̶e̶ s̶t̶r̶o̶n̶g̶e̶s̶t̶ -We did not write this"
-	weapon_desc = "Holy sorcery- fire projectiles from a long range."
-	ability_desc = "Reflects and buffs opponent's projectiles for a period."
-	desc = "NOT DONE YET"
+
 	
 	super()
 	max_health = 30

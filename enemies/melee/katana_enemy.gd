@@ -5,11 +5,6 @@ var base_speed: float = 230
 var reset_ability: bool = false
 
 func _ready() -> void:
-	title = "Woo-chi- The bamboo-hatted"
-	weapon_desc = "3-Tiger sword- a fast melee weapon."
-	ability_desc = "Enhances the next attack to deal double damage. On kill: instantly refreshes ability."
-	desc = "NOT DONE YET"
-	
 	super()
 	max_health = 22
 	current_health = 22

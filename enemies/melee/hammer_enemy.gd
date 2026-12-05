@@ -4,11 +4,7 @@ var stun_duration: float = 1
 var winding_up: bool = false
 var wind_up_time: float = 1
 func _ready() -> void:
-	title = "Royal hammer guard"
-	weapon_desc = "Hammer- A slow, but powerful melee weapon."
-	ability_desc = "After charging up, slams the ground, stunning anyone within range."
-	desc = 'NOT DONE YET'
-	
+
 	super()
 	# Keep whatever position was set on weapon/spr in the editor.
 	max_health = 50
