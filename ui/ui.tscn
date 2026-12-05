@@ -118,7 +118,7 @@ texture_under = ExtResource("2_ag0dx")
 texture_progress = ExtResource("3_atbq8")
 
 [node name="message_label" type="Label" parent="." unique_id=1643129198]
-custom_maximum_size = Vector2(640, 128)
+custom_maximum_size = Vector2(640, 192)
 offset_left = 256.0
 offset_top = 128.0
 offset_right = 896.0
