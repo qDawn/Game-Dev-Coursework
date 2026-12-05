@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bau5wwxqpfv7b" path="res://enemies/melee/hammer_enemy.gd" id="2_qcy70"]
 [ext_resource type="Texture2D" uid="uid://03kn28c5xfur" path="res://assets/sprites/enemies/hammer_enemy.png" id="3_ql2ov"]
 [ext_resource type="Texture2D" uid="uid://herty1gexgub" path="res://assets/sprites/weapons/warhammer.png" id="4_ql2ov"]
+[ext_resource type="AudioStream" uid="uid://ceraeuu5523wg" path="res://assets/sounds/sfx/hammer_theme.ogg" id="5_qcy70"]
+[ext_resource type="AudioStream" uid="uid://domjn4t8vpetd" path="res://assets/sounds/sfx/hammer_ground_slam.ogg" id="6_qlytt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_equw2"]
 size = Vector2(23, 67)
@@ -48,5 +50,11 @@ shape = SubResource("RectangleShape2D_3u6to")
 [node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("4_ql2ov")
+
+[node name="ability_sfx" parent="." index="18" unique_id=377031304]
+stream = ExtResource("5_qcy70")
+
+[node name="ground_slam_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=922334143]
+stream = ExtResource("6_qlytt")
 
 [connection signal="timeout" from="attack_cooldown" to="." method="_on_attack_cooldown_timeout"]

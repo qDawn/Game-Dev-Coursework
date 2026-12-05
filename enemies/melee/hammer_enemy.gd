@@ -78,6 +78,9 @@ func _slam_down() -> void:
 			if body.has_signal("take_effect"):
 				body.emit_signal("take_effect", "stun", stun_duration)
 			body.emit_signal("take_damage", damage)
+	
+	$ability_sfx.stop()
+	$ground_slam_sfx.play()
 
 func _finish_slam() -> void:
 	var particle_pos : Vector2 = %slam_area.global_position + Vector2(0, $weapon_collision/melee_collision_area/CollisionShape2D.shape.get_rect().size.y / 2)
