@@ -10,6 +10,7 @@ var wave_time_limit: float = 45
 
 @export var level: Level
 var waves: Array[Wave]
+var current_wave: Wave
 var boss_prepped: bool = false
 
 enum Stage {INTERMISSION, ACTIVE, BOSS}
@@ -18,12 +19,21 @@ var status_text: String = ""
 
 var wave: int = 1
 
+var battle_music: Array[String] = ["res://assets/sounds/music/basic_battle.ogg", 
+									"res://assets/sounds/music/basic_battle_alt.ogg", 
+									"res://assets/sounds/music/basic_battle_alt2.ogg"]
+var chosen_song: AudioStream
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	chosen_song = load(battle_music.pick_random())
+	$"../bgm".stream = chosen_song
+	$"../bgm".stream.loop = true
+	$"../bgm".play()
+	
 	if PlayerInfo.endless:
-		var enemy_data: EnemyData = load("res://enemies/enemy_data.gd").new()
-		bosses = enemy_data.bosses
-		enemies = enemy_data.enemies
+		bosses = EnemyData.bosses
+		enemies = EnemyData.enemies
 	else:
 		var all_levels: LevelData = load("res://levels/level_data.gd").new()
 		level = all_levels.levels[PlayerInfo.current_level - 1]
@@ -100,6 +110,14 @@ func get_valid_enemy_spawn_position() -> Vector2:
 func _on_timeout() -> void:
 	match stage:
 		Stage.INTERMISSION:
+			if current_wave.custom_song:
+				if $"../bgm".stream != current_wave.custom_song:
+					$"../bgm".stream = current_wave.custom_song
+					$"../bgm".play()
+			elif $"../bgm".stream != chosen_song:
+				$"../bgm".stream = chosen_song
+				$"../bgm".play()
+			
 			if wave % BOSS_EVERY == 0 and PlayerInfo.endless or boss_prepped:
 					activate_spawners()
 					$"../cam/ui".show_message("THE BOSS AWAKENS", 4.0, Color.YELLOW)
@@ -110,7 +128,6 @@ func _on_timeout() -> void:
 					return
 			if PlayerInfo.endless:
 				start(wave_time_limit)
-				#$"../cam/ui".show_message(WAVE_START_LINES.pick_random(), 3.0, Color.RED)
 			activate_spawners()
 			stage = Stage.ACTIVE
 			
@@ -125,7 +142,7 @@ func _begin_intermission() -> void:
 			spawn_spawner(load(random_boss["resource"]))
 		else: generate_enemies()
 	else:
-		var current_wave: Wave = waves.pop_front()
+		current_wave = waves.pop_front()
 		for enemy: PackedScene in current_wave.enemies:
 			spawn_spawner(enemy)
 		if current_wave.is_boss: boss_prepped = true

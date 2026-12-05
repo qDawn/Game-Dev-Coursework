@@ -1,8 +1,7 @@
 extends Node2D
 
-var enemy_data: EnemyData = load("res://enemies/enemy_data.gd").new()
-var bosses: Array[Dictionary] = enemy_data.bosses
-var enemies: Array[Dictionary] = enemy_data.enemies
+var bosses: Array[Dictionary] = EnemyData.bosses
+var enemies: Array[Dictionary] = EnemyData.enemies
 
 var current_enemy: Enemy
 var spawn_repeat : = false

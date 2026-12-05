@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 PlayerInfo="*uid://cl56mk6ggg66i"
 Options="*uid://ca3tnnt84sln4"
+EnemyData="*uid://dgmg1lgq4k31o"
 
 [display]
 
