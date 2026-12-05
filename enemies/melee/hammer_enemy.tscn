@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://03kn28c5xfur" path="res://assets/sprites/enemies/hammer_enemy.png" id="3_ql2ov"]
 [ext_resource type="Texture2D" uid="uid://herty1gexgub" path="res://assets/sprites/weapons/warhammer.png" id="4_ql2ov"]
 [ext_resource type="AudioStream" uid="uid://ceraeuu5523wg" path="res://assets/sounds/sfx/hammer_theme.ogg" id="5_qcy70"]
+[ext_resource type="AudioStream" uid="uid://o5dursq6mwcr" path="res://assets/sounds/sfx/hammer_hit.ogg" id="6_66uxq"]
 [ext_resource type="AudioStream" uid="uid://domjn4t8vpetd" path="res://assets/sounds/sfx/hammer_ground_slam.ogg" id="6_qlytt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_equw2"]
@@ -15,6 +16,12 @@ radius = 156.46086
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3u6to"]
 size = Vector2(131, 58)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_epqcc"]
+random_pitch = 1.0594631
+random_volume_offset_db = 0.5
+streams_count = 1
+stream_0/stream = ExtResource("6_66uxq")
 
 [node name="hammer_enemy" unique_id=107408206 instance=ExtResource("1_ql2ov")]
 script = ExtResource("2_qcy70")
@@ -53,6 +60,9 @@ texture = ExtResource("4_ql2ov")
 
 [node name="ability_sfx" parent="." index="18" unique_id=377031304]
 stream = ExtResource("5_qcy70")
+
+[node name="attack_sfx" parent="." index="19" unique_id=1177528144]
+stream = SubResource("AudioStreamRandomizer_epqcc")
 
 [node name="ground_slam_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=922334143]
 stream = ExtResource("6_qlytt")

@@ -102,14 +102,14 @@ func _build_stun_circle() -> void:
 
 	var fill := Polygon2D.new()
 	fill.polygon = points
-	fill.color = Color(1.0, 0.86, 0.1, 0.35)
+	fill.color = Color(0.5, 1, 1, 0.35)
 	warning.add_child(fill)
 
 	var ring := Line2D.new()
 	ring.points = points
 	ring.closed = true
 	ring.width = 5.0
-	ring.default_color = Color(1.0, 0.95, 0.25, 1.0)
+	ring.default_color = Color(0.5, 1, 1, 1.0)
 	ring.joint_mode = Line2D.LINE_JOINT_ROUND
 	warning.add_child(ring)
 
