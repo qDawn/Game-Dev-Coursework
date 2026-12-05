@@ -2,12 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://cctu3opvidee6" path="res://enemies/superclasses/melee_enemy.tscn" id="1_0tjqc"]
 [ext_resource type="Script" uid="uid://bgfx5is1ulxcd" path="res://enemies/melee/paladin_enemy.gd" id="2_ybtxm"]
-[ext_resource type="Texture2D" uid="uid://bmuvov45i4pdh" path="res://assets/sprites/enemies/knight.png" id="3_fjn44"]
+[ext_resource type="Texture2D" uid="uid://bpik78acva8g7" path="res://assets/sprites/enemies/knight_mounted.png" id="3_xwp62"]
 [ext_resource type="Texture2D" uid="uid://crlxsrafem6n4" path="res://assets/sprites/projectiles/bullet.png" id="4_0gwwa"]
 [ext_resource type="Texture2D" uid="uid://dwafnjrm73lc5" path="res://assets/sprites/weapons/spear.png" id="4_fjn44"]
+[ext_resource type="AudioStream" uid="uid://ubkrpsqn1731" path="res://assets/sounds/sfx/paladin_ability.ogg" id="6_fjn44"]
+[ext_resource type="AudioStream" uid="uid://nhv8gljb3fh2" path="res://assets/sounds/sfx/barrier_break.ogg" id="7_xwp62"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xwp62"]
 size = Vector2(32, 99)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ncer4"]
+size = Vector2(85, 99)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0gwwa"]
 size = Vector2(101, 77)
@@ -19,11 +24,16 @@ radius = 80.024994
 script = ExtResource("2_ybtxm")
 
 [node name="sprite" parent="." index="1" unique_id=1078032425]
-texture = ExtResource("3_fjn44")
+texture = ExtResource("3_xwp62")
 
-[node name="collision_shape" parent="." index="3" unique_id=1561700062]
+[node name="collision_shape" parent="." index="4" unique_id=1561700062]
 position = Vector2(-1, 2.5)
 shape = SubResource("RectangleShape2D_xwp62")
+
+[node name="mounted_collision_shape" type="CollisionShape2D" parent="." index="5" unique_id=625502000]
+position = Vector2(-2.5, -19.5)
+shape = SubResource("RectangleShape2D_ncer4")
+disabled = true
 
 [node name="CollisionShape2D" parent="weapon_collision/melee_collision_area" parent_id_path=PackedInt32Array(1046232765) index="0" unique_id=733389090]
 position = Vector2(-1.0000024, -56)
@@ -36,7 +46,7 @@ texture = ExtResource("4_fjn44")
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(3.5762787e-07, 9)
 
-[node name="barrier" type="Area2D" parent="." index="15" unique_id=955388788]
+[node name="barrier" type="Area2D" parent="." index="16" unique_id=955388788]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="barrier" index="0" unique_id=201573454]
 shape = SubResource("CircleShape2D_lgns8")
@@ -46,5 +56,14 @@ modulate = Color(0.047058824, 0.1764706, 0.8784314, 0.34117648)
 position = Vector2(1.4999981, 7.6293945e-06)
 scale = Vector2(5.59375, 5.375001)
 texture = ExtResource("4_0gwwa")
+
+[node name="ability_sfx" parent="." index="20" unique_id=377031304]
+stream = ExtResource("6_fjn44")
+
+[node name="ability_down" type="AudioStreamPlayer2D" parent="." index="23" unique_id=1699778843]
+stream = ExtResource("7_xwp62")
+
+[node name="ability_down2" type="AudioStreamPlayer2D" parent="." index="24" unique_id=734912671]
+stream = ExtResource("7_xwp62")
 
 [connection signal="area_entered" from="barrier" to="." method="_on_barrier_area_entered"]

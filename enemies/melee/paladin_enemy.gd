@@ -22,6 +22,9 @@ const ability_range: float = 400
 
 var barrier_health : float = max_barrier_health
 
+var default_sprite: Resource = load("res://assets/sprites/enemies/knight.png")
+var mounted_sprite: Resource = load("res://assets/sprites/enemies/knight_mounted.png")
+
 func _ready() -> void:
 	super()
 	max_health = 35
@@ -32,6 +35,7 @@ func _ready() -> void:
 	damage = base_damage
 	attack_cooldown = 1.2
 	ability_duration = 4
+	$sprite.texture = default_sprite
 
 func _process(delta: float) -> void:
 	super(delta)
@@ -47,10 +51,20 @@ func _on_ability() -> bool:
 	min_range = ability_min_range
 	barrier_health = max_barrier_health
 	damage = base_damage * 1.5
+	
+	#change sprite
+	$sprite.texture = mounted_sprite
+	
+	#change collision shape
+	$collision_shape.disabled = true
+	$mounted_collision_shape.disabled = false
+	
 	#show barrier and change to greatsword weapon
 	$barrier.show()
+	$weapon.position.y = -40
+	$weapon_collision.position.y = -40
 	$weapon/spr.texture = GREATSWORD_SPRITE
-	$weapon_collision/melee_collision_area/CollisionShape2D.scale = Vector2(1.2,1.2)
+	$weapon_collision/melee_collision_area/CollisionShape2D.scale = Vector2(1.8,1.2)
 	return true
 
 func _on_possession() -> void:
@@ -60,17 +74,24 @@ func _on_possession() -> void:
 	super()
 
 func _on_ability_active_timeout() -> void:
-	#Spawn barrier breaking particle if barrier was not broken before
-	if barrier_health > 0:
-		spawn_particle(BARRIER_BREAK_PARTICLE, global_position, "Impact")
-		
 	speed = base_speed
 	attack_cooldown = base_attack_cooldown
 	min_range = base_min_range
 	damage = base_damage
 	barrier_health = 0
+	spawn_particle(BARRIER_BREAK_PARTICLE, global_position, "Impact")
+	$ability_down.play()
+	#change sprite
+	$sprite.texture = default_sprite
+	
+	#change collision shape
+	$collision_shape.disabled = false
+	$mounted_collision_shape.disabled = true
+	
 	#hide barrier and return to spear weapon
 	$barrier.hide()
+	$weapon.position.y = 0
+	$weapon_collision.position.y = 0
 	$weapon/spr.texture = SPEAR_SPRITE
 	$weapon_collision/melee_collision_area/CollisionShape2D.scale = Vector2(1,1)
 	super()
