@@ -35,6 +35,7 @@ func _on_attack(direction: Vector2) -> bool:
 	for i in range(int(-bullet_qty/2.0),int((bullet_qty+1)/2.0)):
 		if attack_count % 3 == 0:
 			fire_bullet(direction.rotated(PI/12*i),bullet_speed,damage,SPLITTING_FIRE)
+			$ability_sfx.play()
 		else:
 			fire_bullet(direction.rotated(PI/12*i),bullet_speed,damage,default_bullet)
 	
@@ -44,6 +45,9 @@ func _on_attack(direction: Vector2) -> bool:
 		tween_flash.tween_property($halo,"self_modulate",Color(1,1,1,1),0.5)
 		tween_flash.tween_property($halo,"self_modulate",Color(1,1,1,0),0.5)
 	return true
+
+func _on_ability() -> bool:
+	return false
 
 func get_ability_cooldown() -> float:
 	return (attack_count % 3)/3.0
