@@ -1,7 +1,6 @@
 extends "res://enemies/superclasses/melee_enemy.gd"
 
 const BARRIER_BREAK_PARTICLE = preload("uid://drm25mgtuv5nn")
-const max_ability_speed: float = 410
 #Attacks faster during ability
 const ability_attack_cooldown : float = 0.8
 #Swings faster during ability
@@ -15,9 +14,9 @@ const SPARK_PARTICLE = preload("uid://2xaovhhue8xj")
 
 const base_min_range: float = 80
 var base_speed: float = 150
-var base_damage: float = 8
+var base_damage: float = 6
 var base_attack_cooldown: float = 1.2
-var max_barrier_health: float = 16
+var max_barrier_health: float = 10
 const ability_range: float = 400
 
 var barrier_health : float = max_barrier_health
@@ -39,11 +38,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
-	if state != "possessed" and state != "dead" and global_position.distance_to(target.global_position) < ability_range:
-		_on_ability()
-	#Enemy speeds up while ability is active
-	if $ability_active.is_stopped(): 
-		speed = min(max_ability_speed, speed + 50*delta)
+
 
 func _on_ability() -> bool:
 	if not super(): return false
@@ -57,8 +52,8 @@ func _on_ability() -> bool:
 	$sprite.texture = mounted_sprite
 	
 	#change collision shape
-	$collision_shape.disabled = true
-	$mounted_collision_shape.disabled = false
+	$collision_shape.call_deferred("set_disabled",false)
+	$mounted_collision_shape.call_deferred("set_disabled",true)
 	
 	#dialogue
 	var dialogue_tween: Tween = create_tween()
@@ -93,8 +88,8 @@ func _on_ability_active_timeout() -> void:
 	$sprite.texture = default_sprite
 	
 	#change collision shape
-	$collision_shape.disabled = false
-	$mounted_collision_shape.disabled = true
+	$collision_shape.call_deferred("set_disabled",true)
+	$mounted_collision_shape.call_deferred("set_disabled",false)
 	
 	#hide barrier and return to spear weapon
 	$barrier.hide()
@@ -118,11 +113,20 @@ func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 		barrier_take_damage(d)
 	else:
 		super(d, pos)
-	
+		if state == 'alive' and $ability_cooldown.is_stopped() and current_health/max_health < 0.5:
+			_on_ability()
+
+func _on_defeat() -> void:
+	super()
+	if not $ability_active.is_stopped():
+		$ability_active.stop()
+		_on_ability_active_timeout()
+
+
 # Returns true if the barrier absorbed the damage. False otherwise
-func barrier_take_damage(damage : float, pos : Vector2 = global_position) -> bool:
+func barrier_take_damage(d : float, pos : Vector2 = global_position) -> bool:
 	if $ability_active.is_stopped() or barrier_health <= 0: return false
-	barrier_health = barrier_health - damage
+	barrier_health = barrier_health - d
 	#Barrier fully absorbs the final damage before breaking
 	if barrier_health <=0:
 		$barrier.hide()

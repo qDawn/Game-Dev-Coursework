@@ -1,7 +1,7 @@
 extends Control
 
 var unlock_all_press_count: int = 0
-var last_level: int = 18
+var last_level: int = 19
 
 func _ready() -> void:
 	Options.load_options()

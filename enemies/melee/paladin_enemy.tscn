@@ -47,6 +47,7 @@ texture = ExtResource("4_fjn44")
 position = Vector2(3.5762787e-07, 9)
 
 [node name="barrier" type="Area2D" parent="." index="16" unique_id=955388788]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="barrier" index="0" unique_id=201573454]
 shape = SubResource("CircleShape2D_lgns8")

@@ -1,6 +1,6 @@
 extends "res://enemies/superclasses/melee_enemy.gd"
 
-var base_damage: float = 7
+var base_damage: float = 8
 var base_speed: float = 230
 var reset_ability: bool = false
 

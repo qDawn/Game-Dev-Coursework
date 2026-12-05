@@ -5,4 +5,5 @@ var levels: Array[Resource] = [load("res://levels/level_1.tres"), load("res://le
 							load("res://levels/level_7.tres"), load("res://levels/level_8.tres"), load("res://levels/level_9.tres"),
 							load("res://levels/level_10.tres"), load("res://levels/level_11.tres"), load("res://levels/level_12.tres"),
 							load("res://levels/level_13.tres"), load("res://levels/level_14.tres"), load("res://levels/level_15.tres"),
-							load("res://levels/level_16.tres"), load("res://levels/level_17.tres"), load("res://levels/level_18.tres")]
+							load("res://levels/level_16.tres"), load("res://levels/level_17.tres"), load("res://levels/level_18.tres"),
+							load("res://levels/level_19.tres")]
