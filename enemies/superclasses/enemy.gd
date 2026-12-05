@@ -127,6 +127,7 @@ func _on_ability() -> bool:
 
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	current_health -= d
+	$damage_sfx.play()
 	on_hit_particle(pos)
 	if immortal and current_health <= 0: current_health = 1
 	if current_health <= 0: _on_defeat()
