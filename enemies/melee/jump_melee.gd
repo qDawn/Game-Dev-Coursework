@@ -52,6 +52,7 @@ func _on_ability() -> bool:
 func _on_ability_active_timeout() -> void:
 	super()
 	spawn_particle(DIRT_PARTICLE, global_position + Vector2(0,$collision_shape.shape.get_rect().size.y / 1.8), "Environment")
+	$ground_slam.play()
 	speed = base_speed
 	for body: Node2D in $aoe.get_overlapping_bodies():
 		if body.is_in_group("ally") and is_in_group("enemy") or body.is_in_group("enemy") and is_in_group("ally"):
