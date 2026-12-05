@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://blq87xi7r5nir" path="res://ui/ui.tscn" id="8_vef74"]
 [ext_resource type="AudioStream" uid="uid://dpd85keubiyof" path="res://assets/sounds/music/basic_battle.ogg" id="11_iotsf"]
 [ext_resource type="AudioStream" uid="uid://byc5kajmeujxs" path="res://assets/sounds/music/basic_battle_alt.ogg" id="12_lc2xo"]
+[ext_resource type="AudioStream" uid="uid://bxvrpe7rw4pf" path="res://assets/sounds/music/basic_battle_alt2.ogg" id="13_lc2xo"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_7jktm"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
@@ -332,9 +333,10 @@ sources/4 = SubResource("TileSetAtlasSource_iotsf")
 sources/5 = SubResource("TileSetAtlasSource_lc2xo")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ushbt"]
-streams_count = 2
+streams_count = 3
 stream_0/stream = ExtResource("11_iotsf")
 stream_1/stream = ExtResource("12_lc2xo")
+stream_2/stream = ExtResource("13_lc2xo")
 
 [node name="Game" type="Node2D" unique_id=642842692]
 script = ExtResource("1_7jktm")
