@@ -306,6 +306,8 @@ func _on_defeat() -> void:
 		#Add the Downed status effect
 		_on_take_effect("Downed", 5)
 		update_status_label()
+		
+		$death_sfx.play()
 
 	elif state == 'possessed':
 		#send signal to player that the possessed vessel has died.	
