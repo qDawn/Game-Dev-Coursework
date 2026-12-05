@@ -4,7 +4,7 @@ const EXPLOSION_PARTICLE = preload("uid://r8tbki02yhy")
 ##how close to the player it needs to be to begin explosion timer
 var trigger_range: float = 90
 ##seconds it takes to explode once triggered
-var fuse_time: float = 0.4
+var fuse_time: float = 0.6
 ##radius of the explosion
 var blast_radius: float = 120
 var exploded : bool = false
@@ -46,6 +46,7 @@ func _start_fuse() -> void:
 	var tween_flash: Tween = create_tween().set_loops()
 	tween_flash.tween_property($sprite, "self_modulate", Color(1, 0.3, 0.3), 0.1)
 	tween_flash.tween_property($sprite, "self_modulate", Color(1, 1, 1), 0.1)
+	$bomb_timer_sfx.play()
 
 func _draw() -> void:
 	if $fuse_timer.is_stopped(): return
@@ -59,6 +60,12 @@ func _explode() -> void:
 	for entity in entities:
 		if entity.has_signal("take_damage") and entity != self:
 			entity.emit_signal("take_damage", damage)
+			
+	var player: AudioStreamPlayer = AudioStreamPlayer.new()
+	player.stream = load("res://assets/sounds/sfx/explosion.ogg")
+	player.finished.connect(player.queue_free)
+	get_tree().current_scene.add_child(player)
+	player.play()
 	queue_free()
 
 func _spawn_blast_effect() -> void:

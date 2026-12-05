@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dhvcl8f06upfi" path="res://enemies/superclasses/enemy.tscn" id="1_hl0nu"]
 [ext_resource type="Script" uid="uid://dw1mqodvf6cpy" path="res://enemies/special/suicide_bomber.gd" id="2_ifi82"]
 [ext_resource type="Texture2D" uid="uid://dbc27llqm6age" path="res://assets/sprites/enemies/flaming_priest.png" id="3_te014"]
+[ext_resource type="AudioStream" uid="uid://cep4ykjriybx" path="res://assets/sounds/sfx/bomb_timer.ogg" id="4_uh4q6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ncer4"]
 radius = 120.0
@@ -10,14 +11,8 @@ radius = 120.0
 [node name="suicide_bomber" unique_id=1378295628 instance=ExtResource("1_hl0nu")]
 script = ExtResource("2_ifi82")
 
-[node name="sprite" parent="." index="0" unique_id=1078032425]
+[node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_te014")
-
-[node name="weapon" parent="." index="11" unique_id=911033185]
-visible = false
-
-[node name="spr" parent="weapon" index="0" unique_id=2048158550]
-position = Vector2(22, 18)
 
 [node name="fuse_timer" type="Timer" parent="." index="13" unique_id=327754974]
 wait_time = 0.4
@@ -30,6 +25,15 @@ autostart = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="explosion_area" index="0" unique_id=707471908]
 shape = SubResource("CircleShape2D_ncer4")
+
+[node name="weapon" parent="." index="16" unique_id=911033185]
+visible = false
+
+[node name="spr" parent="weapon" index="0" unique_id=2048158550]
+position = Vector2(22, 18)
+
+[node name="bomb_timer_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=969573620]
+stream = ExtResource("4_uh4q6")
 
 [connection signal="timeout" from="fuse_timer" to="." method="_explode"]
 [connection signal="timeout" from="natural_timer" to="." method="_on_natural_timer_timeout"]
