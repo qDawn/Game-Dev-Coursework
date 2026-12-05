@@ -28,6 +28,7 @@ func _on_attack(direction: Vector2) -> bool:
 	
 	#clear the array of entities hit
 	already_hit.clear()
+	$attack_sfx.play()
 	return true
 	
 func _physics_process(delta: float) -> void:
