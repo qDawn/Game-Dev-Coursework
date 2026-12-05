@@ -11,6 +11,8 @@ var blast_radius: float = 70
 var fuse_time: float = 0.0
 var attacking_group: String = "ally"
 
+var sound: bool = false
+
 func _ready() -> void:
 	#set blast radius
 	$blast_radius/CollisionShape2D.shape.radius = blast_radius
@@ -52,7 +54,16 @@ func _circle_points(radius: float) -> PackedVector2Array:
 func _on_fuse_timer_timeout() -> void:
 	for body in $blast_radius.get_overlapping_bodies():
 		if body.is_in_group(attacking_group): body.emit_signal("take_damage", damage)
-	_spawn_blast()
+	
+	if not sound:
+		var player: AudioStreamPlayer = AudioStreamPlayer.new()
+		player.stream = load("res://assets/sounds/sfx/bomb_explosion.ogg")
+		player.finished.connect(player.queue_free)
+		get_tree().current_scene.add_child(player)
+		player.play()
+		_spawn_blast()
+		sound = true
+		
 
 func _spawn_blast() -> void:
 	#hide bomb
@@ -63,7 +74,6 @@ func _spawn_blast() -> void:
 	flash.polygon = _circle_points(blast_radius)
 	flash.color = Color(1.0, 0.28, 0.05, 0.8) if fuse_time > 0.0 else Color(1.0, 0.5, 0.1, 0.7)
 	add_child(flash)
-	
 	
 	#make flash fade
 	var tween_fade := flash.create_tween()
