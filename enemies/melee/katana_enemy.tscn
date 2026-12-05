@@ -6,12 +6,18 @@
 [ext_resource type="Texture2D" uid="uid://dl0bpyuwbkdeq" path="res://assets/sprites/enemies/sword_taoist.png" id="3_xkugy"]
 [ext_resource type="Texture2D" uid="uid://didvvccov2o4q" path="res://assets/sprites/weapons/3tiger sword.png" id="4_xkugy"]
 [ext_resource type="Texture2D" uid="uid://cngsa2mfl1vg6" path="res://assets/sprites/weapons/3tiger sword_ability.png" id="5_y3ld3"]
+[ext_resource type="AudioStream" uid="uid://d0rwylnfaeame" path="res://assets/sounds/sfx/katana_ability.ogg" id="7_7qggb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h0ywr"]
 size = Vector2(22, 61.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_23vcf"]
 size = Vector2(73, 65.5)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vjccl"]
+random_volume_offset_db = 0.5
+streams_count = 1
+stream_0/stream = ExtResource("7_7qggb")
 
 [node name="katana_enemy" unique_id=107408206 instance=ExtResource("1_e11d2")]
 script = ExtResource("2_73siw")
@@ -23,11 +29,11 @@ texture = ExtResource("3_xkugy")
 visible = false
 texture = ExtResource("3_2w38q")
 
-[node name="collision_shape" parent="." index="4" unique_id=1561700062]
+[node name="collision_shape" parent="." index="5" unique_id=1561700062]
 position = Vector2(-1, 3.75)
 shape = SubResource("RectangleShape2D_h0ywr")
 
-[node name="attack_cooldown" parent="." index="5" unique_id=1727736153]
+[node name="attack_cooldown" parent="." index="6" unique_id=1727736153]
 wait_time = 1.7999999999999998
 
 [node name="melee_collision_area" parent="weapon_collision" parent_id_path=PackedInt32Array(1889839535) index="0" unique_id=1046232765]
@@ -51,3 +57,7 @@ texture = ExtResource("4_xkugy")
 
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(-52, -2)
+
+[node name="ability_sfx" parent="." index="19" unique_id=377031304]
+stream = SubResource("AudioStreamRandomizer_vjccl")
+pitch_scale = 1.0
