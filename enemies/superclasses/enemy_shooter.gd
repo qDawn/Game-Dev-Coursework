@@ -23,6 +23,7 @@ func fire_bullet(direction: Vector2, b_speed: float, b_damage: float, bullet_typ
 		b.damage = b_damage * difficulty
 		b.speed = b_speed * difficulty
 	get_tree().current_scene.add_child(b)
+	$shoot_sfx.play()
 	return b
 
 func difficulty_scale() -> void:

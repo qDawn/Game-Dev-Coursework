@@ -54,7 +54,7 @@ stream = ExtResource("3_g1dw6")
 [node name="ability_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1251200159]
 stream = ExtResource("4_qjkh3")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=390413247]
+[node name="possession_sfx" type="AudioStreamPlayer2D" parent="." unique_id=390413247]
 stream = ExtResource("5_qjkh3")
 
 [connection signal="timeout" from="invincible_timer" to="." method="_on_invincible_timer_timeout"]

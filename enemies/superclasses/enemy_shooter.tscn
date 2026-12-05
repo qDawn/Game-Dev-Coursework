@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dhvcl8f06upfi" path="res://enemies/superclasses/enemy.tscn" id="1_556hm"]
 [ext_resource type="Script" uid="uid://b3lhbf17s4eja" path="res://enemies/superclasses/enemy_shooter.gd" id="2_mq5kd"]
 [ext_resource type="Texture2D" uid="uid://4quce3p51xe4" path="res://assets/sprites/ui/halo.png" id="3_c02pt"]
+[ext_resource type="AudioStream" uid="uid://1r5cy56pcg8q" path="res://assets/sounds/sfx/enemy_shoot.ogg" id="4_isjxl"]
 
 [node name="enemy_shooter" unique_id=107408206 instance=ExtResource("1_556hm")]
 script = ExtResource("2_mq5kd")
@@ -11,11 +12,14 @@ script = ExtResource("2_mq5kd")
 visible = false
 texture = ExtResource("3_c02pt")
 
-[node name="attack_cooldown" parent="." index="5" unique_id=1727736153]
+[node name="attack_cooldown" parent="." index="6" unique_id=1727736153]
 wait_time = 2.0
 
-[node name="ability_cooldown" parent="." index="6" unique_id=286294713]
+[node name="ability_cooldown" parent="." index="7" unique_id=286294713]
 wait_time = 12.0
 
-[node name="ability_active" parent="." index="7" unique_id=853278684]
+[node name="ability_active" parent="." index="8" unique_id=853278684]
 wait_time = 8.0
+
+[node name="shoot_sfx" type="AudioStreamPlayer2D" parent="." index="16" unique_id=1912988216]
+stream = ExtResource("4_isjxl")
