@@ -75,6 +75,7 @@ func _on_attack(direction: Vector2) -> bool:
 			bullet.speed = 500
 			get_tree().current_scene.add_child(bullet)
 			$attack_cooldown.start()
+		$attack_sfx.play()
 		return true
 	return false
 	
@@ -87,6 +88,7 @@ func _on_ability() -> bool:
 		$ability_active.start()
 		_on_start_invincibility(ability_duration)
 		$ability_active.start(ability_duration)
+		$ability_sfx.play()
 		return true
 	return false
 

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://0yh7pvmgbkgh" path="res://player/player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://d4ghovyrccuu8" path="res://assets/sprites/player_proto.png" id="2_e41v5"]
+[ext_resource type="AudioStream" uid="uid://b5mxxo03gklf3" path="res://assets/sounds/sfx/player_blast.ogg" id="3_g1dw6"]
+[ext_resource type="AudioStream" uid="uid://dmihgnwwp0n85" path="res://assets/sounds/sfx/player_ability.ogg" id="4_yw30f"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i8dmy"]
 radius = 13.999808
@@ -44,6 +46,12 @@ one_shot = true
 [node name="ability_active" type="Timer" parent="." unique_id=1997904286]
 wait_time = 3.0
 one_shot = true
+
+[node name="attack_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1085894383]
+stream = ExtResource("3_g1dw6")
+
+[node name="ability_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1251200159]
+stream = ExtResource("4_yw30f")
 
 [connection signal="timeout" from="invincible_timer" to="." method="_on_invincible_timer_timeout"]
 [connection signal="timeout" from="attack_cooldown" to="." method="_on_attack_cooldown_timeout"]
