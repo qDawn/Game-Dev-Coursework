@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cctu3opvidee6" path="res://enemies/superclasses/melee_enemy.tscn" id="1_0tjqc"]
 [ext_resource type="Script" uid="uid://bgfx5is1ulxcd" path="res://enemies/melee/paladin_enemy.gd" id="2_ybtxm"]
-[ext_resource type="Texture2D" uid="uid://bpik78acva8g7" path="res://assets/sprites/enemies/knight_mounted.png" id="3_xwp62"]
+[ext_resource type="Texture2D" uid="uid://bmuvov45i4pdh" path="res://assets/sprites/enemies/knight.png" id="3_fjn44"]
 [ext_resource type="Texture2D" uid="uid://crlxsrafem6n4" path="res://assets/sprites/projectiles/bullet.png" id="4_0gwwa"]
 [ext_resource type="Texture2D" uid="uid://dwafnjrm73lc5" path="res://assets/sprites/weapons/spear.png" id="4_fjn44"]
 [ext_resource type="AudioStream" uid="uid://ubkrpsqn1731" path="res://assets/sounds/sfx/paladin_ability.ogg" id="6_fjn44"]
@@ -24,7 +24,7 @@ radius = 80.024994
 script = ExtResource("2_ybtxm")
 
 [node name="sprite" parent="." index="1" unique_id=1078032425]
-texture = ExtResource("3_xwp62")
+texture = ExtResource("3_fjn44")
 
 [node name="collision_shape" parent="." index="4" unique_id=1561700062]
 position = Vector2(-1, 2.5)

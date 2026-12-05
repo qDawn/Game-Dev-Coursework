@@ -14,7 +14,7 @@ const SPEAR_SPRITE = preload("uid://dwafnjrm73lc5")
 const SPARK_PARTICLE = preload("uid://2xaovhhue8xj")
 
 const base_min_range: float = 80
-var base_speed: float = 200
+var base_speed: float = 150
 var base_damage: float = 8
 var base_attack_cooldown: float = 1.2
 var max_barrier_health: float = 16
@@ -51,6 +51,7 @@ func _on_ability() -> bool:
 	min_range = ability_min_range
 	barrier_health = max_barrier_health
 	damage = base_damage * 1.5
+	speed = base_speed*2
 	
 	#change sprite
 	$sprite.texture = mounted_sprite
@@ -61,8 +62,8 @@ func _on_ability() -> bool:
 	
 	#dialogue
 	var dialogue_tween: Tween = create_tween()
-	dialogue_tween.tween_property($ability_dialogue,"self_modulate:a",1,1)
-	dialogue_tween.tween_property($ability_dialogue,"self_modulate:a",0,1)
+	dialogue_tween.tween_property($ability_dialogue,"self_modulate:a",1,0.5)
+	dialogue_tween.tween_property($ability_dialogue,"self_modulate:a",0,2)
 	
 	
 	#show barrier and change to greatsword weapon
@@ -77,6 +78,7 @@ func _on_possession() -> void:
 	base_speed *= 1.5
 	base_damage *= 1.5
 	max_barrier_health *= 1.2
+	ability_duration *= 1.5
 	super()
 
 func _on_ability_active_timeout() -> void:

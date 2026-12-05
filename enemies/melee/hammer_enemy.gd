@@ -2,9 +2,9 @@ extends "res://enemies/superclasses/melee_enemy.gd"
 
 const DIRT_PARTICLE = preload("uid://dns6xfl7l5dqm")
 
-var stun_duration: float = 1
+var stun_duration: float = 2.5
 var winding_up: bool = false
-var wind_up_time: float = 1
+var wind_up_time: float = 1.5
 func _ready() -> void:
 
 	super()
@@ -77,7 +77,7 @@ func _slam_down() -> void:
 		if body.is_in_group(attack_group):
 			if body.has_signal("take_effect"):
 				body.emit_signal("take_effect", "stun", stun_duration)
-			body.emit_signal("take_damage", damage)
+			body.emit_signal("take_damage", damage*2)
 	
 	$ability_sfx.stop()
 	$ground_slam_sfx.play()
