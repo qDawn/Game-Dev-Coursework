@@ -112,6 +112,8 @@ func _on_possession():
 		selected_host.emit_signal('possession')
 		#if the player was using ability
 		_on_invincible_timer_timeout()
+		
+		$possession_sfx.play()
 
 func _on_cancel_possession():
 	#delete enemy
