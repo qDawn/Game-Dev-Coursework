@@ -56,6 +56,7 @@ func summon_enitity() -> void:
 			summon.get_node("sprite").modulate = ally_tint
 		get_tree().current_scene.add_child(summon)
 		summons.append(summon)
+	$summon_sfx.play()
 
 func _on_ability() -> bool:
 	if not super(): return false
