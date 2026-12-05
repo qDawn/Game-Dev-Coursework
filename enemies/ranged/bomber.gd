@@ -68,6 +68,7 @@ func _throw_bomb(aim_point: Vector2, is_ability: bool) -> void:
 	if state != "possessed":
 		bomb.add_to_group("enemy_bullet")
 	get_tree().current_scene.add_child(bomb)
+	$throw_sfx.play()
 
 func _on_attack_cooldown_timeout() -> void:
 	$weapon.visible = true
