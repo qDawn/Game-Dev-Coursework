@@ -60,6 +60,7 @@ texture = ExtResource("4_ql2ov")
 
 [node name="ability_sfx" parent="." index="18" unique_id=377031304]
 stream = ExtResource("5_qcy70")
+volume_db = 3.0
 
 [node name="attack_sfx" parent="." index="19" unique_id=1177528144]
 stream = SubResource("AudioStreamRandomizer_epqcc")

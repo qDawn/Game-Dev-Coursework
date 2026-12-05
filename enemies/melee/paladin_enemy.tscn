@@ -59,6 +59,7 @@ texture = ExtResource("4_0gwwa")
 
 [node name="ability_sfx" parent="." index="20" unique_id=377031304]
 stream = ExtResource("6_fjn44")
+volume_db = -3.0
 
 [node name="ability_down" type="AudioStreamPlayer2D" parent="." index="23" unique_id=1699778843]
 stream = ExtResource("7_xwp62")
