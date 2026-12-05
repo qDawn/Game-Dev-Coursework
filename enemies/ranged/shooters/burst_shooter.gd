@@ -14,6 +14,11 @@ var sprites: Array[CompressedTexture2D] = [load("res://assets/sprites/enemies/mo
 											load("res://assets/sprites/enemies/monk_ability_2.png"), load("res://assets/sprites/enemies/monk_ability_3.png")]
 
 func _ready() -> void:
+	title = "Monk"
+	weapon_desc = "Mala beads- fires a burst of shots from a medium range."
+	ability_desc = "Increases burst count, and attack speed. Can stack up to 3 times. Passive: Every attack has a 10% chance to activate the ability."
+	desc = "NOT DONE YET"
+	
 	super()
 	max_health = 20
 	current_health = 20

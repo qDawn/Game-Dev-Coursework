@@ -23,6 +23,11 @@ const ability_range: float = 400
 var barrier_health : float = max_barrier_health
 
 func _ready() -> void:
+	title = "Knight"
+	weapon_desc = "Spear- a long-ranged melee weapon."
+	ability_desc = "Gives itself a barrier and switches to a heavier blade."
+	desc = "NOT DONE YET"
+	
 	super()
 	max_health = 35
 	current_health = 35

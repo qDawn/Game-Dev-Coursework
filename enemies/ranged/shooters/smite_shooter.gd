@@ -6,6 +6,11 @@ var smite_range : int = 700
 var smite_scale: Vector2 = Vector2.ONE
 
 func _ready() -> void:
+	title = "Miko"
+	weapon_desc = "Talisman wand- fires a single shot from a medium range."
+	ability_desc = "Marks the ground. after a short delay, opponents caught in the area take big damage."
+	desc = "You'd think that after the appearance of the 'Prophesized evil spirit' more people would start visiting her shrine.\nBut alas, it looks like it's going to be another day without any visitors or donations..."
+	
 	super()
 	max_health = 25
 	current_health = 25

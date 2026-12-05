@@ -11,6 +11,11 @@ var exploded : bool = false
 
 
 func _ready() -> void:
+	title = 'The flaming one'
+	weapon_desc = "None- gets close before exploding."
+	ability_desc = "Holy flames- cannot be possessed."
+	desc = "'Despite how it looks', they say, 'being blessed with holy fire isn't actually too bad, you know?'.\n'People are usually so scared of getting burned that I never have to queue for anything!'\n'Though, it is kinda cold sometimes...'"
+	
 	super()
 	max_health = 20
 	current_health = 20

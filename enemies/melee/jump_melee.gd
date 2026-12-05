@@ -4,6 +4,11 @@ var ability_damage_bonus: float = 2
 var base_speed: float = 250
 
 func _ready() -> void:
+	title = "Soldier of the holy empire"
+	weapon_desc = "Standard-issue sword- A well-balanced melee weapon."
+	ability_desc = "Leaps into the air and slams down, stunning whoever it lands on and dealing damage."
+	desc = "You might be wondering, just how is this fighter able to hit ghosts?\n'I just pour the water that peddler sells all over my sword', he says.\n'I mean, yeah, it is kinda pricey to do it every hour, but at least it's not ME paying for it, it's the church'."
+	
 	super()
 	max_health = 30
 	current_health = 30

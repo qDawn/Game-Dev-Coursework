@@ -4,6 +4,11 @@ const AOE_DOT_BULLET = preload("uid://48j178s0vo16")
 var dot_damage: float = 0.5
 
 func _ready() -> void:
+	title = "Holy water peddler"
+	weapon_desc = "Holy water bottle- fires shots that leave a pool of damage over time."
+	ability_desc = "Throws an extra large pool of holy water."
+	desc = "Ever since the hunt for the 'Prophesized evil spirit' began, their business has been booming.\nIt's just a shame that the CRS (Church's Revenue Service) has been continuously taxing them 'in the name of the lord'."
+	
 	super()
 	max_health = 20
 	current_health = 20

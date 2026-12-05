@@ -4,6 +4,11 @@ const HOMING_BULLET = preload("uid://opb7dv63vy0u")
 var bullet_piercing: int = 2
 
 func _ready() -> void:
+	title = "Priest"
+	weapon_desc = "Silver cross- fires a single powerful shot from long range"
+	ability_desc = "Increased piercing and homing bullets."
+	desc = 'NOT DONE YET'
+	
 	super()
 	max_health = 20
 	current_health = 20

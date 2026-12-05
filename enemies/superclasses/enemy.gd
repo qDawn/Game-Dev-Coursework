@@ -12,6 +12,12 @@ signal possession
 var max_health: float = 10
 var current_health: float = 10
 
+@export var title: String = 'missing title'
+@export var weapon_desc: String = 'missing weapon desc'
+@export var ability_desc: String = 'missing ability desc'
+@export var desc: String = 'missing desc'
+
+
 ##how fast the enemy moves
 var speed: float = 200
 ##how close the enemy moves to the player

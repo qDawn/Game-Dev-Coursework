@@ -10,6 +10,11 @@ var ability_scale: float = 1.8
 var ability_fuse: float = 1.0
 
 func _ready() -> void:
+	title = "Taoist"
+	weapon_desc = "Paper talisman- throws explosive paper talismans."
+	ability_desc = "Throws an extra large talisman that explodes after a delay (if not touched)."
+	desc = "Folks often compliment his luscious hair and ask him what his secret is.\n'My secret? Well, there isn't really a secret. It's mostly just genetics; I don't do anything special~'"
+	
 	super()
 	max_health = 35
 	current_health = 35
