@@ -56,6 +56,7 @@ func enhance() -> void:
 		burst_max_count += 1
 		attack_cooldown -= 0.5
 		$sprite.texture = sprites[enhance_count]
+		$ability_sfx.pitch_scale = 1 + enhance_count/10.0
 		$ability_sfx.play()
 
 func _on_ability_active_timeout() -> void:

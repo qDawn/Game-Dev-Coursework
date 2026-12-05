@@ -10,7 +10,6 @@
 size = Vector2(35, 82)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_843cg"]
-random_pitch = 1.0594631
 random_volume_offset_db = 0.5
 streams_count = 1
 stream_0/stream = ExtResource("5_efqmw")
