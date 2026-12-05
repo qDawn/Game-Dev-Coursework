@@ -85,6 +85,7 @@ func _bounce(collision: KinematicCollision2D, cruise: float) -> void:
 	squash_tween = create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	squash_tween.tween_property($sprite, "scale", sprite_base_scale, 0.4)
 	spawn_particle(hit_particle, collision.get_position(), "Impact")
+	$bounce_sfx.play()
 	
 func _touch_damage() -> void:
 	for body in $damage_area.get_overlapping_bodies():

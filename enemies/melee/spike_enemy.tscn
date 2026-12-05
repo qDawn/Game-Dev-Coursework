@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c1xkqaw6uj8j0" path="res://enemies/melee/spike_enemy.gd" id="2_jxsrh"]
 [ext_resource type="Texture2D" uid="uid://uaglk8k8a3f4" path="res://assets/sprites/enemies/ball.png" id="3_xfsss"]
 [ext_resource type="PackedScene" uid="uid://2xaovhhue8xj" path="res://particles/spark_particle.tscn" id="4_4op5k"]
+[ext_resource type="AudioStream" uid="uid://do0p8rjxrag76" path="res://assets/sounds/sfx/bounce.ogg" id="5_cxtja"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xfsss"]
 radius = 78.10249
@@ -11,17 +12,23 @@ radius = 78.10249
 [sub_resource type="CircleShape2D" id="CircleShape2D_ncer4"]
 radius = 78.08969
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qstu6"]
+random_pitch = 1.0594631
+random_volume_offset_db = 0.5
+streams_count = 1
+stream_0/stream = ExtResource("5_cxtja")
+
 [node name="spike_enemy" unique_id=1378295628 instance=ExtResource("1_2quno")]
 script = ExtResource("2_jxsrh")
 
 [node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_xfsss")
 
-[node name="collision_shape" parent="." index="3" unique_id=1561700062]
+[node name="collision_shape" parent="." index="4" unique_id=1561700062]
 position = Vector2(0, 0)
 shape = SubResource("CircleShape2D_xfsss")
 
-[node name="weapon" parent="." index="12" unique_id=911033185]
+[node name="weapon" parent="." index="13" unique_id=911033185]
 visible = false
 
 [node name="SparkParticle" parent="." index="14" unique_id=508475414 instance=ExtResource("4_4op5k")]
@@ -36,5 +43,8 @@ shape = SubResource("CircleShape2D_ncer4")
 [node name="damage_timer" type="Timer" parent="." index="16" unique_id=1275089206]
 wait_time = 0.3
 autostart = true
+
+[node name="bounce_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=95739465]
+stream = SubResource("AudioStreamRandomizer_qstu6")
 
 [connection signal="timeout" from="damage_timer" to="." method="_on_damage_timer_timeout"]
