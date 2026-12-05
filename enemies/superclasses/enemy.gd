@@ -226,9 +226,16 @@ func _on_take_effect(effect: String, duration: float) -> void:
 #Method for aiming the weapon
 func aim(direction: Vector2):
 	if !attacking and not effects.has("stun"):
-		if direction.x < 0: $weapon.scale.y = -1
-		else: $weapon.scale.y = 1
+		if direction.x < 0: 
+			$weapon.scale.y = -1
+			$sprite.flip_h = false
+		else: 
+			$weapon.scale.y = 1
+			$sprite.flip_h = true
 		$weapon.rotation = direction.angle()
+		
+		
+		
 		
 func _on_hesitation_timer_timeout() -> void:
 	$exclamation.visible = false

@@ -4,6 +4,9 @@ var base_damage: float = 7
 var base_speed: float = 230
 var reset_ability: bool = false
 
+var default_sprite: Resource = load("res://assets/sprites/enemies/sword_taoist.png")
+var ability_sprite: Resource = load("res://assets/sprites/enemies/sword_taoist_ability.png")
+
 func _ready() -> void:
 	super()
 	max_health = 22
@@ -16,6 +19,7 @@ func _ready() -> void:
 	attack_cooldown = 1
 	ability_duration = 3
 	ability_cooldown = 8
+	$sprite.texture = default_sprite
 
 func _process(delta: float) -> void:
 	super(delta)
@@ -37,7 +41,8 @@ func _on_ability() -> bool:
 	if not super(): return false
 	damage = base_damage * 2
 	speed = base_speed * 1.5
-	$sprite_ability.visible = true
+	
+	$sprite.texture = ability_sprite
 	$weapon/spr_ability.visible = true
 	return true
 
@@ -45,7 +50,7 @@ func _on_ability_active_timeout() -> void:
 	super()
 	damage = base_damage
 	speed = base_speed
-	$sprite_ability.visible = false
+	$sprite.texture = default_sprite
 	$weapon/spr_ability.visible = false
 	
 func _on_attack_end():
@@ -54,7 +59,6 @@ func _on_attack_end():
 		$ability_active.stop()
 		_on_ability_active_timeout()
 		
-
 func _on_possession() -> void:
 	super()
 	base_damage *= 1.5

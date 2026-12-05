@@ -122,7 +122,6 @@ stream = SubResource("AudioStreamRandomizer_ncer4")
 volume_db = -5.0
 
 [node name="BloodParticle" parent="." unique_id=508475414 instance=ExtResource("9_032fu")]
-amount = 8
 local_coords = true
 
 [connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]
