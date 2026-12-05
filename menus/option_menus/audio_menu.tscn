@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b177hwfg5q70"]
+
+[ext_resource type="Script" uid="uid://c0tkj1qi5cr5b" path="res://menus/option_menus/audio_menu.gd" id="1_su5jq"]
+
+[node name="AudioMenu" type="CanvasLayer" unique_id=1967613505]
+process_mode = 2
+script = ExtResource("1_su5jq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=59997998]
+process_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.25252834, 0.2528548, 0.24476275, 1)
+
+[node name="Return" type="Button" parent="." unique_id=794377523]
+offset_left = 465.0
+offset_top = 530.0
+offset_right = 661.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 48
+text = "RETURN"
+
+[node name="Control" type="Control" parent="." unique_id=1671255021]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BGM" type="CheckButton" parent="Control" unique_id=1720182986]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 75.0
+offset_right = 234.0
+offset_bottom = 150.0
+theme_override_font_sizes/font_size = 48
+text = "BGM"
+
+[connection signal="pressed" from="Return" to="." method="_on_return_pressed"]
