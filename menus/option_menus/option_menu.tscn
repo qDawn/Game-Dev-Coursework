@@ -18,9 +18,9 @@ color = Color(0.25252834, 0.2528548, 0.24476275, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=224790444]
 offset_left = 459.0
-offset_top = 170.0
+offset_top = 98.0
 offset_right = 663.0
-offset_bottom = 455.0
+offset_bottom = 560.0
 theme_override_constants/separation = 30
 
 [node name="Controls" type="Button" parent="VBoxContainer" unique_id=33519517]
@@ -35,6 +35,11 @@ theme_override_font_sizes/font_size = 48
 text = "Visuals
 "
 
+[node name="Audio" type="Button" parent="VBoxContainer" unique_id=1873624063]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Audio"
+
 [node name="Return" type="Button" parent="VBoxContainer" unique_id=559712765]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
@@ -43,4 +48,5 @@ text = "Return
 
 [connection signal="pressed" from="VBoxContainer/Controls" to="." method="_on_controls_pressed"]
 [connection signal="pressed" from="VBoxContainer/Visuals" to="." method="_on_visuals_pressed"]
+[connection signal="pressed" from="VBoxContainer/Audio" to="." method="_on_audio_pressed"]
 [connection signal="pressed" from="VBoxContainer/Return" to="." method="_on_return_pressed"]

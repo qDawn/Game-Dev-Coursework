@@ -1,5 +1,7 @@
 extends "res://enemies/superclasses/melee_enemy.gd"
 
+const DIRT_PARTICLE = preload("uid://dns6xfl7l5dqm")
+
 var stun_duration: float = 1
 var winding_up: bool = false
 var wind_up_time: float = 1
@@ -20,15 +22,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if state != "dead" and state != "possessed" and target:
-		if global_position.distance_to(target.global_position) < $slam_area/CollisionShape2D.shape.radius and $ability_cooldown.is_stopped():
+		if global_position.distance_to(target.global_position) < %slam_area/CollisionShape2D.shape.radius and $ability_cooldown.is_stopped():
 			_on_ability()
 	super(delta)
 
 func _on_ability() -> bool:
 	if not super(): return false
-
 	winding_up = true
-	var warning: Node2D = $slam_area/warning
+	var warning: Node2D = %slam_area/warning
 	warning.scale = Vector2.ZERO
 	warning.modulate.a = 0.0
 
@@ -65,24 +66,26 @@ func _slam_down() -> void:
 	tween_slam.tween_callback(_finish_slam)
 
 	#flash the circle, then let it fade
-	var warning: Node2D = $slam_area/warning
+	var warning: Node2D = %slam_area/warning
 	var tween_circle: Tween = create_tween().set_parallel(true)
 	tween_circle.tween_property(warning, "scale", Vector2(1.12, 1.12), 0.16)
 	tween_circle.tween_property(warning, "modulate:a", 0.0, 0.16)
 	tween_circle.chain().tween_callback(_hide_stun_circle)
 
 	var attack_group := "ally" if state != "possessed" else "enemy"
-	for body in $slam_area.get_overlapping_bodies():
+	for body in %slam_area.get_overlapping_bodies():
 		if body.is_in_group(attack_group):
 			if body.has_signal("take_effect"):
 				body.emit_signal("take_effect", "stun", stun_duration)
 			body.emit_signal("take_damage", damage)
 
 func _finish_slam() -> void:
+	var particle_pos : Vector2 = %slam_area.global_position + Vector2(0, $weapon_collision/melee_collision_area/CollisionShape2D.shape.get_rect().size.y / 2)
+	spawn_particle(DIRT_PARTICLE, particle_pos , "Environment")
 	winding_up = false
 
 func _build_stun_circle() -> void:
-	var radius: float = $slam_area/CollisionShape2D.shape.radius
+	var radius: float = %slam_area/CollisionShape2D.shape.radius
 	var points := PackedVector2Array()
 	for i in 32:
 		points.append(Vector2.from_angle(TAU * float(i) / 32.0) * radius)
@@ -90,7 +93,7 @@ func _build_stun_circle() -> void:
 	var warning := Node2D.new()
 	warning.name = "warning"
 	warning.z_index = -1
-	warning.position = $slam_area/CollisionShape2D.position
+	warning.position = %slam_area/CollisionShape2D.position
 	warning.scale = Vector2.ZERO
 	warning.modulate = Color(1, 1, 1, 0)
 
@@ -107,9 +110,9 @@ func _build_stun_circle() -> void:
 	ring.joint_mode = Line2D.LINE_JOINT_ROUND
 	warning.add_child(ring)
 
-	$slam_area.add_child(warning)
+	%slam_area.add_child(warning)
 
 func _hide_stun_circle() -> void:
-	if not is_instance_valid($slam_area/warning): return
-	$slam_area/warning.scale = Vector2.ZERO
-	$slam_area/warning.modulate.a = 0.0
+	if not is_instance_valid(%slam_area/warning): return
+	%slam_area/warning.scale = Vector2.ZERO
+	%slam_area/warning.modulate.a = 0.0
