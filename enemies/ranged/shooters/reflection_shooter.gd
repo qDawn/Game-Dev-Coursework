@@ -4,8 +4,6 @@ const SPARK_PARTICLE = preload("uid://2xaovhhue8xj")
 const BARRIER_BREAK_PARTICLE = preload("uid://drm25mgtuv5nn")
 		
 func _ready() -> void:
-
-	
 	super()
 	max_health = 30
 	current_health = 30
@@ -54,6 +52,7 @@ func _on_ability_active_timeout() -> void:
 	$reflect_area.visible = false
 	$reflect_area.monitoring = false
 	spawn_particle(BARRIER_BREAK_PARTICLE, $reflect_area.global_position, "Impact")
+	$ability_down.play()
 
 # Reflects projectiles that enters the reflect_area by reversing the direction.
 func _on_reflect_area_area_entered(area: Area2D) -> void:
