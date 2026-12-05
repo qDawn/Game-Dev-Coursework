@@ -66,4 +66,16 @@ stream = ExtResource("7_xwp62")
 [node name="ability_down2" type="AudioStreamPlayer2D" parent="." index="24" unique_id=734912671]
 stream = ExtResource("7_xwp62")
 
+[node name="ability_dialogue" type="Label" parent="." index="25" unique_id=1363843896]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -104.0
+offset_top = -136.0
+offset_right = 103.0
+offset_bottom = -113.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+text = "Ride unto death, Dullahan!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="area_entered" from="barrier" to="." method="_on_barrier_area_entered"]

@@ -59,6 +59,12 @@ func _on_ability() -> bool:
 	$collision_shape.disabled = true
 	$mounted_collision_shape.disabled = false
 	
+	#dialogue
+	var dialogue_tween: Tween = create_tween()
+	dialogue_tween.tween_property($ability_dialogue,"self_modulate:a",1,1)
+	dialogue_tween.tween_property($ability_dialogue,"self_modulate:a",0,1)
+	
+	
 	#show barrier and change to greatsword weapon
 	$barrier.show()
 	$weapon.position.y = -40
