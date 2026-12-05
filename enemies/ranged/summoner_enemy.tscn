@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://i0n7cn7t5x75" path="res://assets/sprites/weapons/watch.png" id="5_xbqa3"]
 [ext_resource type="AudioStream" uid="uid://bl77s3eb4d66v" path="res://assets/sounds/sfx/charging.ogg" id="6_xbqa3"]
 [ext_resource type="AudioStream" uid="uid://2htlciucawhx" path="res://assets/sounds/sfx/summon.ogg" id="7_rmq8h"]
+[ext_resource type="PackedScene" uid="uid://d06ntsmvxl7ph" path="res://particles/summon_area_particle.tscn" id="8_3o12l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rmq8h"]
 size = Vector2(25, 65)
@@ -55,3 +56,6 @@ volume_db = 0.0
 
 [node name="summon_sfx" type="AudioStreamPlayer2D" parent="." index="23" unique_id=555765193]
 stream = ExtResource("7_rmq8h")
+
+[node name="SummonAreaParticle" parent="." index="24" unique_id=508475414 instance=ExtResource("8_3o12l")]
+position = Vector2(0, 33)

@@ -23,6 +23,8 @@ func _ready() -> void:
 	damage = 4
 	attack_cooldown = 1.5
 	default_bullet = load("res://projectiles/basic_bullet_spirit.tscn")
+	#Particle area radius is changed to match summon_circle radius
+	$SummonAreaParticle.set_sphere_radius($summon_circle.texture.get_height() / 8)
 
 func _physics_process(delta: float) -> void:
 	if not $ability_active.is_stopped(): return
@@ -60,12 +62,18 @@ func summon_enitity() -> void:
 
 func _on_ability() -> bool:
 	if not super(): return false
-	$summon_circle.self_modulate = Color(randf(),randf(),randf())
+	var color : Color = Color(randf(),randf(),randf())
+	$summon_circle.self_modulate = color
+	#Sets particle as the same color
+	$SummonAreaParticle.process_material.color = color
 	var circle_tween: Tween = create_tween()
+	circle_tween.tween_property($SummonAreaParticle, "emitting", true, 0)
 	circle_tween.tween_property($catchphrase,"visible",true,0)
 	circle_tween.tween_property($summon_circle,"self_modulate:a",1,0.5)
 	circle_tween.tween_property($summon_circle,"self_modulate:a",0,0.5)
 	circle_tween.tween_property($catchphrase,"visible",false,0)
+	circle_tween.tween_property($SummonAreaParticle, "emitting", false, 0)
+	
 	return true
 
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:

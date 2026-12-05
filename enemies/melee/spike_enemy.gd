@@ -84,7 +84,7 @@ func _bounce(collision: KinematicCollision2D, cruise: float) -> void:
 	$sprite.scale = sprite_base_scale * squash_amount
 	squash_tween = create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	squash_tween.tween_property($sprite, "scale", sprite_base_scale, 0.4)
-	spawn_particle(hit_particle, collision.get_position(), "Impact")
+	spawn_hit_particle(collision.get_position())
 	$bounce_sfx.play()
 	
 func _touch_damage() -> void:
@@ -92,6 +92,7 @@ func _touch_damage() -> void:
 		if is_in_group("enemy") and body.is_in_group("ally") or is_in_group("ally") and body.is_in_group("enemy"):
 			if body != self:
 				body.emit_signal("take_damage", damage)
+				spawn_hit_particle(global_position)
 
 #Spark hit particles uses local coordinates hence drawn near the player at all times
 func spawn_hit_particle(pos : Vector2) -> void:
