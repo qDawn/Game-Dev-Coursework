@@ -19,3 +19,6 @@ modulate = Color(0.9254902, 0.972549, 1, 1)
 texture = ExtResource("2_sqase")
 
 [node name="PaperDollParticle" parent="." index="4" unique_id=508475414 instance=ExtResource("4_274pk")]
+
+[node name="CrossAreaParticle" parent="." index="5" unique_id=508475414]
+emitting = false
