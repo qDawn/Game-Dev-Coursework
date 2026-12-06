@@ -25,7 +25,6 @@ func _ready() -> void:
 	%level_selector.select(current_level)
 	PlayerInfo.current_level = current_level
 	
-
 	#first play
 	if PlayerInfo.highest_level < 1:
 		$endless_button.hide()

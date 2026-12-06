@@ -1,7 +1,7 @@
 extends Node
 
 var difficulty : float = 1
-var highest_level: int = 100
+var highest_level: int =2
 var current_level: int = highest_level
 var endless: bool = true
 var last_score: float = 0
@@ -11,6 +11,7 @@ const SAVE_FILE_PATH: String = "user://high_scores.save"
 
 func increment_level() -> void:
 	if current_level == highest_level:
+		print('a')
 		highest_level += 1
 		current_level = highest_level
 

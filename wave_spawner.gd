@@ -13,7 +13,7 @@ var waves: Array[Wave]
 var current_wave: Wave
 var boss_prepped: bool = false
 
-enum Stage {INTERMISSION, ACTIVE, BOSS}
+enum Stage {INTERMISSION, ACTIVE, BOSS, END}
 var stage: Stage = Stage.INTERMISSION
 var status_text: String = ""
 
@@ -155,6 +155,7 @@ func _finish_wave(cleared: bool) -> void:
 		get_tree().current_scene.add_score(50 * wave)
 	
 	if not PlayerInfo.endless and waves.is_empty():
+		stage = Stage.END
 		PlayerInfo.increment_level()
 		Engine.time_scale = 0.25
 		await get_tree().create_timer(0.5).timeout
