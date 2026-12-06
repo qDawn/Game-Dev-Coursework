@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bmuvov45i4pdh" path="res://assets/sprites/enemies/knight.png" id="3_fjn44"]
 [ext_resource type="Texture2D" uid="uid://crlxsrafem6n4" path="res://assets/sprites/projectiles/bullet.png" id="4_0gwwa"]
 [ext_resource type="Texture2D" uid="uid://dwafnjrm73lc5" path="res://assets/sprites/weapons/spear.png" id="4_fjn44"]
-[ext_resource type="AudioStream" uid="uid://ubkrpsqn1731" path="res://assets/sounds/sfx/paladin_ability.ogg" id="6_fjn44"]
+[ext_resource type="AudioStream" uid="uid://c2e0tsn8lrdb3" path="res://assets/sounds/sfx/paladin.ogg" id="6_xwp62"]
 [ext_resource type="AudioStream" uid="uid://nhv8gljb3fh2" path="res://assets/sounds/sfx/barrier_break.ogg" id="7_xwp62"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xwp62"]
@@ -39,13 +39,6 @@ disabled = true
 position = Vector2(-1.0000024, -56)
 shape = SubResource("RectangleShape2D_0gwwa")
 
-[node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]
-position = Vector2(66, 0)
-texture = ExtResource("4_fjn44")
-
-[node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
-position = Vector2(3.5762787e-07, 9)
-
 [node name="barrier" type="Area2D" parent="." index="16" unique_id=955388788]
 visible = false
 
@@ -58,8 +51,15 @@ position = Vector2(1.4999981, 7.6293945e-06)
 scale = Vector2(5.59375, 5.375001)
 texture = ExtResource("4_0gwwa")
 
-[node name="ability_sfx" parent="." index="20" unique_id=377031304]
-stream = ExtResource("6_fjn44")
+[node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]
+position = Vector2(66, 0)
+texture = ExtResource("4_fjn44")
+
+[node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
+position = Vector2(3.5762787e-07, 9)
+
+[node name="ability_sfx" parent="." index="22" unique_id=377031304]
+stream = ExtResource("6_xwp62")
 volume_db = -3.0
 
 [node name="ability_down" type="AudioStreamPlayer2D" parent="." index="23" unique_id=1699778843]
