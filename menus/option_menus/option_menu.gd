@@ -7,7 +7,13 @@ const AUDIO_MENU = preload("uid://b177hwfg5q70")
 
 func _on_return_pressed() -> void:
 	Options.save_options()
-	get_parent().get_node("PauseMenu").show()
+	#If accessed from pause menu then go back to pause menu. If not return to main menu
+	if get_parent().has_node("PauseMenu"):
+		get_parent().get_node("PauseMenu").show()
+	else:
+		get_tree().paused = false
+		get_tree().change_scene_to_file("res://menus/main_menu.tscn")
+		
 	queue_free()
 	
 func _on_visuals_pressed() -> void:
