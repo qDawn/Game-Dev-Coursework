@@ -56,4 +56,3 @@ stream = ExtResource("6_m4fy7")
 
 [node name="ground_slam" type="AudioStreamPlayer2D" parent="." index="21" unique_id=83512907]
 stream = ExtResource("6_1br5d")
-volume_db = -5.0
