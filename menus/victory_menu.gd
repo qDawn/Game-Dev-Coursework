@@ -9,6 +9,7 @@ func _ready() -> void:
 	else: $next_level_button.visible = false
 
 func _on_next_level_button_pressed() -> void:
+	PlayerInfo.current_level = PlayerInfo.last_level + 1
 	get_tree().change_scene_to_file("res://game.tscn")
 
 func _on_menu_button_pressed() -> void:

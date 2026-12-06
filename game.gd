@@ -38,7 +38,7 @@ func _on_victory() -> void:
 	PlayerInfo.increment_level()
 	
 	var bgm_tween: Tween = create_tween()
-	bgm_tween.tween_property($bgm,"volume_db",0.01,2)
+	bgm_tween.tween_property($bgm,"volume_db",-50,2)
 	bgm_tween.tween_callback(func(): get_tree().call_deferred("change_scene_to_file","res://menus/victory_menu.tscn"))
 
 func get_wave_points(wave_number: int) -> int:
