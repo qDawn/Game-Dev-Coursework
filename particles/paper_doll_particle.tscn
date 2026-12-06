@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b2otcx0p5jhjt"]
+
+[ext_resource type="Texture2D" uid="uid://c55ey5db75a57" path="res://assets/sprites/projectiles/paper_doll.png" id="1_tybkj"]
+[ext_resource type="Script" uid="uid://clvwhir0s3n2w" path="res://particles/paper_doll_particle.gd" id="2_tybkj"]
+
+[sub_resource type="Curve" id="Curve_g46vf"]
+_data = [Vector2(0.02536998, 0.99767447), 0.0, 0.0, 0, 0, Vector2(0.9978859, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_jp7vl"]
+curve = SubResource("Curve_g46vf")
+
+[sub_resource type="Curve" id="Curve_cwdbw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.97290635, 0.7907609), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_x4xvp"]
+curve = SubResource("Curve_cwdbw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cpwjt"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 200.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 52.55
+initial_velocity_max = 67.159996
+gravity = Vector3(0, -125, 0)
+radial_accel_min = -34.710003
+radial_accel_max = 50.619995
+scale_min = 0.35
+scale_curve = SubResource("CurveTexture_x4xvp")
+alpha_curve = SubResource("CurveTexture_jp7vl")
+
+[node name="PaperDollParticle" type="GPUParticles2D" unique_id=508475414]
+amount = 16
+texture = ExtResource("1_tybkj")
+lifetime = 0.6
+process_material = SubResource("ParticleProcessMaterial_cpwjt")
+script = ExtResource("2_tybkj")
