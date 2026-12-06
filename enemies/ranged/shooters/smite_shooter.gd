@@ -35,10 +35,6 @@ func _process(delta : float) -> void:
 		if distance <= smite_range and $ability_cooldown.is_stopped():
 			_on_ability()
 
-func _physics_process(delta: float) -> void:
-	if $ability_active.is_stopped():
-		super(delta)
-
 func _on_possession() -> void:
 	super()
 	smite_scale = Vector2(2,2)
@@ -50,7 +46,6 @@ func _on_attack(direction: Vector2) -> bool:
 
 func _on_ability() -> bool:
 	if not super(): return false
-	_on_take_effect("chanting",ability_duration)
 	spawn_smite()
 
 	var tween_flash: Tween = create_tween()

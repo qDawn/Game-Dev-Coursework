@@ -35,7 +35,10 @@ func _on_victory() -> void:
 	PlayerInfo.last_kills = kills
 	PlayerInfo.last_time_taken = time_taken
 	PlayerInfo.add_high_score(score)
-	get_tree().call_deferred("change_scene_to_file", "res://menus/victory_menu.tscn")
+	
+	var bgm_tween: Tween = create_tween()
+	bgm_tween.tween_property($bgm,"volumne_db",0.01,2)
+	bgm_tween.tween_callback(func(): get_tree().call_deferred("change_scene_to_file","res://menus/victory_menu.tscn"))
 
 func get_wave_points(wave_number: int) -> int:
 	return WAVE_BASE_POINTS + WAVE_BONUS_POINT_PER_WAVE * wave_number
