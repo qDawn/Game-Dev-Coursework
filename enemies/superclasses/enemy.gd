@@ -323,6 +323,10 @@ func _on_defeat() -> void:
 		update_status_label()
 		
 		$death_sfx.play()
+		
+		Engine.time_scale = 0.1
+		await get_tree().create_timer(0.08).timeout
+		Engine.time_scale = 1
 
 	elif state == 'possessed':
 		#send signal to player that the possessed vessel has died.	

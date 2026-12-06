@@ -62,13 +62,16 @@ func _on_ability() -> bool:
 	dialogue_tween.tween_property($ability_dialogue,"self_modulate:a",1,0.5)
 	dialogue_tween.tween_property($ability_dialogue,"self_modulate:a",0,2)
 	
-	
 	#show barrier and change to greatsword weapon
 	$barrier.show()
 	$weapon.position.y = -40
 	$weapon_collision.position.y = -40
 	$weapon/spr.texture = GREATSWORD_SPRITE
 	$weapon_collision/melee_collision_area/CollisionShape2D.scale = Vector2(1.8,1.2)
+	
+	#reset attack cooldown
+	$attack_cooldown.stop()
+	
 	return true
 
 func _on_possession() -> void:
@@ -132,6 +135,8 @@ func barrier_take_damage(d : float, pos : Vector2 = global_position) -> bool:
 	#Barrier fully absorbs the final damage before breaking
 	if barrier_health <=0:
 		$barrier.hide()
+		speed += 50
+		attack_cooldown -= 0.1
 		spawn_particle(BARRIER_BREAK_PARTICLE, pos, "Impact")
 	else:
 		spawn_particle(SPARK_PARTICLE, pos, "Impact")

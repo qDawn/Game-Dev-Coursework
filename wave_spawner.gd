@@ -156,6 +156,9 @@ func _finish_wave(cleared: bool) -> void:
 	
 	if not PlayerInfo.endless and waves.is_empty():
 		PlayerInfo.increment_level()
+		Engine.time_scale = 0.25
+		await get_tree().create_timer(0.5).timeout
+		Engine.time_scale = 1
 		get_tree().change_scene_to_file("res://menus/main_menu.tscn")
 		return
 		
