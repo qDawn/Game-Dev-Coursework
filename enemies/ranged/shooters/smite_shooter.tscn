@@ -51,3 +51,4 @@ position = Vector2(12, -19)
 
 [node name="ability_sfx" parent="." index="20" unique_id=377031304]
 stream = SubResource("AudioStreamOggVorbis_qknl2")
+volume_db = 0.0
