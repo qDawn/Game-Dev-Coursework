@@ -124,7 +124,7 @@ func _on_ability() -> bool:
 		if bgm_players:
 			for player: AudioStreamPlayer2D in bgm_players:
 				var original_volume: float = -5
-				player.volume_db = -10
+				player.volume_db = -12
 				$ability_sfx.finished.connect(func(): player.volume_db = original_volume)
 		$ability_active.start(ability_duration)
 		$ability_visual_effect.start()
