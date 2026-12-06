@@ -53,8 +53,8 @@ func _on_ability() -> bool:
 	$sprite.texture = mounted_sprite
 	
 	#change collision shape
-	$collision_shape.call_deferred("set_disabled",false)
-	$mounted_collision_shape.call_deferred("set_disabled",true)
+	$collision_shape.call_deferred("set_disabled",true)
+	$mounted_collision_shape.call_deferred("set_disabled",false)
 	
 	#dialogue
 	var dialogue_tween: Tween = create_tween()
@@ -92,8 +92,8 @@ func _on_ability_active_timeout() -> void:
 	$sprite.texture = default_sprite
 	
 	#change collision shape
-	$collision_shape.call_deferred("set_disabled",true)
-	$mounted_collision_shape.call_deferred("set_disabled",false)
+	$collision_shape.call_deferred("set_disabled",false)
+	$mounted_collision_shape.call_deferred("set_disabled",true)
 	
 	#hide barrier and return to spear weapon
 	$barrier.hide()
