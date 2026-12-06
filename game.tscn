@@ -358,6 +358,6 @@ script = ExtResource("7_j5wjh")
 [node name="ui" parent="cam" unique_id=1116760094 instance=ExtResource("8_vef74")]
 unique_name_in_owner = true
 
-[node name="bgm" type="AudioStreamPlayer2D" parent="." unique_id=52900809]
+[node name="bgm" type="AudioStreamPlayer2D" parent="." unique_id=52900809 groups=["bgm"]]
 volume_db = -5.0
 autoplay = true

@@ -118,11 +118,22 @@ func _on_attack(_direction: Vector2) -> bool:
 
 #This method describes what the enemy does for its ability. Returns true if successful. False otherwise.
 func _on_ability() -> bool: 
-	if $ability_cooldown.is_stopped() and $ability_active.is_stopped() and not effects.has("silence"): 
+	if $ability_cooldown.is_stopped() and $ability_active.is_stopped() and not effects.has("silence"):
 		$ability_sfx.play()
+		var bgm_players = get_tree().get_nodes_in_group("bgm")
+		if bgm_players:
+			for player: AudioStreamPlayer2D in bgm_players:
+				if player.volume_db >= -5:
+					var original_volume: float = player.volume_db
+					player.volume_db = original_volume - 5
+					$ability_sfx.finished.connect(func(): player.volume_db = original_volume)
 		$ability_active.start(ability_duration)
 		return true
 	return false
+
+
+
+
 
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	current_health -= d
