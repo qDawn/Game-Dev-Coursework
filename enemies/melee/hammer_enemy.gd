@@ -81,6 +81,7 @@ func _slam_down() -> void:
 			body.emit_signal("take_damage", damage*2)
 	
 	$ability_sfx.stop()
+	$ability_sfx.emit_signal("finished")
 	$ground_slam_sfx.play()
 
 func _finish_slam() -> void:
