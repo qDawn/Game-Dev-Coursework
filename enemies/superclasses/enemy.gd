@@ -303,6 +303,8 @@ func difficulty_scale() -> void:
 	score = round(difficulty * score)
 
 func _on_defeat() -> void:
+	$ability_sfx.stop()
+	
 	if not possessable: queue_free()
 	elif state == 'alive':
 		get_tree().current_scene.add_score(score)
@@ -347,6 +349,6 @@ func _on_ability_visual_effect_timeout() -> void:
 		after_image.scale = $sprite.scale
 		after_image.flip_h = $sprite.flip_h
 		after_image.expiry_time = 0.2
-		after_image.self_modulate = Color(1,0.6,0.6,0.4)
+		after_image.self_modulate = Color(1,0.6,0.6,0.2)
 		after_image.z_index = -1
 		get_tree().current_scene.call_deferred("add_child", after_image)
