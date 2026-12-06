@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dfmy7pohhy4bo"]
 
 [ext_resource type="Texture2D" uid="uid://h4wll0us0sdg" path="res://assets/sprites/particles/cross.png" id="1_q7m0m"]
-[ext_resource type="Script" uid="uid://c76dg8op6evqn" path="res://particles/cross_area_particle.gd" id="2_kl8ef"]
 
 [sub_resource type="Curve" id="Curve_vfaiq"]
 _data = [Vector2(0.02536998, 0.99767447), 0.0, 0.0, 0, 0, Vector2(0.9978859, 0), 0.0, 0.0, 0, 0]
@@ -37,4 +36,3 @@ amount = 4
 texture = ExtResource("1_q7m0m")
 lifetime = 0.6
 process_material = SubResource("ParticleProcessMaterial_28h7f")
-script = ExtResource("2_kl8ef")

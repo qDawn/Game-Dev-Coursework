@@ -86,7 +86,7 @@ func _spawn_blast() -> void:
 func spawn_explosion() -> void:
 	if Options.particle_toggled("Explosion"):
 		var p : GPUParticles2D = EXPLOSION_PARTICLE.instantiate()
-		p.amount = blast_radius / 3
+		p.amount = int(blast_radius / 3)
 		p.global_position = global_position
 		p.restart()
 		get_tree().current_scene.add_child(p)

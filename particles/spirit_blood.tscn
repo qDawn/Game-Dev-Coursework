@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dwsujgm16b4nw"]
 
 [ext_resource type="Texture2D" uid="uid://crlxsrafem6n4" path="res://assets/sprites/projectiles/bullet.png" id="1_u7saj"]
-[ext_resource type="Script" uid="uid://cxylcnhdhhfuv" path="res://particles/blood_particle.gd" id="2_o5mr8"]
 
 [sub_resource type="Curve" id="Curve_fsy03"]
 _data = [Vector2(0.02536998, 0.99767447), 0.0, 0.0, 0, 0, Vector2(0.9978859, 0), 0.0, 0.0, 0, 0]
@@ -39,4 +38,3 @@ one_shot = true
 explosiveness = 1.0
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_bhw13")
-script = ExtResource("2_o5mr8")

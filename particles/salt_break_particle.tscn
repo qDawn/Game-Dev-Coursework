@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://cvqrqrhonq8er"]
 
-[ext_resource type="Script" uid="uid://dobb42kyhilr3" path="res://particles/explosion_particle.gd" id="1_70r2a"]
-
 [sub_resource type="Curve" id="Curve_o74pb"]
 _data = [Vector2(0.012315273, 0.8444444), 0.0, 0.0, 0, 0, Vector2(1, 0.4076087), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -39,4 +37,3 @@ lifetime = 0.75
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_3gpv2")
-script = ExtResource("1_70r2a")
