@@ -1,6 +1,6 @@
 extends Area2D
 
-var smite_damage : int = 15
+var damage : int = 10
 var attack_group : String
 
 func _ready() -> void:
@@ -12,7 +12,7 @@ func _process(_delta: float) -> void:
 func _on_timer_timeout() -> void:
 	for body in get_overlapping_bodies():
 		if body.is_in_group(attack_group):
-			body.emit_signal('take_damage', smite_damage)
+			body.emit_signal('take_damage', damage)
 			
 	var player: AudioStreamPlayer = AudioStreamPlayer.new()
 	player.stream = load("res://assets/sounds/sfx/smite_explosion.ogg")

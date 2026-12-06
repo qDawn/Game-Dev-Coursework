@@ -58,3 +58,4 @@ func revive():
 	#make the sprite visible again
 	$sprite.self_modulate = Color(1,1,1,1)
 	$corpse_timer.hide()
+	
