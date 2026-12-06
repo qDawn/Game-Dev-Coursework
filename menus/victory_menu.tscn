@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://44ikiur3o3dn"]
 
 [ext_resource type="Script" uid="uid://bnvdidcxiqhlk" path="res://menus/victory_menu.gd" id="1_gxy38"]
+[ext_resource type="Texture2D" uid="uid://e5omqnvi0a3e" path="res://assets/sprites/ui/victory_screen.png" id="2_1cph0"]
 
 [node name="victory_menu" type="Node2D" unique_id=227113953]
 script = ExtResource("1_gxy38")
 
 [node name="bg" type="Sprite2D" parent="." unique_id=916605854]
+texture = ExtResource("2_1cph0")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1102101322]
 
