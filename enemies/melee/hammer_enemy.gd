@@ -53,7 +53,6 @@ func aim(direction: Vector2):
 func _on_possession() -> void:
 	super()
 	stun_duration *= 1.5
-	$weapon_collision/slam_area/CollisionShape2D.shape.radius *= 1.5
 
 func _slam_down() -> void:
 	if state == "dead":
