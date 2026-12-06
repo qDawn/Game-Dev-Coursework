@@ -10,7 +10,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Devout follower",
 									'weapon_desc': "Salt shaker- fires a single shot from medium range.",
 									'ability_desc': "Increases firing speed, movement speed and grants death immunity for a period.",
-									'desc': "'Stop calling me a newbie!' says the Devout follower who only joined the faith a couple of days ago. 'See? Using salt to splash spirits totally works!'\n'...What do you mean I got scammed?'"},
+									'desc': "'Stop calling me a newbie!', says the Follower who joined the faith a couple of days ago. 'See? The salt that peddler sold me totally works!'\n'...What do you mean I got scammed?'"},
 									
 									{"resource": "res://enemies/ranged/shooters/spread_shooter.tscn", 
 									"endless_appearance": 1, 
@@ -18,7 +18,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Candle carrier",
 									'weapon_desc': "Candle- fires a spread of shots.",
 									'ability_desc': "Every third shot, the fires split into more fire!",
-									'desc': "Those candles, how do they never go out? Just what could they be made of?\nCandle carrier says'That's a trade secret. But if you really wanna know, ask the holy water peddler.'",},
+									'desc': "Those candles, how do they never go out? Just what could they be made of?\nCandle carrier says 'That's a trade secret. But if you really wanna know, ask the holy water peddler.'",},
 
 									{"resource": "res://enemies/ranged/shooters/sniper_shooter.tscn", 
 									"endless_appearance": 3, 
@@ -26,7 +26,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Priest",
 									'weapon_desc': "Silver cross- fires a single powerful shot from long range",
 									'ability_desc': "Increased piercing and homing bullets.",
-									'desc':'NOT DONE YET',},
+									'desc':'They run a youth group for young followers every Thursday, often spending money from their own income to treat them. They hope that those followers will one day follow in his footsteps.',},
 									
 									{"resource": "res://enemies/special/suicide_bomber.tscn", 
 									"endless_appearance": 3, 
@@ -34,7 +34,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title':'The flaming one',
 									'weapon_desc': "None- gets close before exploding.",
 									'ability_desc': "Holy flames- cannot be possessed.",
-									'desc': "'Despite how it looks', they say,'being blessed with holy fire isn't actually too bad, you know?'.\n'People are usually so scared of getting burned that I never have to queue for anything!'\n'Though, it is kinda cold sometimes...'",
+									'desc': "'Despite how it looks', they say,'being blessed with holy fire isn't actually too bad, you know?'.\n'People are usually so scared of getting burned that I never have to queue for anything because they keep so far away!'\n'Though, it is kinda cold sometimes...'",
 									'spawn_repeat': true},
 
 									{"resource": "res://enemies/melee/jump_melee.tscn", 
@@ -51,7 +51,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Monk",
 									'weapon_desc': "Mala beads- fires a burst of shots from a medium range.",
 									'ability_desc': "Increases burst count, and attack speed. Can stack up to 3 times. Passive: Every attack has a 10% chance to activate the ability.",
-									'desc': "NOT DONE YET",},
+									'desc': "He's usually sitting on a mat meditating. He doesn't actually care for the prophecy of the 'evil spirit'. He's just helping to get out of meditation.",},
 									
 									{"resource": "res://enemies/ranged/shooters/smite_shooter.tscn", 
 									"endless_appearance": 7, 
@@ -72,10 +72,10 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									{"resource": "res://enemies/melee/katana_enemy.tscn", 
 									"endless_appearance": 9, 
 									"first_appearance": 12,
-									'title': "Kim Woo-Chi- The bamboo-hatted",
+									'title': "Woo-Chi- The bamboo-hatted",
 									'weapon_desc': "3-Tiger sword- a fast melee weapon.",
 									'ability_desc': "Enhances the next attack to deal double damage. On kill: instantly refreshes ability.",
-									'desc': "NOT DONE YET",},
+									'desc': "",},
 									
 									{"resource": "res://enemies/ranged/aoe_dot_shooter.tscn", 
 									"endless_appearance": 9, 

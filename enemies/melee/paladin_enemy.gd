@@ -41,7 +41,6 @@ func _process(delta: float) -> void:
 	if not $ability_active.is_stopped() and effects:
 		effects.clear()
 
-
 func _on_ability() -> bool:
 	if not super(): return false
 	attack_cooldown = ability_attack_cooldown
