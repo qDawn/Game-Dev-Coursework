@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 func _on_ability() -> bool:
 	if not super(): return false
 	winding_up = true
-	weapon_directed_right = true if $weapon.rotation < PI/2 else false
+	weapon_directed_right = true if -PI/2 < $weapon.rotation and $weapon.rotation < PI/2 else false
 	var warning: Node2D = %slam_area/warning
 	warning.scale = Vector2.ZERO
 	warning.modulate.a = 0.0
