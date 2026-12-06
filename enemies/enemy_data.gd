@@ -75,7 +75,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Woo-Chi- The bamboo-hatted",
 									'weapon_desc': "3-Tiger sword- a fast melee weapon.",
 									'ability_desc': "Enhances the next attack to deal double damage. On kill: instantly refreshes ability.",
-									'desc': "",},
+									'desc': "It is said that no one has ever peeked under his hat and lived to tell the tale.\n'Some things are just better left alone.', He says.",},
 									
 									{"resource": "res://enemies/ranged/aoe_dot_shooter.tscn", 
 									"endless_appearance": 9, 
@@ -104,10 +104,10 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									{"resource": "res://enemies/ranged/shooters/reflection_shooter.tscn", 
 									"endless_appearance": 13, 
 									"first_appearance": 17,
-									'title': "T̶h̶e̶ s̶t̶r̶o̶n̶g̶e̶s̶t̶ -We did not write this",
+									'title': "T̶h̶e̶ s̶t̶r̶o̶n̶g̶e̶s̶t̶",
 									'weapon_desc': "Holy sorcery- fire projectiles from a long range.",
 									'ability_desc': "Reflects and buffs opponent's projectiles for a period.",
-									'desc': "NOT DONE YET",},
+									'desc': "'It's not easy being the strongest, you know?', he says, arrogant as ever. 'People just couldn't keep up with me ever since I was born~'.\nHe gets on the nerves of almost everyone in the holy church.",},
 									
 									{"resource": "res://enemies/melee/paladin_enemy.tscn", 
 									"endless_appearance": 15, 
@@ -115,7 +115,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Knight",
 									'weapon_desc': "Spear- a long-ranged melee weapon.",
 									'ability_desc': "Gives itself a barrier and switches to a heavier blade.",
-									'desc': "NOT DONE YET",},
+									'desc': "Despite his menacing appearance, underneath his mask lies a kind soul.\nHe often collaborates with local Priests to buy young followers gifts during Chistmas.",},
 									
 									{"resource": "res://enemies/melee/hammer_enemy.tscn", 
 									"endless_appearance": 15, 
