@@ -25,6 +25,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	if current_health <= 0: return
+	
 	#movement logic
 	if not possession_target: 
 		velocity = get_player_direction()*speed*delta
@@ -56,15 +58,19 @@ func _physics_process(delta: float) -> void:
 func _on_take_damage(_damage: int, pos : Vector2 = global_position) -> void:
 	if not $invincible_timer.is_stopped(): return
 	current_health -= 1
-	if current_health <= 0:
-		$"..".emit_signal("gameover")
-		return
-	_on_start_invincibility(1)
+	
 	#send a signal to the HUD
 	$'../cam/ui'.emit_signal("health_changed")
 	spawn_blood_particle(pos, "Blood")
 	$damage_sfx.play()
 	$'../cam/ui'.flash_vignette(Color.RED)
+	
+	if current_health <= 0:
+		$"..".emit_signal("gameover")
+		queue_free()
+		return
+		
+	_on_start_invincibility(1)
 	if current_health == 1: $low_health_sfx.play()
 
 func _on_attack(direction: Vector2) -> bool:

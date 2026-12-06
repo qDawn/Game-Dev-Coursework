@@ -6,10 +6,10 @@ const ARENA_TOP: int = -850
 const ARENA_RIGHT: int = 880
 const ARENA_BOTTOM: int = 850
 
-@onready var _player: Node2D = $"../Player"
 
 func _process(_delta: float) -> void:
-	global_position = _player.global_position
+	if get_tree().current_scene.has_node("Player"):
+		global_position = %Player.global_position
 
 
 func _ready() -> void:

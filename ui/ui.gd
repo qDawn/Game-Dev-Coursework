@@ -26,6 +26,8 @@ func _ready() -> void:
 	emit_signal("score_changed")
 
 func _process(_delta: float) -> void:
+	if not get_tree().current_scene.has_node("Player"): return
+	
 	#possession health ui
 	if %Player.possession_target:
 		$possession_health_bar.visible = true

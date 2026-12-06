@@ -9,10 +9,10 @@ var player : Player
 func _ready() -> void:
 	$MenuButtons.visible = false
 	$ColorRect.visible = false
+	player = %Player
 
 func _process(_delta: float) -> void:
-	if player == null:
-		player = get_parent().get_node("Player")
+	if not get_tree().current_scene.has_node("Player"): return
 		
 	if Input.is_action_just_pressed("pause") and !paused:
 		get_tree().paused = true
