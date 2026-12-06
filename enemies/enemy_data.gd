@@ -1,7 +1,7 @@
 extends Resource
 
-const bosses: Array[Dictionary] = [{"resource": "res://enemies/bosses/summoner_boss.tscn", "first_appearance": 7}, 
-									{"resource": "res://enemies/bosses/hero_party.tscn", "first_appearance": 14}, 
+const bosses: Array[Dictionary] = [#{"resource": "res://enemies/bosses/summoner_boss.tscn", "first_appearance": 7}, 
+									#{"resource": "res://enemies/bosses/hero_party.tscn", "first_appearance": 14}, 
 									{"resource": "res://enemies/bosses/grand_priest.tscn", "first_appearance": 22}]
 
 const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/basic_shooter.tscn", 
@@ -26,7 +26,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Priest",
 									'weapon_desc': "Silver cross- fires a single powerful shot from long range",
 									'ability_desc': "Increased piercing and homing bullets.",
-									'desc':'They run a youth group for young followers every Thursday,\noften spending money from their own income to treat them.\nThey hope that those followers will one day follow in his footsteps.',},
+									'desc':'They run a youth group for young followers every Thursday,\noften spending money from their own income to treat them.\nThey hope that those followers will one day follow in their footsteps.',},
 									
 									{"resource": "res://enemies/special/suicide_bomber.tscn", 
 									"endless_appearance": 3, 
