@@ -42,6 +42,9 @@ self_modulate = Color(1, 1, 1, 0)
 position = Vector2(1.5, 15.5)
 shape = SubResource("RectangleShape2D_un6ck")
 
+[node name="ability_visual_effect" parent="." index="9" unique_id=2075088623]
+wait_time = 0.1
+
 [node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]
 position = Vector2(27, 0)
 texture = ExtResource("4_un6ck")
@@ -49,6 +52,8 @@ texture = ExtResource("4_un6ck")
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(12, -19)
 
-[node name="ability_sfx" parent="." index="20" unique_id=377031304]
+[node name="ability_sfx" parent="." index="21" unique_id=377031304]
 stream = SubResource("AudioStreamOggVorbis_qknl2")
 volume_db = 0.0
+
+[connection signal="timeout" from="ability_active" to="." method="_on_ability_active_timeout"]

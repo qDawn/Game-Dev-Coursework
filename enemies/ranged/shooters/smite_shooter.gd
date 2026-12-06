@@ -61,6 +61,7 @@ func _on_ability() -> bool:
 func _on_ability_active_timeout() -> void:
 	super()
 	$ability_sfx.stop()
+	$ability_sfx.emit_signal("finished")
 
 func spawn_smite() -> void:
 	var smite: Area2D = SMITE_AREA.instantiate()

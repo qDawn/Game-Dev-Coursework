@@ -14,11 +14,5 @@ func _on_timer_timeout() -> void:
 	for body in get_overlapping_bodies():
 		if body.is_in_group(attack_group):
 			body.emit_signal('take_damage', damage)
-			
-	var player: AudioStreamPlayer = AudioStreamPlayer.new()
-	player.stream = load("res://assets/sounds/sfx/smite_explosion.ogg")
-	player.finished.connect(player.queue_free)
-	get_tree().current_scene.add_child(player)
-	player.play()
 
 	queue_free()
