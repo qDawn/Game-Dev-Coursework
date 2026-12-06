@@ -49,6 +49,9 @@ func difficulty_to_index(difficulty : float) -> int:
 	return -1
 
 func _on_settings_button_pressed() -> void:
+	get_tree().paused = true
+	get_tree().change_scene_to_file("res://menus/option_menus/option_menu.tscn")
+	
 	pass # Replace with function body.
 
 func _on_story_button_pressed() -> void:
