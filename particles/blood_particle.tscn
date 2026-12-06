@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dhb54tnq2tis2"]
 
 [ext_resource type="Texture2D" uid="uid://cipusepb6vygj" path="res://assets/sprites/particles/blood.png" id="2_ag6qe"]
-[ext_resource type="Script" uid="uid://cxylcnhdhhfuv" path="res://particles/blood_particle.gd" id="2_gqa7s"]
 
 [sub_resource type="Curve" id="Curve_ag6qe"]
 _data = [Vector2(0.02536998, 0.99767447), 0.0, 0.0, 0, 0, Vector2(0.9978859, 0), 0.0, 0.0, 0, 0]
@@ -41,4 +40,3 @@ lifetime = 0.6
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_g75og")
-script = ExtResource("2_gqa7s")

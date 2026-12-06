@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://dns6xfl7l5dqm"]
 
-[ext_resource type="Script" uid="uid://c42gf128m2hre" path="res://particles/dirt_particle.gd" id="1_0juw2"]
-
 [sub_resource type="Curve" id="Curve_ag6qe"]
 _data = [Vector2(0.012315273, 0.8444444), 0.0, 0.0, 0, 0, Vector2(1, 0.4076087), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -38,4 +36,3 @@ lifetime = 0.6
 one_shot = true
 explosiveness = 0.95
 process_material = SubResource("ParticleProcessMaterial_qiun7")
-script = ExtResource("1_0juw2")

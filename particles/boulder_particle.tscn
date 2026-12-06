@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://d2wo2xlg3t1cv"]
 
-[ext_resource type="Script" uid="uid://c42gf128m2hre" path="res://particles/dirt_particle.gd" id="1_oljwd"]
-
 [sub_resource type="Curve" id="Curve_4jyf7"]
 _data = [Vector2(0, 0.70175433), 0.0, 0.0, 0, 0, Vector2(1, 0.28771925), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -35,4 +33,3 @@ alpha_curve = SubResource("CurveTexture_a48np")
 amount = 6
 lifetime = 0.6
 process_material = SubResource("ParticleProcessMaterial_yrg2u")
-script = ExtResource("1_oljwd")
