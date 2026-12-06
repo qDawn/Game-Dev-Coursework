@@ -1,7 +1,76 @@
 [gd_scene format=3 uid="uid://44ikiur3o3dn"]
 
+[ext_resource type="Script" uid="uid://bnvdidcxiqhlk" path="res://menus/victory_menu.gd" id="1_gxy38"]
+
 [node name="victory_menu" type="Node2D" unique_id=227113953]
+script = ExtResource("1_gxy38")
 
 [node name="bg" type="Sprite2D" parent="." unique_id=916605854]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1102101322]
+
+[node name="Panel" type="Panel" parent="." unique_id=1233940492]
+offset_left = -576.0
+offset_top = -192.0
+offset_right = -192.0
+offset_bottom = 224.0
+
+[node name="score_label" type="Label" parent="Panel" unique_id=1628175134]
+layout_mode = 0
+offset_right = 384.0
+offset_bottom = 64.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Final Score:"
+vertical_alignment = 1
+
+[node name="kills_label" type="Label" parent="Panel" unique_id=1201619607]
+layout_mode = 0
+offset_top = 64.0
+offset_right = 384.0
+offset_bottom = 128.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Enemies defeated:"
+vertical_alignment = 1
+
+[node name="time_label" type="Label" parent="Panel" unique_id=2041985614]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 384.0
+offset_bottom = 192.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Time taken:"
+vertical_alignment = 1
+
+[node name="next_level_button" type="Button" parent="." unique_id=931278823]
+offset_left = -128.0
+offset_top = 256.0
+offset_right = 128.0
+offset_bottom = 320.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Next level"
+
+[node name="menu_button" type="Button" parent="." unique_id=2066978173]
+offset_left = 384.0
+offset_top = 256.0
+offset_right = 574.0
+offset_bottom = 320.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Main Menu"
+
+[node name="restart_button" type="Button" parent="." unique_id=2052352517]
+offset_left = -576.0
+offset_top = 256.0
+offset_right = -384.0
+offset_bottom = 320.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Try Again"
+
+[connection signal="pressed" from="next_level_button" to="." method="_on_next_level_button_pressed"]
+[connection signal="pressed" from="menu_button" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="restart_button" to="." method="_on_restart_button_pressed"]

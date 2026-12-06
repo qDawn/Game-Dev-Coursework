@@ -9,6 +9,7 @@ func _ready() -> void:
 	$Panel/score_label.text = \"Final score: %s\" % PlayerInfo.last_score
 	$Panel/kills_label.text = \"Enemies defeated: %s\" % PlayerInfo.last_kills
 	$Panel/time_label.text = \"Time taken: %s\" % PlayerInfo.last_time_taken
+	$RestartButton.text = \"Try level %s again\" % PlayerInfo.last_level
 
 func _on_restart_button_pressed() -> void:
 	get_tree().change_scene_to_file(\"res://game.tscn\")
@@ -30,9 +31,9 @@ texture = ExtResource("1_y3rvq")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1387980380]
 
 [node name="RestartButton" type="Button" parent="." unique_id=1436806097]
-offset_left = -128.0
+offset_left = -192.0
 offset_top = 256.0
-offset_right = 128.0
+offset_right = 192.0
 offset_bottom = 320.0
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
