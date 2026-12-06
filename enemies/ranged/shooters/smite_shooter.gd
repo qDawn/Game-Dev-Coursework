@@ -32,7 +32,7 @@ func _process(delta : float) -> void:
 	super(delta)
 	if state == 'alive' and target:
 		var distance: float = global_position.distance_to(target.global_position)
-		if distance <= smite_range and $ability_cooldown.is_stopped():
+		if target and distance <= smite_range and $ability_cooldown.is_stopped():
 			_on_ability()
 
 func _on_possession() -> void:
