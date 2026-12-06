@@ -71,6 +71,9 @@ one_shot = true
 wait_time = 5.0
 one_shot = true
 
+[node name="ability_visual_effect" type="Timer" parent="." unique_id=2075088623]
+wait_time = 0.1
+
 [node name="ability_active" type="Timer" parent="." unique_id=853278684]
 wait_time = 0.1
 one_shot = true
@@ -125,6 +128,7 @@ volume_db = -5.0
 local_coords = true
 
 [connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]
+[connection signal="timeout" from="ability_visual_effect" to="." method="_on_ability_visual_effect_timeout"]
 [connection signal="timeout" from="ability_active" to="." method="_on_ability_active_timeout"]
 [connection signal="timeout" from="possession_window" to="." method="_on_possession_window_timeout"]
 [connection signal="timeout" from="decay_timer" to="." method="_on_decay_timer_timeout"]

@@ -209,10 +209,10 @@ func spawn_blood_particle(pos : Vector2, type: String) -> void:
 func _on_ability_visual_effect_timeout() -> void:
 	if not $ability_active.is_stopped():
 		var after_image: VisualEffect = load("res://ui/visual_effect.tscn").instantiate()
-		after_image.global_position = global_position
+		after_image.global_position = $sprite.global_position
 		after_image.texture = $sprite.texture
 		after_image.scale = $sprite.scale
-		after_image.expiry_time = 0.2
+		after_image.expiry_time = 0.1
 		after_image.self_modulate = Color(0.8,0.8,0.8,0.2)
 		after_image.z_index = -1
 		get_tree().current_scene.call_deferred("add_child", after_image)

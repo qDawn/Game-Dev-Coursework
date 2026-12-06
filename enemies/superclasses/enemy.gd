@@ -128,12 +128,9 @@ func _on_ability() -> bool:
 					player.volume_db = original_volume - 5
 					$ability_sfx.finished.connect(func(): player.volume_db = original_volume)
 		$ability_active.start(ability_duration)
+		$ability_visual_effect.start()
 		return true
 	return false
-
-
-
-
 
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	current_health -= d
@@ -166,6 +163,7 @@ func _on_heal(h: float) -> void:
 
 func _on_ability_active_timeout() -> void:
 	$ability_cooldown.start(ability_cooldown)
+	$ability_visual_effect.stop()
 
 func _on_ability_cooldown_timeout() -> void:
 	pass
@@ -244,9 +242,6 @@ func aim(direction: Vector2):
 			$weapon.scale.y = 1
 			$sprite.flip_h = true
 		$weapon.rotation = direction.angle()
-		
-		
-		
 		
 func _on_hesitation_timer_timeout() -> void:
 	$exclamation.visible = false
@@ -343,3 +338,15 @@ func _on_defeat() -> void:
 		#send signal to player that the possessed vessel has died.	
 		get_tree().get_first_node_in_group('player').emit_signal('break_possession')
 		queue_free()
+
+func _on_ability_visual_effect_timeout() -> void:
+	if not $ability_active.is_stopped():
+		var after_image: VisualEffect = load("res://ui/visual_effect.tscn").instantiate()
+		after_image.global_position = $sprite.global_position
+		after_image.texture = $sprite.texture
+		after_image.scale = $sprite.scale
+		after_image.flip_h = $sprite.flip_h
+		after_image.expiry_time = 0.2
+		after_image.self_modulate = Color(1,0.6,0.6,0.4)
+		after_image.z_index = -1
+		get_tree().current_scene.call_deferred("add_child", after_image)
