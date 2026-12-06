@@ -1,5 +1,6 @@
 extends Area2D
 
+const EXPLOSION_PARTICLE = preload("uid://r8tbki02yhy")
 ## Pixels per second along the ground. Height is faked by scaling the sprite.
 var speed: float = 320
 var direction: Vector2 = Vector2.RIGHT
@@ -10,7 +11,7 @@ var blast_radius: float = 70
 ## 0 explodes on impact. Above 0, the bomb lands and waits, then explodes.
 var fuse_time: float = 0.0
 var attacking_group: String = "ally"
-
+var exploded : bool = false
 var sound: bool = false
 
 func _ready() -> void:
@@ -52,9 +53,10 @@ func _circle_points(radius: float) -> PackedVector2Array:
 	return points
 
 func _on_fuse_timer_timeout() -> void:
+	if exploded: return
 	for body in $blast_radius.get_overlapping_bodies():
-		if body.is_in_group(attacking_group): body.emit_signal("take_damage", damage)
-	
+		if body.is_in_group(attacking_group): 
+			body.emit_signal("take_damage", damage)
 	if not sound:
 		var player: AudioStreamPlayer = AudioStreamPlayer.new()
 		player.stream = load("res://assets/sounds/sfx/bomb_explosion.ogg")
@@ -63,7 +65,8 @@ func _on_fuse_timer_timeout() -> void:
 		player.play()
 		_spawn_blast()
 		sound = true
-		
+	spawn_explosion()
+	exploded = true
 
 func _spawn_blast() -> void:
 	#hide bomb
@@ -79,3 +82,11 @@ func _spawn_blast() -> void:
 	var tween_fade := flash.create_tween()
 	tween_fade.tween_property(flash, "modulate:a", 0.0, 0.25)
 	tween_fade.tween_callback(queue_free)
+
+func spawn_explosion() -> void:
+	if Options.particle_toggled("Explosion"):
+		var p : GPUParticles2D = EXPLOSION_PARTICLE.instantiate()
+		p.amount = blast_radius / 3
+		p.global_position = global_position
+		p.restart()
+		get_tree().current_scene.add_child(p)

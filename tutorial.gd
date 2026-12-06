@@ -169,6 +169,5 @@ func activate_spawners() -> void:
 		spawner.emit_signal("spawn")
 
 func skip_hint() -> void:
-	print('a')
 	if current_hint.get("continuous"):
 		progression = 100

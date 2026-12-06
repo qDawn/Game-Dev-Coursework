@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://v5b8flsrkmcd"]
+
+[ext_resource type="Script" uid="uid://c76dg8op6evqn" path="res://particles/cross_area_particle.gd" id="1_034hg"]
+[ext_resource type="Texture2D" uid="uid://cle4i88auy75i" path="res://assets/sprites/projectiles/fire.png" id="1_l08vr"]
+
+[sub_resource type="Curve" id="Curve_l08vr"]
+_data = [Vector2(0.006329119, 0.50175434), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_atn6p"]
+curve = SubResource("Curve_l08vr")
+
+[sub_resource type="Curve" id="Curve_5fdom"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.97290635, 0.7907609), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8btcd"]
+curve = SubResource("Curve_5fdom")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_knjv4"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 15.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.25
+scale_max = 0.39999998
+scale_curve = SubResource("CurveTexture_8btcd")
+alpha_curve = SubResource("CurveTexture_atn6p")
+
+[node name="FireParticle" type="GPUParticles2D" unique_id=508475414]
+amount = 6
+texture = ExtResource("1_l08vr")
+lifetime = 0.6
+process_material = SubResource("ParticleProcessMaterial_knjv4")
+script = ExtResource("1_034hg")

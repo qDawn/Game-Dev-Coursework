@@ -61,8 +61,6 @@ func _on_take_damage(_damage: int, pos : Vector2 = global_position) -> void:
 	_on_start_invincibility(1)
 	#send a signal to the HUD
 	$'../cam/ui'.emit_signal("health_changed")
-	print(pos)
-	print(global_position)
 	spawn_blood_particle(pos, "Blood")
 	$damage_sfx.play()
 	$'../cam/ui'.flash_vignette(Color.RED)

@@ -26,12 +26,14 @@ initial_velocity_max = 110.64
 gravity = Vector3(0, 0, 0)
 radial_accel_min = -34.710003
 radial_accel_max = 50.619995
+damping_min = 2.5
+damping_max = 7.5000005
 scale_min = 0.59999996
 scale_max = 0.79999995
 scale_curve = SubResource("CurveTexture_wug2q")
 alpha_curve = SubResource("CurveTexture_a3iqw")
 
-[node name="DamageParticle" type="GPUParticles2D" unique_id=508475414]
+[node name="BloodParticle" type="GPUParticles2D" unique_id=508475414]
 emitting = false
 amount = 12
 texture = ExtResource("2_ag6qe")
