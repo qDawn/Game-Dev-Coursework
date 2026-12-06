@@ -13,6 +13,11 @@ const WAVE_BONUS_POINT_PER_WAVE: int = 50
 func _ready() -> void:
 	connect("gameover",_on_gameover)
 	
+func _process(delta: float) -> void:
+	print($bgm.volume_db)
+	pass
+	
+	
 func _on_gameover() -> void:
 	PlayerInfo.last_score = score
 	PlayerInfo.add_high_score(score)

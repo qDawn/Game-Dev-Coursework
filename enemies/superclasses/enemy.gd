@@ -203,6 +203,9 @@ func _on_possession() -> void:
 	$corpse_timer.hide()
 	
 func _on_cancel_possession() -> void:
+	if $ability_sfx.playing:
+		$ability_sfx.stop()
+		$ability_sfx.emit_signal("finished")
 	queue_free()
 
 func _on_decay_timer_timeout() -> void:
@@ -303,7 +306,11 @@ func difficulty_scale() -> void:
 	score = round(difficulty * score)
 
 func _on_defeat() -> void:
-	$ability_sfx.stop()
+	if not $ability_active.is_stopped():
+		_on_ability_active_timeout()
+	if $ability_sfx.playing:
+		$ability_sfx.stop()
+		$ability_sfx.emit_signal("finished")
 	
 	if not possessable: queue_free()
 	elif state == 'alive':
