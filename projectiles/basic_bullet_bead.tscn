@@ -2,11 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://mq4hucp4nyfe" path="res://projectiles/basic_bullet.tscn" id="1_5kd1r"]
 [ext_resource type="Texture2D" uid="uid://bxi0upmqjeupk" path="res://assets/sprites/projectiles/bead.png" id="2_ahisf"]
+[ext_resource type="PackedScene" uid="uid://5vqo2vrecmka" path="res://particles/bullet_break_particle/bead_bullet_break_particle.tscn" id="2_lbtab"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lbtab"]
 radius = 7.071068
 
 [node name="basic_bullet_bead" unique_id=2096292205 instance=ExtResource("1_5kd1r")]
+break_particle = ExtResource("2_lbtab")
 
 [node name="sprite" parent="." index="0" unique_id=1491523117]
 texture = ExtResource("2_ahisf")

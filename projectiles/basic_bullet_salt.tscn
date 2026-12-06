@@ -2,13 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://mq4hucp4nyfe" path="res://projectiles/basic_bullet.tscn" id="1_ksvp1"]
 [ext_resource type="Texture2D" uid="uid://dg017drtjueee" path="res://assets/sprites/projectiles/salt.png" id="2_k7hbd"]
-[ext_resource type="Script" uid="uid://doioe8uumogc5" path="res://projectiles/basic_bullet_salt.gd" id="2_qfjpi"]
+[ext_resource type="PackedScene" uid="uid://cvqrqrhonq8er" path="res://particles/bullet_break_particle/salt_bullet_break_particle.tscn" id="2_qfjpi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_efqmw"]
 size = Vector2(16, 16)
 
 [node name="basic_bullet_salt" unique_id=2096292205 instance=ExtResource("1_ksvp1")]
-script = ExtResource("2_qfjpi")
+break_particle = ExtResource("2_qfjpi")
 
 [node name="sprite" parent="." index="0" unique_id=1491523117]
 texture = ExtResource("2_k7hbd")

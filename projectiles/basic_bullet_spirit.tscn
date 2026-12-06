@@ -2,11 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://mq4hucp4nyfe" path="res://projectiles/basic_bullet.tscn" id="1_vxfgg"]
 [ext_resource type="Texture2D" uid="uid://cma1sats43rt3" path="res://assets/sprites/projectiles/spirit.png" id="2_4n7jf"]
+[ext_resource type="PackedScene" uid="uid://bhnguqdj72g4b" path="res://particles/bullet_break_particle/spirit_bullet_break_particle.tscn" id="2_rewwm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rewwm"]
 radius = 8.0
 
 [node name="basic_bullet_spirit" unique_id=2096292205 instance=ExtResource("1_vxfgg")]
+break_particle = ExtResource("2_rewwm")
 
 [node name="sprite" parent="." index="0" unique_id=1491523117]
 texture = ExtResource("2_4n7jf")

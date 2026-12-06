@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://mq4hucp4nyfe" path="res://projectiles/basic_bullet.tscn" id="1_qpkru"]
 [ext_resource type="Texture2D" uid="uid://bmj3qycv3sk88" path="res://assets/sprites/projectiles/purple_projectile.png" id="2_bjh66"]
+[ext_resource type="PackedScene" uid="uid://n56ly0wqiyds" path="res://particles/bullet_break_particle/reflector_bullet_break_particle.tscn" id="2_jebhc"]
 
 [node name="basic_bullet_reflector" unique_id=2096292205 instance=ExtResource("1_qpkru")]
+break_particle = ExtResource("2_jebhc")
 
 [node name="sprite" parent="." index="0" unique_id=1491523117]
 texture = ExtResource("2_bjh66")

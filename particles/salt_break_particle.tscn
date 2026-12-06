@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cvqrqrhonq8er"]
+[gd_scene format=3 uid="uid://bfuwypcwmadar"]
 
 [sub_resource type="Curve" id="Curve_o74pb"]
 _data = [Vector2(0.012315273, 0.8444444), 0.0, 0.0, 0, 0, Vector2(1, 0.4076087), 0.0, 0.0, 0, 0]

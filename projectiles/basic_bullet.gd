@@ -1,7 +1,7 @@
 extends Area2D
 
 class_name BasicBullet
-
+@export var break_particle : PackedScene
 var speed: float = 150
 var direction : Vector2
 var damage: float = 1
@@ -24,6 +24,7 @@ func _physics_process(delta: float) -> void:
 	global_position += speed * delta * direction
 	
 func _on_expiry_timer_timeout() -> void:
+	spawn_break_particle()
 	queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
@@ -41,3 +42,10 @@ func _on_body_entered(body: Node2D) -> void:
 
 func _on_add_effect(effect_name: String, duration: float) -> void:
 	effects[effect_name] = duration
+
+func spawn_break_particle() -> void:
+	if break_particle and Options.particle_toggled("Explosion"):
+		var p : GPUParticles2D = break_particle.instantiate()
+		p.global_position = global_position
+		p.restart()
+		get_tree().current_scene.add_child(p)
