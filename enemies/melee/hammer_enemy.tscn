@@ -15,7 +15,7 @@ size = Vector2(23, 67)
 radius = 156.46086
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3u6to"]
-size = Vector2(131, 58)
+size = Vector2(131, 65)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_epqcc"]
 random_pitch = 1.0594631
@@ -36,22 +36,19 @@ shape = SubResource("RectangleShape2D_equw2")
 [node name="ability_cooldown" parent="." index="6" unique_id=286294713]
 wait_time = 7.0
 
-[node name="weapon_collision" parent="." index="9" unique_id=1889839535]
-position = Vector2(74, 0)
-
-[node name="slam_area" type="Area2D" parent="weapon_collision" index="0" unique_id=262727202]
+[node name="slam_area" type="Area2D" parent="weapon_collision" parent_id_path=PackedInt32Array(1889839535) index="0" unique_id=262727202]
 unique_name_in_owner = true
-position = Vector2(-3, -5)
+position = Vector2(73, -1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="weapon_collision/slam_area" index="0" unique_id=1016690279]
 position = Vector2(3, 5)
 shape = SubResource("CircleShape2D_ncer4")
 
-[node name="melee_collision_area" parent="weapon_collision" index="1" unique_id=1046232765]
-position = Vector2(0, 0)
+[node name="melee_collision_area" parent="weapon_collision" parent_id_path=PackedInt32Array(1889839535) index="1" unique_id=1046232765]
+position = Vector2(73, -1)
 
 [node name="CollisionShape2D" parent="weapon_collision/melee_collision_area" index="0" unique_id=733389090]
-position = Vector2(0, 0)
+position = Vector2(1.1920929e-07, 3.5)
 shape = SubResource("RectangleShape2D_3u6to")
 
 [node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]

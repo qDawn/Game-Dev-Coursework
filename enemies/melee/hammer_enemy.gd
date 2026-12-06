@@ -11,7 +11,7 @@ func _ready() -> void:
 	# Keep whatever position was set on weapon/spr in the editor.
 	max_health = 50
 	current_health = 50
-	speed = 150
+	speed = 200
 	min_range = 80
 	attack_range = 150
 	damage = 9
@@ -48,11 +48,12 @@ func _on_attack(direction: Vector2) -> bool:
 
 func aim(direction: Vector2):
 	if winding_up: return
-	super.aim(direction)
+	super(direction)
 
 func _on_possession() -> void:
 	super()
 	stun_duration *= 1.5
+	$weapon_collision/slam_area/CollisionShape2D.shape.radius *= 1.5
 
 func _slam_down() -> void:
 	if state == "dead":
