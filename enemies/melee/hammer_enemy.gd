@@ -5,6 +5,7 @@ const DIRT_PARTICLE = preload("uid://dns6xfl7l5dqm")
 var stun_duration: float = 2
 var winding_up: bool = false
 var wind_up_time: float = 1.5
+var weapon_directed_right : bool = true
 func _ready() -> void:
 
 	super()
@@ -29,13 +30,14 @@ func _process(delta: float) -> void:
 func _on_ability() -> bool:
 	if not super(): return false
 	winding_up = true
+	weapon_directed_right = true if $weapon.rotation < PI/2 else false
 	var warning: Node2D = %slam_area/warning
 	warning.scale = Vector2.ZERO
 	warning.modulate.a = 0.0
 
 	# Raise the hammer while the stun circle grows to the slam radius.
 	var tween_windup := create_tween().set_parallel(true)
-	tween_windup.tween_property($weapon, "rotation_degrees", -90.0, wind_up_time)
+	tween_windup.tween_property($weapon, "rotation", lerp_angle($weapon.rotation, -PI/2, 1), wind_up_time)
 	tween_windup.tween_property(warning, "scale", Vector2.ONE, wind_up_time)
 	tween_windup.tween_property(warning, "modulate:a", 1.0, wind_up_time)
 	tween_windup.chain().tween_callback(_slam_down)
@@ -63,7 +65,8 @@ func _slam_down() -> void:
 
 	#slamming the hammer down
 	var tween_slam: Tween = create_tween()
-	tween_slam.tween_property($weapon, "rotation_degrees", 90.0, 0.14)
+	var angle : float = 0 if weapon_directed_right else PI
+	tween_slam.tween_property($weapon, "rotation", lerp_angle($weapon.rotation, angle, 1), 0.14)
 	tween_slam.tween_callback(_finish_slam)
 
 	#flash the circle, then let it fade
@@ -85,8 +88,7 @@ func _slam_down() -> void:
 	$ground_slam_sfx.play()
 
 func _finish_slam() -> void:
-	var particle_pos : Vector2 = %slam_area.global_position + Vector2(0, $weapon_collision/melee_collision_area/CollisionShape2D.shape.get_rect().size.y / 2)
-	spawn_particle(DIRT_PARTICLE, particle_pos , "Environment")
+	spawn_particle(DIRT_PARTICLE, $weapon/spr/origin.global_position, "Environment")
 	winding_up = false
 
 func _build_stun_circle() -> void:
