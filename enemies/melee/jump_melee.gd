@@ -52,17 +52,17 @@ func _on_ability() -> bool:
 
 func _on_ability_active_timeout() -> void:
 	super()
+	#reset visibility
+	$weapon.visible = true
+	set_collision_layer_value(1,true)
+	speed = base_speed
+	
 	if current_health <= 0: return
+	
 	spawn_particle(DIRT_PARTICLE, global_position + Vector2(0,$collision_shape.shape.get_rect().size.y / 1.8), "Environment")
 	$ground_slam.play()
-	speed = base_speed
 	for body: Node2D in $aoe.get_overlapping_bodies():
 		if body.is_in_group("ally") and is_in_group("enemy") or body.is_in_group("enemy") and is_in_group("ally"):
 			body.emit_signal("take_damage", damage + ability_damage_bonus)
 			if body.has_signal("take_effect"):
 				body.emit_signal("take_effect","stun",1)
-
-	#reset visibility
-	$weapon.visible = true
-	set_collision_layer_value(1,true)
-	
