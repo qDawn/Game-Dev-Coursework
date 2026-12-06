@@ -19,9 +19,14 @@ func _ready() -> void:
 	attack_cooldown = 1.5
 	#how fast its projectiles move
 	bullet_speed = 500
+	
+	ability_cooldown = 5
+	ability_duration = 1.5
+
 	#how much damage the projectiles do
 	damage = 3
 	default_bullet = load("res://projectiles/basic_bullet_paper_doll.tscn")
+	
 
 func _process(delta : float) -> void:
 	super(delta)
@@ -29,6 +34,10 @@ func _process(delta : float) -> void:
 		var distance: float = global_position.distance_to(target.global_position)
 		if distance <= smite_range and $ability_cooldown.is_stopped():
 			_on_ability()
+
+func _physics_process(delta: float) -> void:
+	if $ability_active.is_stopped():
+		super(delta)
 
 func _on_possession() -> void:
 	super()
@@ -41,13 +50,17 @@ func _on_attack(direction: Vector2) -> bool:
 
 func _on_ability() -> bool:
 	if not super(): return false
+	_on_take_effect("chanting",ability_duration)
 	spawn_smite()
-	_on_take_effect("stun", 1)
 
 	var tween_flash: Tween = create_tween()
 	tween_flash.tween_property($spell_circle,"self_modulate",Color(1,1,1,1),0.5)
 	tween_flash.tween_property($spell_circle,"self_modulate",Color(1,1,1,0),0.5)
 	return true
+
+func _on_ability_active_timeout() -> void:
+	super()
+	$ability_sfx.stop()
 
 func spawn_smite() -> void:
 	var smite: Area2D = SMITE_AREA.instantiate()
