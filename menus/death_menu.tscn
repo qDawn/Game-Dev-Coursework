@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://b7uwggitym7cy"]
 
+[ext_resource type="Texture2D" uid="uid://c3ceuvad7hy1e" path="res://assets/sprites/ui/death_screen.png" id="1_y3rvq"]
+
 [sub_resource type="GDScript" id="GDScript_p78jv"]
-script/source = "extends CanvasLayer
+script/source = "extends Node2D
 
 @onready var score_label: Label = $CenterContainer/VBoxContainer/ScoreLabel
 
 func _ready() -> void:
-	score_label.text = \"Final score: %s\" % PlayerInfo.last_score
+	$Panel/ScoreLabel.text = \"Final score: %s\" % PlayerInfo.last_score
 
 func _on_restart_button_pressed() -> void:
 	get_tree().change_scene_to_file(\"res://game.tscn\")
@@ -18,44 +20,47 @@ func _on_quit_button_pressed() -> void:
 	get_tree().quit()
 "
 
-[node name="DeathMenu" type="CanvasLayer" unique_id=1338676055]
+[node name="DeathMenu" type="Node2D" unique_id=1515452091]
 process_mode = 3
 script = SubResource("GDScript_p78jv")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1546354039]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.39409488, 0.094771646, 0.031047245, 1)
+[node name="bg" type="Sprite2D" parent="." unique_id=1538140406]
+texture = ExtResource("1_y3rvq")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=362467714]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1387980380]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1210678376]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=149754921]
-layout_mode = 2
-theme_override_font_sizes/font_size = 52
-text = "YOU DIED!
-"
-
-[node name="ScoreLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1372344419]
-layout_mode = 2
-
-[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1436806097]
-layout_mode = 2
+[node name="RestartButton" type="Button" parent="." unique_id=1436806097]
+offset_left = -128.0
+offset_top = 256.0
+offset_right = 128.0
+offset_bottom = 320.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
 text = "Try Again"
 
-[node name="MenuButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=871443638]
-layout_mode = 2
+[node name="MenuButton" type="Button" parent="." unique_id=871443638]
+offset_left = 384.0
+offset_top = 256.0
+offset_right = 574.0
+offset_bottom = 320.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
 text = "Main Menu"
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
+[node name="Panel" type="Panel" parent="." unique_id=1980990865]
+offset_left = -576.0
+offset_top = -192.0
+offset_right = -256.0
+offset_bottom = 224.0
+
+[node name="ScoreLabel" type="Label" parent="Panel" unique_id=1372344419]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 64.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Final Score:"
+vertical_alignment = 1
+
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]
