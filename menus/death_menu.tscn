@@ -6,7 +6,9 @@
 script/source = "extends Node2D
 
 func _ready() -> void:
-	$Panel/ScoreLabel.text = \"Final score: %s\" % PlayerInfo.last_score
+	$Panel/score_label.text = \"Final score: %s\" % PlayerInfo.last_score
+	$Panel/kills_label.text = \"Enemies defeated: %s\" % PlayerInfo.last_kills
+	$Panel/time_label.text = \"Time taken: %s\" % PlayerInfo.last_time_taken
 
 func _on_restart_button_pressed() -> void:
 	get_tree().change_scene_to_file(\"res://game.tscn\")
@@ -48,16 +50,36 @@ text = "Main Menu"
 [node name="Panel" type="Panel" parent="." unique_id=1980990865]
 offset_left = -576.0
 offset_top = -192.0
-offset_right = -256.0
+offset_right = -192.0
 offset_bottom = 224.0
 
-[node name="ScoreLabel" type="Label" parent="Panel" unique_id=1372344419]
+[node name="score_label" type="Label" parent="Panel" unique_id=1372344419]
 layout_mode = 0
-offset_right = 320.0
+offset_right = 384.0
 offset_bottom = 64.0
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
 text = "Final Score:"
+vertical_alignment = 1
+
+[node name="kills_label" type="Label" parent="Panel" unique_id=539493511]
+layout_mode = 0
+offset_top = 64.0
+offset_right = 384.0
+offset_bottom = 128.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Enemies defeated:"
+vertical_alignment = 1
+
+[node name="time_label" type="Label" parent="Panel" unique_id=773177568]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 384.0
+offset_bottom = 192.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Time taken:"
 vertical_alignment = 1
 
 [connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]

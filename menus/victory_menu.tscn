@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://44ikiur3o3dn"]
+
+[node name="victory_menu" type="Node2D" unique_id=227113953]
+
+[node name="bg" type="Sprite2D" parent="." unique_id=916605854]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1102101322]

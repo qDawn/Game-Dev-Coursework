@@ -4,7 +4,7 @@ signal gameover
 signal victory
 
 var score: int = 0
-var enemies_defeated: int = 0
+var kills: int = 0
 var time_taken: float = 0
 
 ## Scoring points
@@ -21,15 +21,17 @@ func _ready() -> void:
 func _on_gameover() -> void:
 	PlayerInfo.last_score = score
 	PlayerInfo.add_high_score(score)
+	PlayerInfo.last_kills = kills
+	PlayerInfo.last_time_taken = time_taken
 	
 	var bgm_tween: Tween = create_tween()
 	bgm_tween.tween_property($bgm,"pitch_scale",0.01,2)
 	bgm_tween.tween_callback(func(): get_tree().call_deferred("change_scene_to_file","res://menus/death_menu.tscn"))
 
 func _on_victory() -> void:
-	print(enemies_defeated)
-	print(time_taken)
-	print(score)
+	PlayerInfo.last_score = score
+	PlayerInfo.last_kills = kills
+	PlayerInfo.last_time_taken = time_taken
 	get_tree().change_scene_to_file("res://menus/main_menu.tscn")
 
 
@@ -39,7 +41,7 @@ func get_wave_points(wave_number: int) -> int:
 ## Method to add to the total score
 func add_score(qty: int) -> void:
 	score += qty
-	enemies_defeated += 1
+	kills += 1
 	%ui.emit_signal("score_changed")
 
 func _on_timer_timeout() -> void:
