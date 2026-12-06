@@ -53,6 +53,9 @@ one_shot = true
 [node name="ability_cooldown" type="Timer" parent="." unique_id=2027832323]
 one_shot = true
 
+[node name="ability_visual_effect" type="Timer" parent="." unique_id=190538210]
+wait_time = 0.1
+
 [node name="ability_active" type="Timer" parent="." unique_id=1997904286]
 wait_time = 3.0
 one_shot = true
@@ -77,4 +80,5 @@ stream = ExtResource("7_boad6")
 [connection signal="timeout" from="invincible_timer" to="." method="_on_invincible_timer_timeout"]
 [connection signal="timeout" from="attack_cooldown" to="." method="_on_attack_cooldown_timeout"]
 [connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]
+[connection signal="timeout" from="ability_visual_effect" to="." method="_on_ability_visual_effect_timeout"]
 [connection signal="timeout" from="ability_active" to="." method="_on_ability_active_timeout"]

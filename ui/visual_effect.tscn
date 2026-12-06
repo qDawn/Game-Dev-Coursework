@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://3r5n5s4gllqs"]
+
+[ext_resource type="Script" uid="uid://ct1h8yt4o38u6" path="res://ui/visual_effect.gd" id="1_01606"]
+
+[node name="visual_effect" type="Sprite2D" unique_id=1608178886]
+script = ExtResource("1_01606")
+
+[node name="expiry_time" type="Timer" parent="." unique_id=1021809453]
+
+[connection signal="timeout" from="expiry_time" to="." method="_on_expiry_time_timeout"]

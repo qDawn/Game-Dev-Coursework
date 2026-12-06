@@ -52,6 +52,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed('cancel_possession') and possession_target:
 		_on_cancel_possession()
 
+
 func _on_take_damage(_damage: int, pos : Vector2 = global_position) -> void:
 	if not $invincible_timer.is_stopped(): return
 	current_health -= 1
@@ -89,6 +90,7 @@ func _on_ability() -> bool:
 			return true
 	elif $ability_cooldown.is_stopped() and $ability_active.is_stopped(): 
 		$ability_active.start()
+		$ability_visual_effect.start()
 		_on_start_invincibility(ability_duration)
 		$ability_active.start(ability_duration)
 		$ability_sfx.play()
@@ -160,6 +162,7 @@ func _on_break_possession() -> void:
 
 func _on_ability_active_timeout() -> void:
 	$ability_cooldown.start(ability_cooldown)
+	$ability_visual_effect.stop()
 	
 ## Method to get the current ability cooldown/active remaining time.
 func get_ability_cooldown() -> float:
@@ -202,3 +205,14 @@ func spawn_blood_particle(pos : Vector2, type: String) -> void:
 	if Options.particle_toggled(type):
 		$SpiritBloodParticle.global_position = pos
 		$SpiritBloodParticle.restart()
+
+func _on_ability_visual_effect_timeout() -> void:
+	if not $ability_active.is_stopped():
+		var after_image: VisualEffect = load("res://ui/visual_effect.tscn").instantiate()
+		after_image.global_position = global_position
+		after_image.texture = $sprite.texture
+		after_image.scale = $sprite.scale
+		after_image.expiry_time = 0.2
+		after_image.self_modulate = Color(0.8,0.8,0.8,0.2)
+		after_image.z_index = -1
+		get_tree().current_scene.call_deferred("add_child", after_image)
