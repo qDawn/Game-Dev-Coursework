@@ -15,7 +15,7 @@ script = ExtResource("2_brsc6")
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("3_brsc6")
 
-[node name="collision_shape" parent="." index="3" unique_id=1561700062]
+[node name="collision_shape" parent="." index="4" unique_id=1561700062]
 position = Vector2(-4, 24)
 shape = SubResource("RectangleShape2D_aw6pg")
 

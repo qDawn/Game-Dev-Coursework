@@ -5,7 +5,11 @@ const LASER = preload("uid://bqa3wjbpwh3yv")
 const BASIC_BULLET = preload("uid://mq4hucp4nyfe")
 
 var ability_on : bool = false
-var min_long_attack_range : int = 600
+#Ability type can be bullet, smite or laser
+var ability_type : String = ""
+var phase : int = 1
+var min_long_attack_range : int = min(int(600 / difficulty), 600)
+
 func _ready() -> void:
 	super()
 	difficulty = PlayerInfo.difficulty
@@ -28,34 +32,50 @@ func _process(delta: float) -> void:
 	
 
 func _on_attack(direction: Vector2) -> bool:
-	if !$ability_active.is_stopped(): return false
-	if !ability_on and super(direction):
+	#Only do normal attacks when ability is off or difficulty is hard.
+	#When difficulty is hard, bullets are shot if current ability type is not bullet. Smites are spawned if current ability type is not smite
+	if (!ability_on  or difficulty > 1) and super(direction):
 		# Spawns smite on player if far away
-		if global_position.distance_to(target.global_position) > min_long_attack_range:
+		if global_position.distance_to(target.global_position) > min_long_attack_range and (!ability_on or ability_type != "smite"):
 			spawn_smite(target.global_position)
-		shoot_bullets(5, 200, 250)
+		if (!ability_on or ability_type != "bullet"):
+			shoot_bullets(5, 200, 250)
 	return true
 	
+func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
+	#Increased damage to grand priest when attacking from closer
+	var distance : float = global_position.distance_to(target.global_position)
+	if distance < 250:
+		d*=1.5
+	elif distance < 400:
+		d*=1.25
+	super(d, pos)
+	if phase == 1 and current_health < int(max_health / 2):
+		phase = 2
+		
+#Choose a random ability to perform. Phase 1 have more easier abilities compared to phase 2
+#Some abilities may last longer than the original ability time
 func _on_ability() -> bool:
 	if super():
 		ability_on = true
-		var rand = randi_range(1,6) # 6 ability patterns
+		var rand : int
+		if phase == 1: rand = randi_range(1,3)
+		else: rand = randi_range(3,6)
 		while !$ability_active.is_stopped():
 			var smite_gap : int = max(280,320 / difficulty)
 			match rand:
 				1:
-					await smite_pattern_1(min(5,round(3*difficulty)), smite_gap)
-				2:
-					await smite_pattern_2(5, smite_gap)
-				3:
 					await bullet_pattern_1()
-				4:
+				2:
 					await bullet_pattern_2()	
+				3:
+					await smite_pattern_1(min(5,round(3*difficulty)), smite_gap)
+				4:
+					await smite_pattern_2(5, smite_gap)
 				5:
-					await bullet_pattern_3(30)
+					await bullet_pattern_3(floor(25 * difficulty))
 				6:
 					await spawn_lasers(round(11 * difficulty))
-					
 		ability_on = false
 		return true
 	return false
@@ -63,8 +83,9 @@ func _on_ability() -> bool:
 
 #spawns lasers. Originates from the enemy centre
 func spawn_lasers(count : int):
+	ability_type = "laser"
 	var laser_delay : float = 0.03 / difficulty
-	_on_take_effect('stun',laser_delay*count + 1)
+	_on_take_effect('stun',laser_delay*count)
 	var direction : Vector2 = global_position.direction_to(target.global_position)
 	for i in range(0, count):
 		var angle : float = 2 * PI * i / count
@@ -88,12 +109,11 @@ func spawn_laser(direction : Vector2):
 		get_tree().current_scene.add_child(l)
 		l.emit_signal("setup",1, start, result.position, 20)
 	
-	
+# Spawns smites in rings that goes outwards
 func smite_pattern_1(ring_count : int, smite_gap : int) -> void:
-	# Spawns smites in rings that goes outwards
+	ability_type = "smite"
 	var pos : Vector2 = target.global_position
 	spawn_smite(pos)
-
 	# Spawns a ring of smites around the target
 	for i in range(1, ring_count):
 		var circum = 2 * PI * smite_gap * i
@@ -109,7 +129,9 @@ func smite_pattern_1(ring_count : int, smite_gap : int) -> void:
 #Spawns a row of smites from above and below the player.	
 #Count amount of rows of smites are spawned. 7 smites in each row
 func smite_pattern_2(count : int, smite_gap : int) -> void:
+	ability_type = "smite"
 	var pos : Vector2 = target.global_position
+	#Smites are spawned from below the player and goes up
 	for i in range(-ceil(count/2.0), floor(count/2.0)):
 		for j in range(-3,3):
 			var offset : Vector2 = Vector2(j*smite_gap, i*smite_gap)
@@ -118,6 +140,7 @@ func smite_pattern_2(count : int, smite_gap : int) -> void:
 		
 	await wait(0.7 / difficulty)
 	pos  = target.global_position
+	#Smites are spawned from above the player and goes down
 	for i in range(-ceil(count/2.0), floor(count/2.0)):
 		for j in range(-3,3):
 			var offset : Vector2 = Vector2(j*smite_gap, -i*smite_gap)
@@ -132,12 +155,14 @@ func spawn_smite(pos : Vector2) -> void:
 	get_tree().current_scene.add_child(smite)
 	
 func bullet_pattern_1() -> void:
+	ability_type = "bullet"
 	shoot_bullets(10, 230, 260)
 	await wait(1)
 	shoot_bullets(10, 210, 220)
 	await wait(0.5)
 	
 func bullet_pattern_2() -> void:
+	ability_type = "bullet"
 	shoot_bullets(7, 240, 260)
 	await wait(1)
 	shoot_bullets(5, 285, 295)
@@ -145,8 +170,11 @@ func bullet_pattern_2() -> void:
 
 # Shoots bullets in a spiral pattern
 func bullet_pattern_3(bullet_num : int) -> void:
-	var spiral_angle : float = 0
+	ability_type = "bullet"
+	# The initial spiral_angle is randomised for hard difficulty. Harder to avoid by standing at one spot
+	var spiral_angle : float = randf_range(0, PI / bullet_num) if difficulty > 1 else 0
 	for i in range(bullet_num):
+		#2 Bullets are shot in opposite directions
 		shoot_bullet( Vector2.from_angle(spiral_angle), 250)
 		shoot_bullet( Vector2.from_angle(spiral_angle - PI), 250)
 		spiral_angle += TAU / bullet_num
