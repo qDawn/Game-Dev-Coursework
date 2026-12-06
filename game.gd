@@ -23,7 +23,7 @@ func _on_gameover() -> void:
 	PlayerInfo.add_high_score(score)
 	
 	var bgm_tween: Tween = create_tween()
-	bgm_tween.tween_property($bgm,"pitch_scale",0,2)
+	bgm_tween.tween_property($bgm,"pitch_scale",0.01,2)
 	bgm_tween.tween_callback(func(): get_tree().call_deferred("change_scene_to_file","res://menus/death_menu.tscn"))
 
 func _on_victory() -> void:
