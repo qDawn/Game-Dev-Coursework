@@ -1,8 +1,11 @@
 extends Node2D
 
 signal gameover
+signal victory
 
 var score: int = 0
+var enemies_defeated: int = 0
+var time_taken: float = 0
 
 ## Scoring points
 const POINTS_PER_SECOND: int = 10
@@ -12,19 +15,29 @@ const WAVE_BONUS_POINT_PER_WAVE: int = 50
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	connect("gameover",_on_gameover)
-	
-func _process(delta: float) -> void:
-	print($bgm.volume_db)
-	pass
-	
-	
+	connect("victory", _on_victory)
+
+## Method for when the player is defeated
 func _on_gameover() -> void:
 	PlayerInfo.last_score = score
 	PlayerInfo.add_high_score(score)
 	get_tree().call_deferred("change_scene_to_file","res://menus/death_menu.tscn")
 
+func _on_victory() -> void:
+	print(enemies_defeated)
+	print(time_taken)
+	print(score)
+	get_tree().change_scene_to_file("res://menus/main_menu.tscn")
+
+
 func get_wave_points(wave_number: int) -> int:
 	return WAVE_BASE_POINTS + WAVE_BONUS_POINT_PER_WAVE * wave_number
 
+## Method to add to the total score
 func add_score(qty: int) -> void:
 	score += qty
+	enemies_defeated += 1
+	%ui.emit_signal("score_changed")
+
+func _on_timer_timeout() -> void:
+	time_taken += 0.5

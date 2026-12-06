@@ -314,6 +314,7 @@ func _on_defeat() -> void:
 	if not possessable: queue_free()
 	elif state == 'alive':
 		get_tree().current_scene.add_score(score)
+		
 		state = 'dead'
 		$possession_window.start()
 		
