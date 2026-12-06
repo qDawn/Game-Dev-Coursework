@@ -2,7 +2,7 @@ extends "res://enemies/superclasses/melee_enemy.gd"
 
 const DIRT_PARTICLE = preload("uid://dns6xfl7l5dqm")
 
-var stun_duration: float = 2.5
+var stun_duration: float = 2
 var winding_up: bool = false
 var wind_up_time: float = 1.5
 func _ready() -> void:
@@ -52,10 +52,11 @@ func aim(direction: Vector2):
 
 func _on_possession() -> void:
 	super()
-	stun_duration *= 1.5
+	stun_duration += 1
+	%slam_area.scale = Vector2(1.1,1.1)
 
 func _slam_down() -> void:
-	if state == "dead":
+	if state == "dead" or "stun" in effects:
 		winding_up = false
 		_hide_stun_circle()
 		return

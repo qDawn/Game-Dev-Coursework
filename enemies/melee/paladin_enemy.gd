@@ -38,6 +38,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
+	if not $ability_active.is_stopped() and effects:
+		effects.clear()
 
 
 func _on_ability() -> bool:
