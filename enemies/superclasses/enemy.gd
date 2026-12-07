@@ -321,11 +321,7 @@ func _on_defeat() -> void:
 	if $ability_sfx.playing:
 		$ability_sfx.stop()
 		$ability_sfx.emit_signal("finished")
-	
-	var theme_player: ThemePlayer = get_tree().current_scene.get_node("theme_player")
-	if theme and theme_player:
-		theme_player.stop_theme()
-	
+
 	spawn_health_pack()
 	
 	if not possessable: queue_free()
@@ -361,6 +357,9 @@ func _on_defeat() -> void:
 		Engine.time_scale = 1
 
 	elif state == 'possessed':
+		var theme_player: ThemePlayer = get_tree().current_scene.get_node("theme_player")
+		if theme and theme_player:
+			theme_player.stop_theme()
 		#send signal to player that the possessed vessel has died.	
 		get_tree().get_first_node_in_group('player').emit_signal('break_possession')
 		queue_free()

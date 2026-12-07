@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://dl7fp1ijpp6r" path="res://enemies/superclasses/enemy_shooter.tscn" id="1_lpr87"]
 [ext_resource type="Script" uid="uid://dunhqki2ysusm" path="res://enemies/ranged/aoe_dot_shooter.gd" id="2_anbhc"]
+[ext_resource type="AudioStream" uid="uid://vyvisn2b7sw1" path="res://assets/sounds/themes/priest_theme.ogg" id="3_0r4lx"]
 [ext_resource type="Texture2D" uid="uid://ce6cofhfv0ub6" path="res://assets/sprites/projectiles/holy_water.png" id="3_anbhc"]
 
 [node name="aoe_dot_shooter" unique_id=107408206 instance=ExtResource("1_lpr87")]
 script = ExtResource("2_anbhc")
+theme = ExtResource("3_0r4lx")
 
 [node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]
 texture = ExtResource("3_anbhc")

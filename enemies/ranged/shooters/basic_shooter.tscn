@@ -3,9 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://dl7fp1ijpp6r" path="res://enemies/superclasses/enemy_shooter.tscn" id="1_lt6nn"]
 [ext_resource type="Script" uid="uid://bp6lkqhsm1flj" path="res://enemies/ranged/shooters/basic_shooter.gd" id="2_pc235"]
 [ext_resource type="PackedScene" uid="uid://dfmy7pohhy4bo" path="res://particles/cross_halo_particle.tscn" id="3_0ta4k"]
+[ext_resource type="AudioStream" uid="uid://vyvisn2b7sw1" path="res://assets/sounds/themes/priest_theme.ogg" id="3_htvfa"]
 
 [node name="basic_shooter" unique_id=107408206 instance=ExtResource("1_lt6nn")]
 script = ExtResource("2_pc235")
+theme = ExtResource("3_htvfa")
 
 [node name="CrossHaloParticle" parent="." index="15" unique_id=508475414 instance=ExtResource("3_0ta4k")]
 position = Vector2(-2, -48)
