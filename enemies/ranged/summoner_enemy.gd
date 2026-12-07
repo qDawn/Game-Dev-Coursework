@@ -56,7 +56,7 @@ func summon_enitity() -> void:
 			summon.remove_from_group("enemy")
 			summon.add_to_group("ally")
 			summon.get_node("sprite").modulate = ally_tint
-		get_tree().current_scene.add_child(summon)
+		get_tree().current_scene.call_deferred("add_child",summon)
 		summons.append(summon)
 	$summon_sfx.play()
 
