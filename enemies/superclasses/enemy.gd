@@ -172,7 +172,6 @@ func _on_ability_cooldown_timeout() -> void:
 	pass
 	
 func _on_possession_window_timeout() -> void:
-	spawn_health_pack()
 	queue_free()
 
 func _on_possession() -> void:
@@ -295,9 +294,9 @@ func _on_retarget_cooldown_timeout() -> void:
 func spawn_health_pack() -> void:
 	# Spawned more often on easy difficulty and less often on hard difficulty
 	# Health pack only spawns if the enemy is possessable, no summoned or bosses
-	if randf() <= health_pack_spawn_rate * difficulty and possessable:
+	if randf() <= health_pack_spawn_rate * difficulty:
 		var health_pack = load("uid://slm6cejn2k5d").instantiate()
-		health_pack.heal = max_health / 5
+		health_pack.heal = 1
 		health_pack.global_position = global_position
 		get_tree().current_scene.add_child(health_pack)
 		
@@ -335,6 +334,8 @@ func _on_defeat() -> void:
 	if $ability_sfx.playing:
 		$ability_sfx.stop()
 		$ability_sfx.emit_signal("finished")
+	
+	spawn_health_pack()
 	
 	if not possessable: queue_free()
 	elif state == 'alive':
