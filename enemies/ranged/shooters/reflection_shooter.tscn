@@ -23,6 +23,7 @@ stream_0/stream = ExtResource("7_bdalb")
 
 [node name="reflection_shooter" unique_id=107408206 instance=ExtResource("1_18xqi")]
 script = ExtResource("2_ykoui")
+theme = ExtResource("8_not2v")
 
 [node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_ykoui")
@@ -56,8 +57,5 @@ volume_db = 0.0
 
 [node name="deflection_sfx" type="AudioStreamPlayer2D" parent="." index="23" unique_id=729843481]
 stream = SubResource("AudioStreamRandomizer_ncer4")
-
-[node name="theme_sfx" parent="." index="25" unique_id=1785848067]
-stream = ExtResource("8_not2v")
 
 [connection signal="area_entered" from="reflect_area" to="." method="_on_reflect_area_area_entered"]

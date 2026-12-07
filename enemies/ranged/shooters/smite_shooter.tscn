@@ -16,6 +16,7 @@ random_volume_offset_db = 0.5
 
 [node name="smite_shooter" unique_id=107408206 instance=ExtResource("1_756cp")]
 script = ExtResource("2_v1p38")
+theme = ExtResource("6_og44l")
 
 [node name="spell_circle" type="Sprite2D" parent="." index="0" unique_id=971051409]
 self_modulate = Color(1, 1, 1, 0)
@@ -41,7 +42,3 @@ position = Vector2(12, -19)
 [node name="ability_sfx" parent="." index="21" unique_id=377031304]
 stream = SubResource("AudioStreamRandomizer_qknl2")
 volume_db = 0.0
-
-[node name="theme_sfx" parent="." index="23" unique_id=1785848067]
-stream = ExtResource("6_og44l")
-volume_db = 5.0

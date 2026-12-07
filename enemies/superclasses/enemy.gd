@@ -12,10 +12,7 @@ signal possession
 var max_health: float = 10
 var current_health: float = 10
 
-@export var title: String = 'missing title'
-@export var weapon_desc: String = 'missing weapon desc'
-@export var ability_desc: String = 'missing ability desc'
-@export var desc: String = 'missing desc'
+@export var theme: AudioStream
 
 ##how fast the enemy moves
 var speed: float = 200
@@ -124,14 +121,7 @@ func _on_ability() -> bool:
 		$ability_active.start(ability_duration)
 		$ability_visual_effect.start()
 		
-		var bgm_players = get_tree().get_nodes_in_group("bgm")
-		if bgm_players and state == "possessed" and $theme_sfx.stream:
-			for player: AudioStreamPlayer2D in bgm_players:
-				var original_volume: float = -5
-				player.volume_db = -20
-				var tween: Tween = get_tree().create_tween()
-				tween.tween_property(player,"volume_db",original_volume,6)
-			$theme_sfx.play()
+		
 		return true
 	return false
 
@@ -205,15 +195,9 @@ func _on_possession() -> void:
 	#hide the corpse timer bar
 	$corpse_timer.hide()
 	
-	
-	var bgm_players = get_tree().get_nodes_in_group("bgm")
-	if bgm_players and $theme_sfx.stream:
-		for player: AudioStreamPlayer2D in bgm_players:
-			var original_volume: float = -5
-			player.volume_db = -20
-			var tween: Tween = get_tree().create_tween()
-			tween.tween_property(player,"volume_db",original_volume,6)
-		$theme_sfx.play()
+	var theme_player: ThemePlayer = get_tree().current_scene.get_node("theme_player")
+	if theme and theme_player:
+		theme_player.play_theme(theme)
 	
 func _on_cancel_possession() -> void:
 	if $ability_sfx.playing:
@@ -334,6 +318,10 @@ func _on_defeat() -> void:
 	if $ability_sfx.playing:
 		$ability_sfx.stop()
 		$ability_sfx.emit_signal("finished")
+	
+	var theme_player: ThemePlayer = get_tree().current_scene.get_node("theme_player")
+	if theme and theme_player:
+		theme_player.stop_theme()
 	
 	spawn_health_pack()
 	

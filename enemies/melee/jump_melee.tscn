@@ -21,6 +21,7 @@ size = Vector2(107.5, 77)
 [node name="jump_melee" unique_id=107408206 instance=ExtResource("1_xkchc")]
 collision_layer = 0
 script = ExtResource("2_dc5pk")
+theme = ExtResource("8_n0gsp")
 
 [node name="aoe" type="Area2D" parent="." index="0" unique_id=54055773]
 
@@ -57,6 +58,3 @@ stream = ExtResource("6_n0gsp")
 
 [node name="ability_sfx" parent="." index="22" unique_id=377031304]
 stream = ExtResource("6_m4fy7")
-
-[node name="theme_sfx" parent="." index="24" unique_id=1785848067]
-stream = ExtResource("8_n0gsp")

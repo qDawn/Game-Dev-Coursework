@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dl7fp1ijpp6r" path="res://enemies/superclasses/enemy_shooter.tscn" id="1_a70ki"]
 [ext_resource type="Script" uid="uid://b2ecrdanux6ro" path="res://enemies/ranged/summoner_enemy.gd" id="2_y5mio"]
+[ext_resource type="AudioStream" uid="uid://buf2b6dsnfy6l" path="res://assets/sounds/themes/summoner_theme.ogg" id="3_0hlgx"]
 [ext_resource type="Texture2D" uid="uid://nvetsjlbaksw" path="res://assets/sprites/ui/summoner_circle.png" id="3_y5mio"]
 [ext_resource type="Texture2D" uid="uid://c34gtd5becary" path="res://assets/sprites/enemies/summoner.png" id="4_sbuws"]
 [ext_resource type="Texture2D" uid="uid://i0n7cn7t5x75" path="res://assets/sprites/weapons/watch.png" id="5_xbqa3"]
@@ -20,6 +21,7 @@ stream_0/stream = ExtResource("6_xbqa3")
 
 [node name="summoner_enemy" unique_id=107408206 instance=ExtResource("1_a70ki")]
 script = ExtResource("2_y5mio")
+theme = ExtResource("3_0hlgx")
 
 [node name="summon_circle" type="Sprite2D" parent="." index="0" unique_id=1411320093]
 self_modulate = Color(1, 1, 1, 0)
@@ -50,7 +52,7 @@ texture = ExtResource("5_xbqa3")
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(5.9604645e-07, -8.333333)
 
-[node name="ability_sfx" parent="." index="21" unique_id=377031304]
+[node name="ability_sfx" parent="." index="22" unique_id=377031304]
 stream = SubResource("AudioStreamRandomizer_rmq8h")
 volume_db = 0.0
 

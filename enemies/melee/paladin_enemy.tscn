@@ -23,6 +23,7 @@ radius = 80.024994
 
 [node name="paladin_enemy" unique_id=107408206 instance=ExtResource("1_0tjqc")]
 script = ExtResource("2_ybtxm")
+theme = ExtResource("8_ypct2")
 
 [node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_fjn44")
@@ -80,8 +81,5 @@ theme_override_constants/outline_size = 4
 text = "Ride unto death, Dullahan!"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="theme_sfx" parent="." index="27" unique_id=1785848067]
-stream = ExtResource("8_ypct2")
 
 [connection signal="area_entered" from="barrier" to="." method="_on_barrier_area_entered"]

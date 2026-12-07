@@ -26,6 +26,7 @@ stream_0/stream = ExtResource("6_66uxq")
 
 [node name="hammer_enemy" unique_id=107408206 instance=ExtResource("1_ql2ov")]
 script = ExtResource("2_qcy70")
+theme = ExtResource("8_epqcc")
 
 [node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_ql2ov")
@@ -67,8 +68,5 @@ volume_db = 3.0
 
 [node name="ground_slam_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=922334143]
 stream = ExtResource("6_qlytt")
-
-[node name="theme_sfx" parent="." index="23" unique_id=1785848067]
-stream = ExtResource("8_epqcc")
 
 [connection signal="timeout" from="attack_cooldown" to="." method="_on_attack_cooldown_timeout"]
