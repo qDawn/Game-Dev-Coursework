@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dl7fp1ijpp6r" path="res://enemies/superclasses/enemy_shooter.tscn" id="1_s6bwl"]
 [ext_resource type="Script" uid="uid://bas77bi1acgrn" path="res://enemies/ranged/shooters/burst_shooter.gd" id="2_sr42r"]
+[ext_resource type="AudioStream" uid="uid://boodwf6clrlk3" path="res://assets/sounds/themes/monk_theme.ogg" id="3_843cg"]
 [ext_resource type="Texture2D" uid="uid://diyx6hisxstre" path="res://assets/sprites/enemies/monk.png" id="3_ohgwe"]
 [ext_resource type="Texture2D" uid="uid://dggnaaihmxsj3" path="res://assets/sprites/weapons/mala_beads.png" id="4_efqmw"]
 [ext_resource type="AudioStream" uid="uid://cvv4h33n0enue" path="res://assets/sounds/sfx/monk_ability.ogg" id="5_efqmw"]
@@ -16,6 +17,7 @@ stream_0/stream = ExtResource("5_efqmw")
 
 [node name="burst_shooter" unique_id=107408206 instance=ExtResource("1_s6bwl")]
 script = ExtResource("2_sr42r")
+theme = ExtResource("3_843cg")
 
 [node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_ohgwe")
@@ -34,7 +36,7 @@ texture = ExtResource("4_efqmw")
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(-3, 0)
 
-[node name="ability_sfx" parent="." index="20" unique_id=377031304]
+[node name="ability_sfx" parent="." index="21" unique_id=377031304]
 stream = SubResource("AudioStreamRandomizer_843cg")
 
 [connection signal="timeout" from="burst_timer" to="." method="_on_burst_timer_timeout"]
