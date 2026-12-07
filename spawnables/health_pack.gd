@@ -8,7 +8,7 @@ func _ready() -> void:
 	$ProgressBar.value = $ExpiryTimer.wait_time
 	pass
 
-func _process(delta :float ) -> void:
+func _process(_delta :float ) -> void:
 	$ProgressBar.value = $ExpiryTimer.time_left
 
 func _on_body_entered(body: Node2D) -> void:

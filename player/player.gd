@@ -74,8 +74,8 @@ func _on_take_damage(_damage: int, pos : Vector2 = global_position) -> void:
 	_on_start_invincibility(1)
 	if current_health == 1: $low_health_sfx.play()
 	
-func _on_heal(heal : int) -> void:
-	current_health = min(current_health + heal, max_health)
+func _on_heal(h : int) -> void:
+	current_health = min(current_health + h, max_health)
 	$'../cam/ui'.emit_signal("health_changed")
 	
 func _on_attack(direction: Vector2) -> bool:

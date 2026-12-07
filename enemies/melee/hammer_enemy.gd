@@ -65,7 +65,7 @@ func _slam_down() -> void:
 
 	#slamming the hammer down
 	var tween_slam: Tween = create_tween()
-	var angle : float = 0 if weapon_directed_right else PI
+	var angle : float = 0.0 if weapon_directed_right else PI
 	tween_slam.tween_property($weapon, "rotation", lerp_angle($weapon.rotation, angle, 1), 0.14)
 	tween_slam.tween_callback(_finish_slam)
 
