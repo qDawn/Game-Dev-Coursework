@@ -10,6 +10,7 @@ var ability_type : String = ""
 var phase : int = 1
 var min_long_attack_range : int = min(int(600 / difficulty), 600)
 var target_pos : Vector2 = Vector2(0,0)
+var abilities_left : Dictionary = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6}
 
 func _ready() -> void:
 	super()
@@ -53,15 +54,15 @@ func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	super(d, pos)
 	if phase == 1 and current_health < int(max_health / 2):
 		phase = 2
+		attack_cooldown = 0.75
+		$'../cam/ui'.show_message("WARNING. ENEMY ENRAGED", 3.0)
 		
 #Choose a random ability to perform. Phase 1 have more easier abilities compared to phase 2
 #Some abilities may last longer than the original ability time
 func _on_ability() -> bool:
 	if super():
 		ability_on = true
-		var rand : int
-		if phase == 1: rand = randi_range(1,3)
-		else: rand = randi_range(3,6)
+		var rand : int = get_random_ability_index()
 		while !$ability_active.is_stopped():
 			var smite_gap : int = max(280,320 / difficulty)
 			match rand:
@@ -81,23 +82,41 @@ func _on_ability() -> bool:
 		return true
 	return false
 	
-
+# Returns a random valid ability index.
+# Each ability has to be used/ignored once in order to be used again
+func get_random_ability_index() -> int:
+	while true:
+		#Reset abilites remaining if its empty
+		if abilities_left.is_empty():
+			abilities_left = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6}
+			
+		var rand : int = abilities_left.keys().pick_random()
+		abilities_left.erase(rand)
+		if phase == 1 and rand <= 3:
+			return rand
+		elif phase == 2 and rand >= 3:
+			return rand
+	#invalid index
+	return -1
+	
 #spawns lasers. Originates from the enemy centre
 func spawn_lasers(count : int):
 	ability_type = "laser"
 	var laser_delay : float = 0.03 / difficulty
 	_on_take_effect('stun',laser_delay*count)
 	var direction : Vector2 = global_position.direction_to(get_target_pos())
+	# count number of lasers are spawned from the enemy. Each laser spawend with different angles
 	for i in range(0, count):
 		var angle : float = 2 * PI * i / count
 		spawn_laser(direction.rotated(angle))
 		await wait(laser_delay)
 	await wait(0.4 / difficulty)
 	
+#Spawns a laser at specified direction
 func spawn_laser(direction : Vector2):
+	#A line is created and is extended until it reaches the wall. Line becomes the laser
 	var space_state = get_world_2d().direct_space_state
 	var start: Vector2 = global_position 
-
 	var end: Vector2 = start + direction*9999
 	var query = PhysicsRayQueryParameters2D.create(start, end)
 	query.collision_mask = 8

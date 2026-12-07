@@ -281,7 +281,7 @@ func _on_retarget_cooldown_timeout() -> void:
 func spawn_health_pack() -> void:
 	# Spawned more often on easy difficulty and less often on hard difficulty
 	# Health pack only spawns if the enemy is possessable, no summoned or bosses
-	if randf() <= health_pack_spawn_rate * difficulty:
+	if randf() <= health_pack_spawn_rate / difficulty:
 		var health_pack = load("uid://slm6cejn2k5d").instantiate()
 		health_pack.heal = 1
 		health_pack.global_position = global_position
