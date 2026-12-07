@@ -44,3 +44,4 @@ volume_db = 0.0
 
 [node name="theme_sfx" parent="." index="23" unique_id=1785848067]
 stream = ExtResource("6_og44l")
+volume_db = 5.0
