@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cctu3opvidee6" path="res://enemies/superclasses/melee_enemy.tscn" id="1_e11d2"]
 [ext_resource type="Script" uid="uid://c4w38duyoqq37" path="res://enemies/melee/katana_enemy.gd" id="2_73siw"]
+[ext_resource type="AudioStream" uid="uid://uhvfg21f0exd" path="res://assets/sounds/themes/katana_theme.ogg" id="3_7qggb"]
 [ext_resource type="Texture2D" uid="uid://dl0bpyuwbkdeq" path="res://assets/sprites/enemies/sword_taoist.png" id="3_xkugy"]
 [ext_resource type="Texture2D" uid="uid://didvvccov2o4q" path="res://assets/sprites/weapons/3tiger sword.png" id="4_xkugy"]
 [ext_resource type="Texture2D" uid="uid://cngsa2mfl1vg6" path="res://assets/sprites/weapons/3tiger sword_ability.png" id="5_y3ld3"]
@@ -20,6 +21,7 @@ stream_0/stream = ExtResource("7_7qggb")
 
 [node name="katana_enemy" unique_id=107408206 instance=ExtResource("1_e11d2")]
 script = ExtResource("2_73siw")
+theme = ExtResource("3_7qggb")
 
 [node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_xkugy")
@@ -53,5 +55,5 @@ texture = ExtResource("4_xkugy")
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(-52, -2)
 
-[node name="ability_sfx" parent="." index="18" unique_id=377031304]
+[node name="ability_sfx" parent="." index="20" unique_id=377031304]
 stream = SubResource("AudioStreamRandomizer_vjccl")
