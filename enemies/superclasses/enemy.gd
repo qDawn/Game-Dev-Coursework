@@ -56,6 +56,7 @@ var target: CharacterBody2D
 #particle effect for when enemy dies
 var hit_particle = preload("uid://dhb54tnq2tis2")
 
+var health_pack_spawn_rate : float = 0.1
 func _ready() -> void:
 	connect("attack",_on_attack)
 	connect("ability",_on_ability)
@@ -171,6 +172,7 @@ func _on_ability_cooldown_timeout() -> void:
 	pass
 	
 func _on_possession_window_timeout() -> void:
+	spawn_health_pack()
 	queue_free()
 
 func _on_possession() -> void:
@@ -289,6 +291,16 @@ func _on_retarget_cooldown_timeout() -> void:
 			best = distance
 			target = t
 
+#Tries to spawns a health pack where the enemy is at
+func spawn_health_pack() -> void:
+	# Spawned more often on easy difficulty and less often on hard difficulty
+	# Health pack only spawns if the enemy is possessable, no summoned or bosses
+	if randf() <= health_pack_spawn_rate * difficulty and possessable:
+		var health_pack = load("uid://slm6cejn2k5d").instantiate()
+		health_pack.heal = max_health / 5
+		health_pack.global_position = global_position
+		get_tree().current_scene.add_child(health_pack)
+		
 # Spawns a particle at given position
 func spawn_particle(particle : PackedScene, pos : Vector2, type : String) -> void:
 	if Options.particle_toggled(type):

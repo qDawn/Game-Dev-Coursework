@@ -77,6 +77,7 @@ stream = ExtResource("7_boad6")
 
 [node name="SpiritBloodParticle" parent="." unique_id=508475414 instance=ExtResource("8_rgyib")]
 
+[connection signal="heal" from="." to="." method="_on_heal"]
 [connection signal="timeout" from="invincible_timer" to="." method="_on_invincible_timer_timeout"]
 [connection signal="timeout" from="attack_cooldown" to="." method="_on_attack_cooldown_timeout"]
 [connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]

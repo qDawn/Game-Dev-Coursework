@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 signal take_damage
+signal heal
 signal cancel_possession
 signal break_possession
 
@@ -72,7 +73,11 @@ func _on_take_damage(_damage: int, pos : Vector2 = global_position) -> void:
 		
 	_on_start_invincibility(1)
 	if current_health == 1: $low_health_sfx.play()
-
+	
+func _on_heal(heal : int) -> void:
+	current_health = min(current_health + heal, max_health)
+	$'../cam/ui'.emit_signal("health_changed")
+	
 func _on_attack(direction: Vector2) -> bool:
 	if $attack_cooldown.is_stopped(): 
 		$attack_cooldown.start()
