@@ -3,7 +3,7 @@ extends "res://enemies/superclasses/melee_enemy.gd"
 var base_damage: float = 8
 var base_speed: float = 230
 var reset_ability: bool = false
-
+var cheat_death: bool = false
 var default_sprite: Resource = load("res://assets/sprites/enemies/sword_taoist.png")
 var ability_sprite: Resource = load("res://assets/sprites/enemies/sword_taoist_ability.png")
 
@@ -26,10 +26,8 @@ func _process(delta: float) -> void:
 	if attacking and not effects.has("silence"):
 		for body: Node2D in $weapon_collision/melee_collision_area.get_overlapping_bodies():
 			if body.is_in_group("ally") and is_in_group("enemy") or body.is_in_group("enemy") and is_in_group("ally"):
-				#if body.has_signal("take_effect"):
-					#body.emit_signal("take_effect","bleed",5)
 				if not $ability_active.is_stopped():
-					if body.state == "dead":
+					if "state" in body and body.state == "dead":
 						reset_ability = true
 
 func _on_attack(direction: Vector2) -> bool:
@@ -55,11 +53,28 @@ func _on_ability_active_timeout() -> void:
 	
 func _on_attack_end():
 	super()
-	if not reset_ability and not $ability_active.is_stopped():
-		$ability_active.stop()
-		_on_ability_active_timeout()
-		
+	if not $ability_active.is_stopped():
+		if reset_ability:
+			$ability_active.start()
+		else:
+			$ability_active.stop()
+			_on_ability_active_timeout()
+
+func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
+	if current_health - d <= 0 and not cheat_death and state == "alive": 
+		current_health = d + 1
+		$dialogue.visible = true
+		_on_ability()
+		cheat_death = true
+	super(d,pos)
+
 func _on_possession() -> void:
 	super()
 	base_damage *= 1.5
 	base_speed *= 1.5
+
+func _on_defeat() -> void:
+	super()
+	$ability_active.stop()
+	_on_ability_active_timeout()
+	$dialogue.visible = false

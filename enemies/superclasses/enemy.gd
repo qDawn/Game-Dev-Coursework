@@ -285,7 +285,7 @@ func spawn_health_pack() -> void:
 		var health_pack = load("uid://slm6cejn2k5d").instantiate()
 		health_pack.heal = 1
 		health_pack.global_position = global_position
-		get_tree().current_scene.add_child(health_pack)
+		get_tree().current_scene.call_deferred("add_child",health_pack)
 		
 # Spawns a particle at given position
 func spawn_particle(particle : PackedScene, pos : Vector2, type : String) -> void:
