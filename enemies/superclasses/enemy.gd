@@ -203,6 +203,9 @@ func _on_cancel_possession() -> void:
 	if $ability_sfx.playing:
 		$ability_sfx.stop()
 		$ability_sfx.emit_signal("finished")
+		var theme_player: ThemePlayer = get_tree().current_scene.get_node("theme_player")
+		if theme and theme_player:
+			theme_player.stop_theme()
 	queue_free()
 
 func _on_decay_timer_timeout() -> void:

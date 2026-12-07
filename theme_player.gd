@@ -5,6 +5,8 @@ class_name ThemePlayer
 var theme_tween: Tween
 var bgm_tween: Tween
 
+var theme_duration: float = 10
+
 func play_theme(theme: AudioStream):
 	if theme_tween and bgm_tween:
 		theme_tween.kill()
@@ -13,11 +15,11 @@ func play_theme(theme: AudioStream):
 	stream = theme
 	play()
 	theme_tween = create_tween()
-	theme_tween.tween_property($".", "volume_db",0,0)
-	theme_tween.tween_property($".", "volume_db",-20,5)
+	volume_db = 5
+	theme_tween.tween_property($".", "volume_db",-20,6)
 	bgm_tween = create_tween()
-	bgm_tween.tween_property($"../bgm", "volume_db",-20,0)
-	bgm_tween.tween_property($"../bgm", "volume_db",-5,5)
+	$"../bgm".volume_db = -20
+	bgm_tween.tween_property($"../bgm", "volume_db",-5,6)
 
 func stop_theme():
 	stop()
