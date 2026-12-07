@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cmq57ea7n0mmn" path="res://assets/sprites/weapons/basic_sword.png" id="5_1br5d"]
 [ext_resource type="AudioStream" uid="uid://cnc6ork8a1wdy" path="res://assets/sounds/sfx/soldier_ability_jump.ogg" id="6_m4fy7"]
 [ext_resource type="AudioStream" uid="uid://nr8nc0tm0ij2" path="res://assets/sounds/sfx/soldier_slam.ogg" id="6_n0gsp"]
+[ext_resource type="AudioStream" uid="uid://b2bcm1ryxf4yg" path="res://assets/sounds/themes/soldier_theme.ogg" id="8_n0gsp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ncer4"]
 radius = 160.0
@@ -56,3 +57,6 @@ stream = ExtResource("6_n0gsp")
 
 [node name="ability_sfx" parent="." index="22" unique_id=377031304]
 stream = ExtResource("6_m4fy7")
+
+[node name="theme_sfx" parent="." index="24" unique_id=1785848067]
+stream = ExtResource("8_n0gsp")

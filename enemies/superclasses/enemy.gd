@@ -120,12 +120,6 @@ func _on_attack(_direction: Vector2) -> bool:
 func _on_ability() -> bool: 
 	if $ability_cooldown.is_stopped() and $ability_active.is_stopped() and not effects.has("silence"):
 		$ability_sfx.play()
-		var bgm_players = get_tree().get_nodes_in_group("bgm")
-		if bgm_players:
-			for player: AudioStreamPlayer2D in bgm_players:
-				var original_volume: float = -5
-				player.volume_db = -12
-				$ability_sfx.finished.connect(func(): player.volume_db = original_volume)
 		$ability_active.start(ability_duration)
 		$ability_visual_effect.start()
 		return true
@@ -200,6 +194,16 @@ func _on_possession() -> void:
 	add_to_group("ally")
 	#hide the corpse timer bar
 	$corpse_timer.hide()
+	
+	
+	$theme_sfx.play()
+	var bgm_players = get_tree().get_nodes_in_group("bgm")
+	if bgm_players and $theme_sfx.stream:
+		for player: AudioStreamPlayer2D in bgm_players:
+			var original_volume: float = player.volume_db
+			player.volume_db -= 10
+			var tween: Tween = get_tree().create_tween()
+			tween.tween_property(player,"volume_db",original_volume,5)
 	
 func _on_cancel_possession() -> void:
 	if $ability_sfx.playing:

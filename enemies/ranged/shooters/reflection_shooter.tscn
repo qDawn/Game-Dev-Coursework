@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://lh0u1v77qsbh" path="res://assets/sounds/sfx/reflector_chargeup.ogg" id="6_bdalb"]
 [ext_resource type="AudioStream" uid="uid://nhv8gljb3fh2" path="res://assets/sounds/sfx/barrier_break.ogg" id="6_m5lwi"]
 [ext_resource type="AudioStream" uid="uid://d2dvqgrtrs4m1" path="res://assets/sounds/sfx/deflect.ogg" id="7_bdalb"]
+[ext_resource type="AudioStream" uid="uid://s4dgv65fu36f" path="res://assets/sounds/themes/reflector_theme.ogg" id="8_not2v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p5m13"]
 size = Vector2(33, 77)
@@ -55,5 +56,8 @@ volume_db = 0.0
 
 [node name="deflection_sfx" type="AudioStreamPlayer2D" parent="." index="23" unique_id=729843481]
 stream = SubResource("AudioStreamRandomizer_ncer4")
+
+[node name="theme_sfx" parent="." index="25" unique_id=1785848067]
+stream = ExtResource("8_not2v")
 
 [connection signal="area_entered" from="reflect_area" to="." method="_on_reflect_area_area_entered"]

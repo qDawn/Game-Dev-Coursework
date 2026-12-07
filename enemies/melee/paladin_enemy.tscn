@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dwafnjrm73lc5" path="res://assets/sprites/weapons/spear.png" id="4_fjn44"]
 [ext_resource type="AudioStream" uid="uid://c2e0tsn8lrdb3" path="res://assets/sounds/sfx/paladin.ogg" id="6_xwp62"]
 [ext_resource type="AudioStream" uid="uid://nhv8gljb3fh2" path="res://assets/sounds/sfx/barrier_break.ogg" id="7_xwp62"]
+[ext_resource type="AudioStream" uid="uid://busgi71lbc13a" path="res://assets/sounds/themes/paladin_theme.ogg" id="8_ypct2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xwp62"]
 size = Vector2(32, 99)
@@ -79,5 +80,8 @@ theme_override_constants/outline_size = 4
 text = "Ride unto death, Dullahan!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="theme_sfx" parent="." index="27" unique_id=1785848067]
+stream = ExtResource("8_ypct2")
 
 [connection signal="area_entered" from="barrier" to="." method="_on_barrier_area_entered"]

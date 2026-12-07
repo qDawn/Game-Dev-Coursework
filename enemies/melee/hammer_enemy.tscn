@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://o5dursq6mwcr" path="res://assets/sounds/sfx/hammer_hit.ogg" id="6_66uxq"]
 [ext_resource type="AudioStream" uid="uid://2j2222xyvq4w" path="res://assets/sounds/sfx/hammer_chargeup.ogg" id="6_epqcc"]
 [ext_resource type="AudioStream" uid="uid://domjn4t8vpetd" path="res://assets/sounds/sfx/hammer_ground_slam.ogg" id="6_qlytt"]
+[ext_resource type="AudioStream" uid="uid://b8tqqnq2tgmht" path="res://assets/sounds/themes/hammer_theme.ogg" id="8_epqcc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_equw2"]
 size = Vector2(23, 67)
@@ -66,5 +67,8 @@ volume_db = 3.0
 
 [node name="ground_slam_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=922334143]
 stream = ExtResource("6_qlytt")
+
+[node name="theme_sfx" parent="." index="23" unique_id=1785848067]
+stream = ExtResource("8_epqcc")
 
 [connection signal="timeout" from="attack_cooldown" to="." method="_on_attack_cooldown_timeout"]
