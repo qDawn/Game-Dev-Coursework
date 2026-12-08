@@ -12,15 +12,12 @@ script = ExtResource("2_rjke2")
 [node name="sprite" parent="." index="1" unique_id=1078032425]
 visible = false
 
-[node name="collision_shape" parent="." index="3" unique_id=1561700062]
+[node name="collision_shape" parent="." index="4" unique_id=1561700062]
 visible = false
 disabled = true
 
-[node name="effect_timer" parent="." index="9" unique_id=472479290]
+[node name="effect_timer" parent="." index="11" unique_id=472479290]
 autostart = false
-
-[node name="weapon" parent="." index="12" unique_id=911033185]
-visible = false
 
 [node name="party_healer" parent="." index="13" unique_id=1727762752 groups=["hero_party"] instance=ExtResource("5_4dmus")]
 position = Vector2(81, 97)
@@ -29,3 +26,6 @@ position = Vector2(81, 97)
 
 [node name="wizard_boss" parent="." index="15" unique_id=708803024 groups=["hero_party"] instance=ExtResource("4_d2qo3")]
 position = Vector2(-89, 98)
+
+[node name="weapon" parent="." index="17" unique_id=911033185]
+visible = false
