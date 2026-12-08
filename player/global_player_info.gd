@@ -21,6 +21,7 @@ func increment_level() -> void:
 func add_high_score(new_score: int) -> void:
 	high_scores.append(new_score)
 	high_scores.sort()
+	high_scores.reverse()
 	while high_scores.size() > 3:high_scores.pop_back()
 	save_high_scores()
 
