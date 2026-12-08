@@ -29,14 +29,15 @@ texture = ExtResource("2_ij7vn")
 
 [node name="highscores_label" type="Label" parent="." unique_id=1290565086]
 layout_mode = 0
-offset_left = -560.0
-offset_top = -304.0
-offset_right = -304.0
-offset_bottom = -259.0
-theme_override_constants/outline_size = 16
-theme_override_font_sizes/font_size = 32
-text = "Top highscores"
-horizontal_alignment = 1
+offset_left = -568.00006
+offset_top = -199.99998
+offset_right = -62.758545
+offset_bottom = -53.70923
+rotation = -0.06981317
+scale = Vector2(0.9, 1)
+theme_override_colors/font_color = Color(1, 0.5411765, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Top highscores:"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2083926560]
 

@@ -19,13 +19,9 @@ func increment_level() -> void:
 
 ##Function for adding a new high score to the array of highscores
 func add_high_score(new_score: int) -> void:
-	if new_score == 0: return
-	var current_index: int = 0
-	while current_index < high_scores.size() and high_scores[current_index] > new_score: current_index += 1
-	if current_index == high_scores.size() and high_scores.size() < 5: high_scores.append(new_score)
-	else:
-		high_scores.insert(current_index,new_score)
-		while high_scores.size() > 5: high_scores.pop_back()
+	high_scores.append(new_score)
+	high_scores.sort()
+	while high_scores.size() > 3:high_scores.pop_back()
 	save_high_scores()
 
 ##Function for loading highscores
