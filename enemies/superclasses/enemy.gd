@@ -205,6 +205,7 @@ func _on_possession() -> void:
 		theme_player.play_theme(theme)
 		
 	#add to score
+	get_tree().current_scene.add_score(score*1.2*PlayerInfo.difficulty)
 	get_tree().current_scene.increment_possessions()
 	
 func _on_cancel_possession() -> void:

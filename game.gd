@@ -42,9 +42,9 @@ func _set_player_statistics(win: bool) -> void:
 	PlayerInfo.last_possessions = possessions
 	PlayerInfo.last_time_taken = time_taken
 	if win:
-		PlayerInfo.last_final_score = (score + kills*10 + (max(200-time_taken,0))*10 + possessions*15) * PlayerInfo.difficulty
+		PlayerInfo.last_final_score = (score + kills*5 + (max(200-time_taken,0))*10 + possessions*10) * PlayerInfo.difficulty
 	else:
-		PlayerInfo.last_final_score = (score + kills*10 + possessions*15) * PlayerInfo.difficulty
+		PlayerInfo.last_final_score = (score + kills*5 + possessions*10) * PlayerInfo.difficulty
 	PlayerInfo.add_high_score(round(PlayerInfo.last_final_score))
 
 ## Method to add to the total score
