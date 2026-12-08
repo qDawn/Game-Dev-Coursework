@@ -53,7 +53,7 @@ var target: CharacterBody2D
 #particle effect for when enemy dies
 var hit_particle = preload("uid://dhb54tnq2tis2")
 
-var health_pack_spawn_rate : float = 0.1 + 0.9
+var health_pack_spawn_rate : float = 0.05
 func _ready() -> void:
 	connect("attack",_on_attack)
 	connect("ability",_on_ability)
@@ -334,8 +334,6 @@ func _on_defeat() -> void:
 		$ability_sfx.stop()
 		$ability_sfx.emit_signal("finished")
 
-	spawn_health_pack()
-	
 	get_tree().current_scene.increment_kills()
 	
 	if not possessable: queue_free()
@@ -369,6 +367,7 @@ func _on_defeat() -> void:
 		Engine.time_scale = 0.1
 		await get_tree().create_timer(0.08).timeout
 		Engine.time_scale = 1
+		spawn_health_pack()
 
 	elif state == 'possessed':
 		var theme_player: ThemePlayer = get_tree().current_scene.get_node_or_null("theme_player")
