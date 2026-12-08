@@ -64,18 +64,23 @@ one_shot = true
 
 [node name="attack_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1085894383]
 stream = SubResource("AudioStreamRandomizer_isjxl")
+bus = &"sfx"
 
 [node name="ability_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1251200159]
 stream = ExtResource("4_qjkh3")
+bus = &"sfx"
 
 [node name="possession_sfx" type="AudioStreamPlayer2D" parent="." unique_id=390413247]
 stream = ExtResource("5_qjkh3")
+bus = &"sfx"
 
 [node name="damage_sfx" type="AudioStreamPlayer2D" parent="." unique_id=633934055]
 stream = ExtResource("6_g6k8r")
+bus = &"sfx"
 
 [node name="low_health_sfx" type="AudioStreamPlayer2D" parent="." unique_id=964274536]
 stream = ExtResource("7_boad6")
+bus = &"sfx"
 
 [node name="SpiritBloodParticle" parent="." unique_id=508475414 instance=ExtResource("8_rgyib")]
 

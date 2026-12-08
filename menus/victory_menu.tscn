@@ -97,6 +97,7 @@ text = "Try Again"
 [node name="bgm" type="AudioStreamPlayer2D" parent="." unique_id=1843742007]
 stream = ExtResource("3_slff5")
 autoplay = true
+bus = &"bgm"
 
 [node name="difficulty_button" type="OptionButton" parent="." unique_id=1203823164]
 offset_left = -48.0

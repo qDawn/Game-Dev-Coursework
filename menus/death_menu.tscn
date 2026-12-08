@@ -50,6 +50,7 @@ text = "Main Menu"
 [node name="bgm" type="AudioStreamPlayer2D" parent="." unique_id=93239577]
 stream = SubResource("AudioStreamOggVorbis_y3rvq")
 autoplay = true
+bus = &"bgm"
 
 [node name="difficulty_button" type="OptionButton" parent="." unique_id=1178459508]
 offset_left = 128.0
