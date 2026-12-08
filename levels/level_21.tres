@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://in1miq8v421b"]
+
+[ext_resource type="Script" uid="uid://ci1gxk5avjk8k" path="res://levels/level.gd" id="1_63yt4"]
+[ext_resource type="Script" uid="uid://dabdihv58cuif" path="res://levels/wave.gd" id="2_myhtw"]
+[ext_resource type="PackedScene" uid="uid://bno1bbsktwtt8" path="res://enemies/ranged/shooters/basic_shooter.tscn" id="3_53pgr"]
+[ext_resource type="PackedScene" uid="uid://4bjlne2f0iwv" path="res://enemies/ranged/shooters/spread_shooter.tscn" id="4_hlsx0"]
+[ext_resource type="PackedScene" uid="uid://cjii0aebj2eeo" path="res://enemies/ranged/shooters/sniper_shooter.tscn" id="5_ycrid"]
+[ext_resource type="PackedScene" uid="uid://darqnheyb4cf" path="res://enemies/special/suicide_bomber.tscn" id="6_0cmtb"]
+[ext_resource type="PackedScene" uid="uid://cgeglg8plfcut" path="res://enemies/ranged/aoe_dot_shooter.tscn" id="7_371vg"]
+[ext_resource type="PackedScene" uid="uid://d0vncwxtl6wlm" path="res://enemies/ranged/summoner_enemy.tscn" id="8_kkxd8"]
+[ext_resource type="PackedScene" uid="uid://dolhqva6arfjs" path="res://enemies/ranged/shooters/reflection_shooter.tscn" id="9_p0nj4"]
+[ext_resource type="PackedScene" uid="uid://cwjgu1eo76ek0" path="res://enemies/ranged/shooters/burst_shooter.tscn" id="10_jtwi5"]
+[ext_resource type="PackedScene" uid="uid://bj6iw06pnx22b" path="res://enemies/ranged/shooters/smite_shooter.tscn" id="11_216dp"]
+[ext_resource type="PackedScene" uid="uid://c2n7pwbombth1" path="res://enemies/ranged/bomber.tscn" id="12_wjo62"]
+[ext_resource type="PackedScene" uid="uid://bn26uw2a530px" path="res://enemies/melee/jump_melee.tscn" id="13_f3bpd"]
+[ext_resource type="PackedScene" uid="uid://bcbyxbm1txx8i" path="res://enemies/melee/katana_enemy.tscn" id="14_bjcy3"]
+[ext_resource type="PackedScene" uid="uid://d2mkh4wjcesqf" path="res://enemies/melee/spike_enemy.tscn" id="15_ovsga"]
+[ext_resource type="PackedScene" uid="uid://dkfo4df0de0hj" path="res://enemies/melee/paladin_enemy.tscn" id="16_ipmtm"]
+[ext_resource type="PackedScene" uid="uid://cps8a5ofc76u7" path="res://enemies/melee/hammer_enemy.tscn" id="17_4wrir"]
+[ext_resource type="AudioStream" uid="uid://dqgqfnxk30jxa" path="res://assets/sounds/music/grand_priest_boss.ogg" id="18_hlsx0"]
+[ext_resource type="PackedScene" uid="uid://cpl57oxxurp1r" path="res://enemies/bosses/grand_priest.tscn" id="18_vpquu"]
+
+[sub_resource type="Resource" id="Resource_nnbw8"]
+script = ExtResource("2_myhtw")
+enemies = Array[PackedScene]([ExtResource("3_53pgr"), ExtResource("3_53pgr")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_ohud8"]
+script = ExtResource("2_myhtw")
+enemies = Array[PackedScene]([ExtResource("3_53pgr"), ExtResource("4_hlsx0"), ExtResource("5_ycrid"), ExtResource("6_0cmtb")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_ke7wk"]
+script = ExtResource("2_myhtw")
+enemies = Array[PackedScene]([ExtResource("7_371vg"), ExtResource("8_kkxd8"), ExtResource("9_p0nj4")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_o22bf"]
+script = ExtResource("2_myhtw")
+enemies = Array[PackedScene]([ExtResource("10_jtwi5"), ExtResource("11_216dp"), ExtResource("12_wjo62"), ExtResource("6_0cmtb")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_x6bhe"]
+script = ExtResource("2_myhtw")
+enemies = Array[PackedScene]([ExtResource("13_f3bpd"), ExtResource("14_bjcy3"), ExtResource("15_ovsga")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_oulp8"]
+script = ExtResource("2_myhtw")
+enemies = Array[PackedScene]([ExtResource("16_ipmtm"), ExtResource("17_4wrir"), ExtResource("6_0cmtb")])
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[sub_resource type="Resource" id="Resource_cbbol"]
+script = ExtResource("2_myhtw")
+enemies = Array[PackedScene]([ExtResource("18_vpquu")])
+is_boss = true
+custom_song = ExtResource("18_hlsx0")
+metadata/_custom_type_script = "uid://dabdihv58cuif"
+
+[resource]
+script = ExtResource("1_63yt4")
+waves = Array[ExtResource("2_myhtw")]([SubResource("Resource_nnbw8"), SubResource("Resource_ohud8"), SubResource("Resource_ke7wk"), SubResource("Resource_o22bf"), SubResource("Resource_x6bhe"), SubResource("Resource_oulp8"), SubResource("Resource_cbbol")])
+title = "Day of reckoning"
+metadata/_custom_type_script = "uid://ci1gxk5avjk8k"

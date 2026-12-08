@@ -21,7 +21,7 @@ func _ready() -> void:
 	min_range = 300
 	attack_range = 1000
 	attack_cooldown = 1
-	damage = 10
+	damage = 4
 	possessable = false
 	$ability_cooldown.wait_time = 10
 	ability_duration = min(5 * difficulty, 7)
