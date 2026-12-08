@@ -21,7 +21,7 @@ func _ready() -> void:
 	min_range = 300
 	attack_range = 1000
 	attack_cooldown = 1
-	damage = 2
+	damage = 4
 	possessable = false
 	$ability_cooldown.wait_time = 10
 	ability_duration = min(5 * difficulty, 7)
@@ -124,7 +124,7 @@ func spawn_laser(direction : Vector2):
 	if result:
 		var l: Node2D = LASER.instantiate()
 		l.target_group = "ally"  
-		l.damage = 10
+		l.damage = damage
 		
 		get_tree().current_scene.add_child(l)
 		l.emit_signal("setup",1, start, result.position, 20)
@@ -213,7 +213,7 @@ func shoot_bullet(direction : Vector2, bullet_speed : int) -> void:
 	var b = BASIC_BULLET.instantiate()
 	b.global_position = $weapon/spr/origin.global_position
 	b.direction = direction
-	b.damage = 10
+	b.damage = damage
 	b.speed = bullet_speed * difficulty
 	b.attacking_group = "ally"
 	get_tree().current_scene.add_child(b)
