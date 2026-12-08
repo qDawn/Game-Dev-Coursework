@@ -87,7 +87,10 @@ func generate_enemies() -> void:
 func spawn_spawner(enemy_resource : PackedScene) -> void:
 	var enemy_spawn_ui: EnemySpawner = load(ENEMY_SPAWNER).instantiate()
 	enemy_spawn_ui.enemy = enemy_resource
-	enemy_spawn_ui.global_position = get_valid_enemy_spawn_position()
+	if boss_prepped:
+		enemy_spawn_ui.global_position = Vector2.ZERO
+	else:
+		enemy_spawn_ui.global_position = get_valid_enemy_spawn_position()
 	add_child(enemy_spawn_ui)
 
 ## Method for spawning an enemy
@@ -144,9 +147,9 @@ func _begin_intermission() -> void:
 		else: generate_enemies()
 	else:
 		current_wave = waves.pop_front()
+		if current_wave.is_boss: boss_prepped = true
 		for enemy: PackedScene in current_wave.enemies:
 			spawn_spawner(enemy)
-		if current_wave.is_boss: boss_prepped = true
 		if waves.is_empty(): $"../cam/ui".show_message("FINAL WAVE INCOMING!", 3.0)
 		
 	start(intermission_time)
