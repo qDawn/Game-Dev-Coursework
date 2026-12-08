@@ -24,6 +24,7 @@ streams_count = 1
 stream_0/stream = ExtResource("3_g1dw6")
 
 [node name="Player" type="CharacterBody2D" unique_id=737089679 groups=["ally", "player"]]
+collision_layer = 5
 collision_mask = 128
 slide_on_ceiling = false
 script = ExtResource("1_4flbx")
@@ -78,7 +79,7 @@ stream = ExtResource("7_boad6")
 
 [node name="SpiritBloodParticle" parent="." unique_id=508475414 instance=ExtResource("8_rgyib")]
 
-[node name="AbsoringSoulParticle" parent="." unique_id=293662463 instance=ExtResource("9_hg6s5")]
+[node name="AbsorbingSoulParticle" parent="." unique_id=1114714587 instance=ExtResource("9_hg6s5")]
 
 [connection signal="heal" from="." to="." method="_on_heal"]
 [connection signal="timeout" from="invincible_timer" to="." method="_on_invincible_timer_timeout"]

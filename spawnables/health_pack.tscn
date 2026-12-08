@@ -7,6 +7,7 @@
 size = Vector2(67.0625, 56.4375)
 
 [node name="HealthPack" type="Area2D" unique_id=1355333140]
+collision_mask = 5
 script = ExtResource("1_drx10")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=743461006]
