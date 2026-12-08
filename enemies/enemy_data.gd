@@ -18,7 +18,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									"first_appearance": 2,
 									'title': "Candle carrier",
 									'weapon_desc': "Candle- fires a spread of shots.",
-									'ability_desc': "Every third shot, the fires split into more fire!",
+									'ability_desc': "Every third shot, the fires split into more fire on impact.",
 									'desc': "Those candles, how do they never go out? Just what could they be made of?\nCandle carrier says 'That's a trade secret. But if you really wanna know, ask the holy water peddler.'",
 									'theme': "res://assets/sounds/themes/priest_theme.ogg"},
 
@@ -45,7 +45,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									"first_appearance": 6,
 									'title': "Soldier of the holy empire",
 									'weapon_desc': "Standard-issue sword- A well-balanced melee weapon.",
-									'ability_desc': "Leaps into the air and slams down, stunning whoever it lands on and dealing damage.",
+									'ability_desc': "Leaps into the air and slams down, stunning whoever he lands on and dealing damage.",
 									'desc': "Hired straight from the Roman holy empire, you might be wondering just how this fighter is able to hit ghosts?\n'I just pour the water that peddler sells all over my sword', he says.\n'I mean, yeah, it is kinda pricey to do it every hour, but at least it's not ME paying for it, it's the church'.",
 									'theme': "res://assets/sounds/themes/soldier_theme.ogg"},
 									
@@ -54,7 +54,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									"first_appearance": 8,
 									'title': "Monk",
 									'weapon_desc': "Mala beads- fires a burst of shots from a medium range.",
-									'ability_desc': "Increases burst count, and attack speed. Can stack up to 3 times. Passive: Every attack has a 10% chance to activate the ability.",
+									'ability_desc': "Increases burst count, and attack speed; can stack up to 3 times\nPassive: Enlightenment- rvery attack has a 10% chance to activate the ability.",
 									'desc': "Hired from the secluded mountains in China, he spends his time sitting on a mat meditating.\nHe doesn't actually care about the prophecy of the 'evil spirit'.\nHe's just helping because he's bored out of his mind from meditating.",
 									'theme': "res://assets/sounds/themes/monk_theme.ogg"},
 									
@@ -63,7 +63,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									"first_appearance": 9,
 									'title': "Miko",
 									'weapon_desc': "Talisman wand- fires a single shot from a medium range.",
-									'ability_desc': "Marks the ground. after a short delay, opponents caught in the area take big damage.",
+									'ability_desc': "Marks the ground with a talisman. after a short delay, opponents caught in the area take big damage.",
 									'desc': "Hired from a shrine in a small village in Japan, you'd think that after the appearance of the 'Prophesized evil spirit' more people would start visiting her shrine.\nBut alas, it looks like it's going to be another day without any visitors or donations...",
 									'theme': "res://assets/sounds/themes/miko_theme.ogg"},
 
@@ -81,7 +81,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									"first_appearance": 12,
 									'title': "Woo-Chi- The bamboo-hatted",
 									'weapon_desc': "3-Tiger sword- a fast melee weapon.",
-									'ability_desc': "Enhances the next attack to deal double damage. On kill: instantly refreshes ability.",
+									'ability_desc': "Enhances the next attack to deal double damage; on kill: instantly refreshes ability.\nPassive: Yield my blood- defies death once.",
 									'desc': "Hired from the backstreets of a small village in Korea, it is said that no one has ever peeked under his hat and lived to tell the tale.\n'Some things are just better left alone.', He says.",
 									'theme': "res://assets/sounds/themes/katana_theme.ogg"},
 									
@@ -108,7 +108,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									"first_appearance": 16,
 									'title': "Priest ball",
 									'weapon_desc': "Balling- Opponents that get too close take continuous damage.",
-									'ability_desc': "Increased bounciness for a short period.",
+									'ability_desc': "Increased bounciness for a short period.\nPassive: Bizarre ball- Immune to status effects",
 									'desc': "'For the record', he says,'I NEVER agreed to participate in this experiment'.\nI just find it bizarre why the holy lord would want something like this...",
 									'theme': "res://assets/sounds/themes/spikey_theme.ogg"},
 									
@@ -126,7 +126,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									"first_appearance": 19,
 									'title': "Knight",
 									'weapon_desc': "Spear/Greatsword- long-ranged melee weapons.",
-									'ability_desc': "Gives itself a barrier and switches to a heavier blade.",
+									'ability_desc': "Mounts a horse to gain increased movement speed, a heavier blade and a barrier.",
 									'desc': "A lone, wandering knight that was hired shortly after his old boss was killed, despite his menacing appearance, underneath his mask lies a kind soul.\nHe often collaborates with local Priests to buy young followers gifts during Chistmas.",
 									'theme': "res://assets/sounds/themes/paladin_theme.ogg"},
 									
@@ -135,7 +135,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									"first_appearance": 20,
 									'title': "Royal hammer guard",
 									'weapon_desc': "Hammer- A slow, but powerful melee weapon.",
-									'ability_desc': "After charging up, slams the ground, stunning anyone within range.",
+									'ability_desc': "After charging up, slams the ground, stunning anyone within range and dealing big damage.",
 									'desc':"Hired from a small town in America, he's quite eager to get this whole 'evil spirit' ordeal sorted as quickly as possible.\nSupposedly, he has a highly anticipated game- Grand Priest Ascension VI- waiting for him in his mailbox.",
 									'theme': "res://assets/sounds/themes/hammer_theme.ogg"},
 									]
