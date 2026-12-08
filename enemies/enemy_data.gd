@@ -73,7 +73,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Taoist",
 									'weapon_desc': "Paper talisman- throws explosive paper talismans.",
 									'ability_desc': "Throws an extra large talisman that explodes after a delay (if not touched).",
-									'desc': "Hired from from a secluded cave in an unknown location in Asia, folks often compliment his luscious hair and ask him what his secret is.\n'My secret? Well, there isn't really a secret. It's mostly just genetics; I don't do anything special~'",
+									'desc': "Hired from a secluded cave in an unknown location in Asia, folks often compliment his luscious hair and ask him what his secret is.\n'My secret? Well, there isn't really a secret. It's mostly just genetics; I don't do anything special~'",
 									'theme': "res://assets/sounds/themes/bomber_theme.ogg"},
 
 									{"resource": "res://enemies/melee/katana_enemy.tscn", 
