@@ -35,6 +35,7 @@ func _on_victory() -> void:
 	bgm_tween.tween_callback(func(): get_tree().call_deferred("change_scene_to_file","res://menus/victory_menu.tscn"))
 
 func _set_player_statistics() -> void:
+	if %Player: score += %Player.current_health*200*PlayerInfo.difficulty
 	PlayerInfo.last_score = score
 	PlayerInfo.last_kills = kills
 	PlayerInfo.last_time_taken = time_taken
