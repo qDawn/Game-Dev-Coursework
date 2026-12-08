@@ -14,11 +14,11 @@ var bullet_arms: int = 2
 var fire_interval: float = 0.4
 var turn_speed: float = 1.2
 var bullet_speed: float = 200
-var bullet_damage: float = 10
+var bullet_damage: float = 3
 
 var current_minions: Array[Enemy] = []
 var shield_up: bool = true
-var minion_spawn_count: int = 3
+var minion_spawn_count: int = 2
 
 var spiral_angle: float = 0
 var fire_clock: float = 0
@@ -66,7 +66,8 @@ func summon_minions(qty: int) -> void:
 	$'../cam/ui'.show_message("Take down the minions to break her shield!", 2)
 	for i in range(qty):
 		var minion: Enemy = load(minion_types.pick_random()).instantiate()
-		minion.global_position = Vector2(global_position.x + randf_range(-600,600), global_position.y + randf_range(-600,600))
+		minion.global_position = Vector2(global_position.x + randf_range(-200,200), global_position.y + randf_range(-200,200))
+		minion.difficulty_scale()
 		get_tree().current_scene.call_deferred("add_child", minion)
 		minion.difficulty_scale()
 		current_minions.append(minion)
