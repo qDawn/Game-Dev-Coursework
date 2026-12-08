@@ -16,6 +16,8 @@ func _ready() -> void:
 	ability_duration = 7
 	ability_cooldown = 12
 	
+	score = 20
+	
 	
 ##This method describes how the enemy attacks
 func _on_attack(direction: Vector2) -> bool:

@@ -19,6 +19,7 @@ func _ready() -> void:
 	bullet_speed = 500
 	#damage
 	damage = 4
+	score = 20
 
 ##This method describes how the enemy attacks
 func _on_attack(direction: Vector2) -> bool:

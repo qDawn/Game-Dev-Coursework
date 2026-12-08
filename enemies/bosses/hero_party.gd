@@ -11,6 +11,7 @@ func _ready() -> void:
 	attack_cooldown = 2
 	damage = 0
 	possessable = false
+	score = 800
 	
 func _process(_delta: float) -> void:
 	pass
@@ -23,6 +24,7 @@ func _on_take_damage(d: float, _pos : Vector2 = global_position) -> void:
 	if self.current_health < 0:
 		if get_tree().current_scene.get_node('Player').possession_target:
 			get_tree().current_scene.get_node('Player').emit_signal("cancel_possession")
+		get_tree().current_scene.add_score(score)
 		queue_free()
 
 func _on_heal(h: float) -> void:

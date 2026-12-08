@@ -27,6 +27,7 @@ func _ready() -> void:
 	ability_duration = 4
 	inaccuracy = BASE_INACCURACY
 	default_bullet = load("res://projectiles/basic_bullet_bead.tscn")
+	score = 20
 
 func _on_attack(direction: Vector2) -> bool:
 	if not super(direction): return false

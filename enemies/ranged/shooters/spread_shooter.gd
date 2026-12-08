@@ -27,6 +27,7 @@ func _ready() -> void:
 	#how fast the bullet is
 	bullet_speed = 500
 	default_bullet = load("res://projectiles/basic_bullet_fire.tscn")
+	score = 20
 
 ##This method describes how the enemy attacks
 func _on_attack(direction: Vector2) -> bool:

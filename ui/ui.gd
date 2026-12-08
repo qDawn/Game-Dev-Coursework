@@ -15,11 +15,10 @@ signal ability_changed
 @onready var vignette: TextureRect = $vignette
 
 const SCORE_INCREASE_UI = preload("uid://cluut2see3vy")
-
-
 var last_score: int = 0
 var boss_dividers: Array[ColorRect] = []
 var message_tween: Tween
+var score_messages: Array[float] = []
 
 func _ready() -> void:
 	connect("health_changed",on_health_changed)
@@ -27,7 +26,6 @@ func _ready() -> void:
 	connect("score_changed",on_score_changed)
 	connect("ability_changed",on_ability_changed)
 	emit_signal("health_changed")
-	emit_signal("score_changed")
 
 func _process(_delta: float) -> void:
 	if not get_tree().current_scene.has_node("Player"): return
@@ -118,7 +116,6 @@ func on_score_changed() -> void:
 	add_child(display)
 	last_score = get_tree().current_scene.score
 	score_label_raw.text = str(last_score)
-	
 	
 ## method to adjust the ability ui
 func on_ability_changed(fill_fraction: float) -> void:

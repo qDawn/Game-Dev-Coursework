@@ -34,7 +34,7 @@ func _ready() -> void:
 	max_health = 300 * difficulty
 	
 	current_health = max_health
-	score = 2000
+	score = 600
 	$weapon.hide()
 	state = "shielded"
 	global_position = Vector2.ZERO

@@ -20,6 +20,7 @@ func _ready() -> void:
 	ability_duration = 3
 	ability_cooldown = 8
 	$sprite.texture = default_sprite
+	score = 40
 
 func _process(delta: float) -> void:
 	super(delta)

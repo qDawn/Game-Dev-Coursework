@@ -16,6 +16,7 @@ func _ready() -> void:
 	bullet_speed = 400
 	attack_cooldown = 1.5
 	default_bullet = load("res://projectiles/basic_bullet_reflector.tscn")
+	score = 30
 
 func _process(delta : float) -> void:
 	super(delta)

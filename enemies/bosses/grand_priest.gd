@@ -26,6 +26,7 @@ func _ready() -> void:
 	$ability_cooldown.wait_time = 10
 	ability_duration = min(5 * difficulty, 7)
 	$CrossAreaParticle.set_sphere_radius($collision_shape.shape.get_rect().size.y)
+	score = 1000
 	
 func _process(delta: float) -> void:
 	super(delta)

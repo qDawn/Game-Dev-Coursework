@@ -22,6 +22,7 @@ func _ready() -> void:
 	#how long the ability lasts
 	ability_duration = 2
 	default_bullet = load("res://projectiles/basic_bullet_salt.tscn")
+	score = 10
 
 ##This method describes how the enemy attacks
 func _on_attack(direction: Vector2) -> bool:

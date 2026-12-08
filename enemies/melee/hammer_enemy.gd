@@ -19,6 +19,7 @@ func _ready() -> void:
 	attack_cooldown = 1.5
 	_build_stun_circle()
 	super()
+	score = 50
 
 func _process(delta: float) -> void:
 	if state != "dead" and state != "possessed" and target:

@@ -17,6 +17,7 @@ func _ready() -> void:
 	attack_range = 500
 	damage = 8
 	attack_cooldown = 3
+	possessable = false
 
 func _on_attack(direction: Vector2) -> bool:
 	if get_tree().current_scene.get_node('%Player').possession_target and get_tree().current_scene.get_node('%Player').possession_target.is_in_group("hero_party"): 

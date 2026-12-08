@@ -19,6 +19,7 @@ func _ready() -> void:
 	attack_cooldown = 2
 	damage = 8
 	ability_cooldown = 8
+	score = 20
 
 func _process(delta: float) -> void:
 	if state == "alive" and is_instance_valid(target) and not effects.has("stun"):

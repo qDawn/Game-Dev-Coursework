@@ -20,13 +20,18 @@ script = ExtResource("2_6qga5")
 scale = Vector2(1, 1)
 texture = ExtResource("3_bpjof")
 
-[node name="sprite" parent="." index="1" unique_id=1078032425]
+[node name="aura" parent="." index="1" unique_id=50160462]
+visible = true
+position = Vector2(2, -46.999996)
+scale = Vector2(1, 1.234375)
+
+[node name="sprite" parent="." index="2" unique_id=1078032425]
 texture = ExtResource("3_5rgb7")
 
-[node name="exclamation" parent="." index="2" unique_id=1048159492]
+[node name="exclamation" parent="." index="3" unique_id=1048159492]
 position = Vector2(38, -94)
 
-[node name="collision_shape" parent="." index="3" unique_id=1561700062]
+[node name="collision_shape" parent="." index="5" unique_id=1561700062]
 position = Vector2(-1.5, -14)
 shape = SubResource("RectangleShape2D_74gmm")
 
@@ -37,16 +42,6 @@ position = Vector2(0, -33)
 position = Vector2(-1.500001, -44)
 shape = SubResource("RectangleShape2D_sc3sy")
 
-[node name="weapon" parent="." index="13" unique_id=911033185]
-position = Vector2(0, -33)
-
-[node name="spr" parent="weapon" index="0" unique_id=2048158550]
-position = Vector2(72, 2)
-texture = ExtResource("4_ch217")
-
-[node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
-position = Vector2(-42, -1)
-
 [node name="dialogue" type="Label" parent="." index="15" unique_id=971736996]
 visible = false
 offset_left = -200.0
@@ -56,3 +51,13 @@ offset_bottom = -131.0
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
 text = "I... I can't hurt my friends!"
+
+[node name="weapon" parent="." index="17" unique_id=911033185]
+position = Vector2(0, -33)
+
+[node name="spr" parent="weapon" index="0" unique_id=2048158550]
+position = Vector2(72, 2)
+texture = ExtResource("4_ch217")
+
+[node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
+position = Vector2(-42, -1)

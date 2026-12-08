@@ -27,6 +27,8 @@ func _ready() -> void:
 	damage = 3
 	default_bullet = load("res://projectiles/basic_bullet_paper_doll.tscn")
 	
+	score = 20
+	
 
 func _process(delta : float) -> void:
 	super(delta)

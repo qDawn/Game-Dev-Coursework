@@ -13,6 +13,7 @@ func _ready() -> void:
 	attack_cooldown = 1
 	ability_duration = 1
 	super()
+	score = 30
 
 func _process(delta: float) -> void:
 	super(delta)

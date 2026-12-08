@@ -11,3 +11,4 @@ func _ready() -> void:
 	attack_range = 70
 	damage = 3*min(boost,1.5)
 	attack_cooldown = 1.2
+	score = 5

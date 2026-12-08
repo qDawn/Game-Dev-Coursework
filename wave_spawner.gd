@@ -60,7 +60,7 @@ func _process(_delta: float) -> void:
 				else:
 					status_text = "Clear the wave!"
 			if alive_enemy_count() == 0 and not get_tree().get_nodes_in_group("enemy_spawner"): 
-				_finish_wave(true)
+				_finish_wave()
 		
 		Stage.BOSS:
 			status_text = "Defeat the boss!"
@@ -136,7 +136,7 @@ func _on_timeout() -> void:
 			stage = Stage.ACTIVE
 			
 		Stage.ACTIVE: 
-			_finish_wave(false)
+			_finish_wave()
 
 func _begin_intermission() -> void:
 	stage = Stage.INTERMISSION
@@ -154,10 +154,7 @@ func _begin_intermission() -> void:
 		
 	start(intermission_time)
 
-func _finish_wave(cleared: bool) -> void:
-	if cleared: 
-		get_tree().current_scene.add_score(50 * wave)
-	
+func _finish_wave() -> void:
 	if not PlayerInfo.endless and waves.is_empty():
 		stage = Stage.END
 		PlayerInfo.increment_level()
@@ -166,10 +163,9 @@ func _finish_wave(cleared: bool) -> void:
 		Engine.time_scale = 1
 		$"..".emit_signal("victory")
 		return
-		
 	wave += 1
 	_begin_intermission()
 
 func _boss_defeated() -> void:
 	$"../cam/ui".show_message("BOSS DEFEATED", 3.0, Color.YELLOW)
-	_finish_wave(true)
+	_finish_wave()

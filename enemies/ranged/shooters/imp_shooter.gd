@@ -13,6 +13,7 @@ func _ready() -> void:
 	attack_cooldown = 1.5
 	bullet_speed = 200*min(boost,1.5)
 	default_bullet = load("res://projectiles/basic_bullet_spirit.tscn")
+	score = 5
 
 func _on_attack(_direction: Vector2) -> bool:
 	if not super(_direction): return false

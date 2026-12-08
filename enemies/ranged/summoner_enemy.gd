@@ -25,6 +25,7 @@ func _ready() -> void:
 	default_bullet = load("res://projectiles/basic_bullet_spirit.tscn")
 	#Particle area radius is changed to match summon_circle radius
 	$SummonAreaParticle.set_sphere_radius($summon_circle.texture.get_height() / 8)
+	score = 30
 
 func _physics_process(delta: float) -> void:
 	if not $ability_active.is_stopped(): return
