@@ -127,7 +127,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Knight",
 									'weapon_desc': "Spear/Greatsword- long-ranged melee weapons.",
 									'ability_desc': "Mounts a horse to gain increased movement speed, a heavier blade and a barrier.",
-									'desc': "A lone, wandering knight that was hired shortly after his old boss was killed, despite his menacing appearance, underneath his mask lies a kind soul.\nHe often collaborates with local Priests to buy young followers gifts during Chistmas.",
+									'desc': "A lone, wandering knight that was hired shortly after his old boss was killed. Despite his menacing appearance, underneath his mask lies a kind soul.\nHe often collaborates with local Priests to buy young followers gifts during Chistmas.",
 									'theme': "res://assets/sounds/themes/paladin_theme.ogg"},
 									
 									{"resource": "res://enemies/melee/hammer_enemy.tscn", 
