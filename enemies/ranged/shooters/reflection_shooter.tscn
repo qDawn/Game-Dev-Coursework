@@ -50,6 +50,7 @@ visible = false
 
 [node name="ability_down" type="AudioStreamPlayer2D" parent="." index="21" unique_id=154958618]
 stream = ExtResource("6_m5lwi")
+bus = &"sfx"
 
 [node name="ability_sfx" parent="." index="22" unique_id=377031304]
 stream = ExtResource("6_bdalb")
@@ -57,5 +58,6 @@ volume_db = 0.0
 
 [node name="deflection_sfx" type="AudioStreamPlayer2D" parent="." index="23" unique_id=729843481]
 stream = SubResource("AudioStreamRandomizer_ncer4")
+bus = &"sfx"
 
 [connection signal="area_entered" from="reflect_area" to="." method="_on_reflect_area_area_entered"]

@@ -62,6 +62,7 @@ func _explode() -> void:
 			entity.emit_signal("take_damage", damage)
 			
 	var player: AudioStreamPlayer = AudioStreamPlayer.new()
+	player.bus = &"sfx"
 	player.stream = load("res://assets/sounds/sfx/explosion.ogg")
 	player.finished.connect(player.queue_free)
 	get_tree().current_scene.add_child(player)

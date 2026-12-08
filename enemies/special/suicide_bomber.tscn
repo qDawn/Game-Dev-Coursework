@@ -34,6 +34,7 @@ position = Vector2(22, 18)
 
 [node name="bomb_timer_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=969573620]
 stream = ExtResource("4_uh4q6")
+bus = &"sfx"
 
 [node name="nav" parent="." index="24" unique_id=1534320941]
 path_desired_distance = 0.1

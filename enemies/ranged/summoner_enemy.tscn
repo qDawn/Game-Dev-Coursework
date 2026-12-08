@@ -59,6 +59,7 @@ volume_db = 0.0
 [node name="summon_sfx" type="AudioStreamPlayer2D" parent="." index="23" unique_id=555765193]
 stream = ExtResource("7_rmq8h")
 volume_db = -2.0
+bus = &"sfx"
 
 [node name="SummonAreaParticle" parent="." index="24" unique_id=508475414 instance=ExtResource("8_3o12l")]
 position = Vector2(0, 33)

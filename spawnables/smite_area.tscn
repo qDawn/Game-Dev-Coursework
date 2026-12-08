@@ -26,6 +26,7 @@ autostart = true
 
 [node name="chargeup_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1434540944]
 stream = ExtResource("3_g8xqg")
+bus = &"sfx"
 
 [node name="CrossAreaParticle" parent="." unique_id=508475414 instance=ExtResource("4_kkdob")]
 

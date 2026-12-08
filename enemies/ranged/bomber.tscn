@@ -47,5 +47,6 @@ stream = SubResource("AudioStreamRandomizer_mcdqf")
 
 [node name="throw_sfx" type="AudioStreamPlayer2D" parent="." index="19" unique_id=50433925]
 stream = SubResource("AudioStreamRandomizer_ncer4")
+bus = &"sfx"
 
 [connection signal="timeout" from="attack_cooldown" to="." method="_on_attack_cooldown_timeout"]

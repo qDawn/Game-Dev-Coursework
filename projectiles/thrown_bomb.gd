@@ -59,6 +59,7 @@ func _on_fuse_timer_timeout() -> void:
 			body.emit_signal("take_damage", damage)
 	if not sound:
 		var player: AudioStreamPlayer = AudioStreamPlayer.new()
+		player.bus = &"sfx"
 		player.stream = load("res://assets/sounds/sfx/bomb_explosion.ogg")
 		player.finished.connect(player.queue_free)
 		get_tree().current_scene.add_child(player)

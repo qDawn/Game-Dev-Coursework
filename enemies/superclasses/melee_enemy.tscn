@@ -47,6 +47,7 @@ texture = ExtResource("4_oi2bk")
 
 [node name="attack_sfx" type="AudioStreamPlayer2D" parent="." index="19" unique_id=1177528144]
 stream = SubResource("AudioStreamRandomizer_ncer4")
+bus = &"sfx"
 
 [connection signal="area_entered" from="weapon_collision/melee_collision_area" to="." method="_on_melee_collision_area_area_entered"]
 [connection signal="body_entered" from="weapon_collision/melee_collision_area" to="." method="_on_melee_collision_area_body_entered"]

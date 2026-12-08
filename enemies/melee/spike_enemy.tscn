@@ -46,5 +46,6 @@ visible = false
 
 [node name="bounce_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=95739465 groups=["sfx"]]
 stream = SubResource("AudioStreamRandomizer_qstu6")
+bus = &"sfx"
 
 [connection signal="timeout" from="damage_timer" to="." method="_on_damage_timer_timeout"]

@@ -373,5 +373,6 @@ one_shot = true
 stream = SubResource("AudioStreamOggVorbis_4t6hg")
 volume_db = -5.0
 autoplay = true
+bus = &"bgm"
 
 [connection signal="timeout" from="next_action_timer" to="." method="_on_next_action_timer_timeout"]

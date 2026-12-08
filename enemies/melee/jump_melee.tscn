@@ -55,6 +55,7 @@ position = Vector2(-29.999998, -9.536743e-07)
 
 [node name="ground_slam" type="AudioStreamPlayer2D" parent="." index="21" unique_id=83512907]
 stream = ExtResource("6_n0gsp")
+bus = &"sfx"
 
 [node name="ability_sfx" parent="." index="22" unique_id=377031304]
 stream = ExtResource("6_m4fy7")

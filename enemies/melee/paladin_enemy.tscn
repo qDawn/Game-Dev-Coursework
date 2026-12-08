@@ -66,6 +66,7 @@ volume_db = -3.0
 
 [node name="ability_down" type="AudioStreamPlayer2D" parent="." index="23" unique_id=1699778843 groups=["sfx"]]
 stream = ExtResource("7_xwp62")
+bus = &"sfx"
 
 [node name="ability_dialogue" type="Label" parent="." index="24" unique_id=1363843896]
 self_modulate = Color(1, 1, 1, 0)

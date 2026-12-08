@@ -29,3 +29,4 @@ wait_time = 8.0
 
 [node name="shoot_sfx" type="AudioStreamPlayer2D" parent="." index="16" unique_id=1912988216 groups=["sfx"]]
 stream = SubResource("AudioStreamRandomizer_qjkh3")
+bus = &"sfx"

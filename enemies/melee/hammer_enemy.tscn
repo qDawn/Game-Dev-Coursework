@@ -68,5 +68,6 @@ volume_db = 3.0
 
 [node name="ground_slam_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=922334143]
 stream = ExtResource("6_qlytt")
+bus = &"sfx"
 
 [connection signal="timeout" from="attack_cooldown" to="." method="_on_attack_cooldown_timeout"]
