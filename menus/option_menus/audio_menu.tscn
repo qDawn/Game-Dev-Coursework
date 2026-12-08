@@ -29,7 +29,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="BGM" type="CheckButton" parent="Control" unique_id=1720182986]
+[node name="bgm" type="CheckButton" parent="Control" unique_id=1720182986]
 layout_mode = 0
 offset_left = 75.0
 offset_top = 75.0
@@ -37,5 +37,14 @@ offset_right = 234.0
 offset_bottom = 150.0
 theme_override_font_sizes/font_size = 48
 text = "BGM"
+
+[node name="sfx" type="CheckButton" parent="Control" unique_id=365426686]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 211.0
+offset_right = 213.0
+offset_bottom = 286.0
+theme_override_font_sizes/font_size = 48
+text = "SFX"
 
 [connection signal="pressed" from="Return" to="." method="_on_return_pressed"]

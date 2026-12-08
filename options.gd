@@ -62,8 +62,9 @@ func load_audio() -> void:
 	if !config.has_section("audio"):return
 	for audio in config.get_section_keys("audio"):
 		var val = config.get_value("audio", audio)
-		audio_option[audio] = val
-		
+		audio_option[audio] = val	
+		var bus_index = AudioServer.get_bus_index(audio)
+		AudioServer.set_bus_mute(bus_index, !val)
 # Returns false if particle is toggled off. True otherwise
 func particle_toggled(particle : String) -> bool:
 	if !particle_option.has(particle):

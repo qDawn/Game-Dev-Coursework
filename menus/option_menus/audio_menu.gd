@@ -13,6 +13,8 @@ func _on_check_button_pressed(button : CheckButton):
 	var val = button.button_pressed
 	Options.set_option_bool("audio", button.name, val)
 	Options.audio_option[button.name] = val
+	var bus_index = AudioServer.get_bus_index(button.name)
+	AudioServer.set_bus_mute(bus_index, !val)
 	
 func _on_return_pressed() -> void:
 	get_parent().get_node("OptionMenu").show()
