@@ -16,21 +16,32 @@ texture = ExtResource("2_1cph0")
 offset_left = -576.0
 offset_top = -192.0
 offset_right = -192.0
+offset_bottom = 64.0
 
-[node name="score_label" type="Label" parent="Panel" unique_id=1628175134]
+[node name="final_score_label" type="Label" parent="Panel" unique_id=664721162]
 layout_mode = 0
 offset_right = 384.0
 offset_bottom = 64.0
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
-text = "Final Score:"
+text = "Final score:"
 vertical_alignment = 1
 
-[node name="kills_label" type="Label" parent="Panel" unique_id=1201619607]
+[node name="score_label" type="Label" parent="Panel" unique_id=1628175134]
 layout_mode = 0
 offset_top = 64.0
 offset_right = 384.0
 offset_bottom = 128.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Score:"
+vertical_alignment = 1
+
+[node name="kills_label" type="Label" parent="Panel" unique_id=1201619607]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 384.0
+offset_bottom = 192.0
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
 text = "Enemies defeated:"
@@ -38,9 +49,9 @@ vertical_alignment = 1
 
 [node name="time_label" type="Label" parent="Panel" unique_id=2041985614]
 layout_mode = 0
-offset_top = 128.0
+offset_top = 192.0
 offset_right = 384.0
-offset_bottom = 192.0
+offset_bottom = 256.0
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
 text = "Time taken:"

@@ -47,40 +47,6 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
 text = "Main Menu"
 
-[node name="Panel" type="Panel" parent="." unique_id=1980990865]
-offset_left = -576.0
-offset_top = -192.0
-offset_right = -192.0
-
-[node name="score_label" type="Label" parent="Panel" unique_id=1372344419]
-layout_mode = 0
-offset_right = 384.0
-offset_bottom = 64.0
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 32
-text = "Final Score:"
-vertical_alignment = 1
-
-[node name="kills_label" type="Label" parent="Panel" unique_id=539493511]
-layout_mode = 0
-offset_top = 64.0
-offset_right = 384.0
-offset_bottom = 128.0
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 32
-text = "Enemies defeated:"
-vertical_alignment = 1
-
-[node name="time_label" type="Label" parent="Panel" unique_id=773177568]
-layout_mode = 0
-offset_top = 128.0
-offset_right = 384.0
-offset_bottom = 192.0
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 32
-text = "Time taken:"
-vertical_alignment = 1
-
 [node name="bgm" type="AudioStreamPlayer2D" parent="." unique_id=93239577]
 stream = SubResource("AudioStreamOggVorbis_y3rvq")
 autoplay = true
@@ -108,6 +74,51 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 30
 text = "Current difficulty"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="." unique_id=674544492]
+offset_left = -576.0
+offset_top = -192.0
+offset_right = -192.0
+offset_bottom = 64.0
+
+[node name="final_score_label" type="Label" parent="Panel" unique_id=998208782]
+layout_mode = 0
+offset_right = 384.0
+offset_bottom = 64.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Final score:"
+vertical_alignment = 1
+
+[node name="score_label" type="Label" parent="Panel" unique_id=694916648]
+layout_mode = 0
+offset_top = 64.0
+offset_right = 384.0
+offset_bottom = 128.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Score:"
+vertical_alignment = 1
+
+[node name="kills_label" type="Label" parent="Panel" unique_id=984561642]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 384.0
+offset_bottom = 192.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Enemies defeated:"
+vertical_alignment = 1
+
+[node name="time_label" type="Label" parent="Panel" unique_id=1004801532]
+layout_mode = 0
+offset_top = 192.0
+offset_right = 384.0
+offset_bottom = 256.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Time taken:"
 vertical_alignment = 1
 
 [connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]

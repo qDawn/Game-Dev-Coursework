@@ -19,30 +19,28 @@ func _ready() -> void:
 
 ## Method for when the player is defeated
 func _on_gameover() -> void:
-	PlayerInfo.last_level = PlayerInfo.current_level
-	PlayerInfo.last_score = score
-	PlayerInfo.last_kills = kills
-	PlayerInfo.last_time_taken = time_taken
-	PlayerInfo.add_high_score(score)
+	_set_player_statistics()
 	
 	var bgm_tween: Tween = create_tween()
 	bgm_tween.tween_property($bgm,"pitch_scale",0.01,2)
 	bgm_tween.tween_callback(func(): get_tree().call_deferred("change_scene_to_file","res://menus/death_menu.tscn"))
 
 func _on_victory() -> void:
+	_set_player_statistics()
 	PlayerInfo.last_level = PlayerInfo.current_level
-	PlayerInfo.last_score = score
-	PlayerInfo.last_kills = kills
-	PlayerInfo.last_time_taken = time_taken
-	PlayerInfo.add_high_score(score)
 	PlayerInfo.increment_level()
 	
 	var bgm_tween: Tween = create_tween()
 	bgm_tween.tween_property($bgm,"volume_db",-50,2)
 	bgm_tween.tween_callback(func(): get_tree().call_deferred("change_scene_to_file","res://menus/victory_menu.tscn"))
 
-func get_wave_points(wave_number: int) -> int:
-	return WAVE_BASE_POINTS + WAVE_BONUS_POINT_PER_WAVE * wave_number
+func _set_player_statistics() -> void:
+	PlayerInfo.last_score = score
+	PlayerInfo.last_kills = kills
+	PlayerInfo.last_time_taken = time_taken
+	PlayerInfo.last_final_score = (score + kills*10 + (max(200-time_taken,0))*10) * PlayerInfo.difficulty
+	PlayerInfo.add_high_score(round(PlayerInfo.last_final_score))
+
 
 ## Method to add to the total score
 func add_score(qty: int) -> void:

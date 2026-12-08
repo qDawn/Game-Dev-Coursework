@@ -31,13 +31,14 @@ texture = ExtResource("2_ij7vn")
 layout_mode = 0
 offset_left = -568.00006
 offset_top = -199.99998
-offset_right = -62.758545
+offset_right = -364.93454
 offset_bottom = -53.70923
 rotation = -0.06981317
 scale = Vector2(0.9, 1)
 theme_override_colors/font_color = Color(1, 0.5411765, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Top highscores:"
+horizontal_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2083926560]
 

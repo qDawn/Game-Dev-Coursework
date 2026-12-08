@@ -8,9 +8,11 @@ func _ready() -> void:
 	#difficulty loading
 	$difficulty_button.select(difficulty_to_index(PlayerInfo.difficulty))
 	
-	$Panel/score_label.text = "Final score: %s" % PlayerInfo.last_score
+	$Panel/final_score_label.text = "Final score: %s" % PlayerInfo.last_final_score
+	$Panel/score_label.text = "Score: %s" % PlayerInfo.last_score
 	$Panel/kills_label.text = "Enemies defeated: %s" % PlayerInfo.last_kills
 	$Panel/time_label.text = "Time taken: %s" % PlayerInfo.last_time_taken
+	
 
 func _on_difficulty_button_item_selected(index: int) -> void:
 	match index:

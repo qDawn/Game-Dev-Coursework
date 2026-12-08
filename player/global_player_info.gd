@@ -8,6 +8,7 @@ var last_level: int = 0
 var last_score: float = 0
 var last_kills: int = 0
 var last_time_taken: float = 0
+var last_final_score: float = 0
 
 var high_scores: Array[int] = []
 const SAVE_FILE_PATH: String = "user://high_scores.save"
