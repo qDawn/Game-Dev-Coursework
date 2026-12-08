@@ -28,11 +28,11 @@ func _process(delta: float) -> void:
 	if not $fuse_timer.is_stopped():
 		queue_redraw()
 
-func _physics_process(delta: float) -> void:
-	if not $fuse_timer.is_stopped():
-		velocity = Vector2.ZERO
-		return
-	super(delta)
+func _physics_process(_delta: float) -> void:
+	if $fuse_timer.is_stopped():
+		var direction: Vector2 = global_position.direction_to(target.global_position)
+		velocity = direction*speed
+		move_and_slide()
 
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	if !exploded and current_health - d <=0:

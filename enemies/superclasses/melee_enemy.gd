@@ -8,8 +8,8 @@ var direction_multiplier: float = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	super()
 	connect("attack_end", _on_attack_end)
+	super()
 
 func _on_attack(direction: Vector2) -> bool:
 	if not super(direction): return false

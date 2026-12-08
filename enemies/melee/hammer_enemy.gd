@@ -7,8 +7,6 @@ var winding_up: bool = false
 var wind_up_time: float = 1.5
 var weapon_directed_right : bool = true
 func _ready() -> void:
-
-	super()
 	# Keep whatever position was set on weapon/spr in the editor.
 	max_health = 50
 	current_health = 50
@@ -20,6 +18,7 @@ func _ready() -> void:
 	# The bat recovers in 0.5 seconds. This swing is slower, so the pause is longer.
 	attack_cooldown = 1.5
 	_build_stun_circle()
+	super()
 
 func _process(delta: float) -> void:
 	if state != "dead" and state != "possessed" and target:

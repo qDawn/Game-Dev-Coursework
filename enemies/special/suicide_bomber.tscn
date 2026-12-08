@@ -26,7 +26,7 @@ autostart = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="explosion_area" index="0" unique_id=707471908]
 shape = SubResource("CircleShape2D_ncer4")
 
-[node name="weapon" parent="." index="16" unique_id=911033185]
+[node name="weapon" parent="." index="17" unique_id=911033185]
 visible = false
 
 [node name="spr" parent="weapon" index="0" unique_id=2048158550]
@@ -34,6 +34,11 @@ position = Vector2(22, 18)
 
 [node name="bomb_timer_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=969573620]
 stream = ExtResource("4_uh4q6")
+
+[node name="nav" parent="." index="24" unique_id=1534320941]
+path_desired_distance = 0.1
+target_desired_distance = 0.1
+path_max_distance = 10.0
 
 [connection signal="timeout" from="fuse_timer" to="." method="_explode"]
 [connection signal="timeout" from="natural_timer" to="." method="_on_natural_timer_timeout"]

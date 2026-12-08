@@ -129,7 +129,6 @@ local_coords = true
 
 [node name="nav" type="NavigationAgent2D" parent="." unique_id=1534320941]
 path_postprocessing = 1
-avoidance_enabled = true
 radius = 100.0
 
 [connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]

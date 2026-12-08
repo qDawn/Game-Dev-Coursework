@@ -7,8 +7,8 @@ var current_enemy: Enemy
 var spawn_repeat : = false
 var current_id: int = 0
 
-@onready var enemy_list: ItemList = $CanvasLayer/enemy_list
-@onready var description: Label = $CanvasLayer/Panel/ScrollContainer/description
+@onready var enemy_list: ItemList = $enemy_list
+@onready var description: Label = $Panel/ScrollContainer/description
 
 func _ready() -> void:
 	for enemy: Dictionary in enemies:
@@ -54,10 +54,9 @@ func _spawn_preview(packed: PackedScene) -> void:
 
 ## Drops the previous enemy and anything it left in the room: shots, rocks, pools, beams, summons, damage numbers.
 func _clear_preview() -> void:
-	var keep: Array[String] = ["Camera2D", "training_dummy", "CanvasLayer", "walls"]
-	for child in get_children():
-		if child.name not in keep:
-			child.queue_free()
+	for enemy in get_tree().get_nodes_in_group("enemy"):
+		if enemy != $training_dummy:
+			enemy.queue_free()
 	_clear_root_effects()
 	_clear_root_effects.call_deferred()
 

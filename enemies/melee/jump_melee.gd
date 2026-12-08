@@ -4,7 +4,6 @@ var ability_damage_bonus: float = 2
 var base_speed: float = 250
 
 func _ready() -> void:
-	super()
 	max_health = 30
 	current_health = 30
 	speed = 250
@@ -13,6 +12,7 @@ func _ready() -> void:
 	damage = 6
 	attack_cooldown = 1
 	ability_duration = 1
+	super()
 
 func _process(delta: float) -> void:
 	super(delta)
