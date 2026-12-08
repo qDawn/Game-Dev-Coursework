@@ -203,6 +203,9 @@ func _on_possession() -> void:
 	var theme_player: ThemePlayer = get_tree().current_scene.get_node_or_null("theme_player")
 	if theme and theme_player:
 		theme_player.play_theme(theme)
+		
+	#add to score
+	get_tree().current_scene.increment_possessions()
 	
 func _on_cancel_possession() -> void:
 	if $ability_sfx.playing:
@@ -331,6 +334,8 @@ func _on_defeat() -> void:
 		$ability_sfx.emit_signal("finished")
 
 	spawn_health_pack()
+	
+	get_tree().current_scene.increment_kills()
 	
 	if not possessable: queue_free()
 	elif state == 'alive':

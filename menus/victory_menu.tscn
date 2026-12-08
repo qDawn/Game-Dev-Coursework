@@ -15,8 +15,8 @@ texture = ExtResource("2_1cph0")
 [node name="Panel" type="Panel" parent="." unique_id=1233940492]
 offset_left = -576.0
 offset_top = -192.0
-offset_right = -192.0
-offset_bottom = 64.0
+offset_right = -128.0
+offset_bottom = 128.0
 
 [node name="final_score_label" type="Label" parent="Panel" unique_id=664721162]
 layout_mode = 0
@@ -47,11 +47,21 @@ theme_override_font_sizes/font_size = 32
 text = "Enemies defeated:"
 vertical_alignment = 1
 
-[node name="time_label" type="Label" parent="Panel" unique_id=2041985614]
+[node name="possessions_label" type="Label" parent="Panel" unique_id=1145723379]
 layout_mode = 0
 offset_top = 192.0
 offset_right = 384.0
 offset_bottom = 256.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Enemies possesssed:"
+vertical_alignment = 1
+
+[node name="time_label" type="Label" parent="Panel" unique_id=2041985614]
+layout_mode = 0
+offset_top = 256.0
+offset_right = 384.0
+offset_bottom = 320.0
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
 text = "Time taken:"

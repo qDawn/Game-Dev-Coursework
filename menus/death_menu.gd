@@ -11,6 +11,7 @@ func _ready() -> void:
 	$Panel/final_score_label.text = "Final score: %s" % PlayerInfo.last_final_score
 	$Panel/score_label.text = "Score: %s" % PlayerInfo.last_score
 	$Panel/kills_label.text = "Enemies defeated: %s" % PlayerInfo.last_kills
+	$Panel/possessions_label.text = "Enemies possessed: %s" % PlayerInfo.last_possessions
 	$Panel/time_label.text = "Time taken: %s" % PlayerInfo.last_time_taken
 	
 

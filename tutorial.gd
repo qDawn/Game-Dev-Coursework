@@ -8,7 +8,6 @@ signal unpossessable_died
 signal possession
 signal failed_possession
 signal cancel_possession
-signal unpaused
 
 var progression_level: int = 0
 var progression: float = 0
