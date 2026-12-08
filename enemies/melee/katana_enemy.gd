@@ -50,12 +50,14 @@ func _on_ability_active_timeout() -> void:
 	speed = base_speed
 	$sprite.texture = default_sprite
 	$weapon/spr_ability.visible = false
+	$dialogue.visible = false
 	
 func _on_attack_end():
 	super()
 	if not $ability_active.is_stopped():
 		if reset_ability:
 			$ability_active.start()
+			$attack_cooldown.stop()
 		else:
 			$ability_active.stop()
 			_on_ability_active_timeout()

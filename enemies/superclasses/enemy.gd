@@ -261,7 +261,10 @@ func get_ability_cooldown() -> float:
 
 ## Method to get the attack cooldown remaining time.
 func get_attack_cooldown() -> float:
-	return $attack_cooldown.time_left
+	if not $attack_cooldown.is_stopped():
+		return ($attack_cooldown.wait_time - $attack_cooldown.time_left)/$attack_cooldown.wait_time
+	else:
+		return 1
 
 func _on_retarget_cooldown_timeout() -> void:
 	var target_group: String = 'ally'

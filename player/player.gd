@@ -192,8 +192,12 @@ func get_ability_cooldown() -> float:
 
 ## Method to get the attack cooldown remaining time.
 func get_attack_cooldown() -> float:
-	if possession_target: return possession_target.get_attack_cooldown()
-	return $attack_cooldown.time_left
+	if possession_target: 
+		return possession_target.get_attack_cooldown()
+	if not $attack_cooldown.is_stopped():
+		return ($attack_cooldown.wait_time - $attack_cooldown.time_left)/$attack_cooldown.wait_time
+	else:
+		return 1
 
 func difficulty_scale() -> void:
 	max_health = round(base_max_health / PlayerInfo.difficulty)

@@ -116,4 +116,4 @@ func on_ability_changed(fill_fraction: float) -> void:
 
 ## method to adjust the attack ui
 func on_attack_changed(fill_fraction: float) -> void:
-	$attack_bar.value = 100-fill_fraction*100
+	$attack_bar.value = fill_fraction*100
