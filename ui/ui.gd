@@ -7,13 +7,17 @@ signal ability_changed
 
 @onready var player_health_bar: TextureProgressBar = %player_health_bar
 @onready var possession_health_bar: TextureProgressBar = $possession_health_bar
-@onready var score_label: Label = %score_label
+@onready var score_label_raw: Label = %score_label_raw
 @onready var wave_label: Label = $wave_label
 @onready var next_wave_ui: Label = $next_wave_ui
 @onready var boss_health_bar: TextureProgressBar = %boss_health_bar
 @onready var message_label: Label = $message_label
 @onready var vignette: TextureRect = $vignette
 
+const SCORE_INCREASE_UI = preload("uid://cluut2see3vy")
+
+
+var last_score: int = 0
 var boss_dividers: Array[ColorRect] = []
 var message_tween: Tween
 
@@ -108,8 +112,14 @@ func on_possession_health_changed() -> void:
 
 ## method to adjust the score ui
 func on_score_changed() -> void:
-	score_label.text = "Score  %d" % get_tree().current_scene.score
-
+	var display: Label = SCORE_INCREASE_UI.instantiate()
+	display.position = Vector2(1056,60)
+	display.text = "+%s" % (get_tree().current_scene.score - last_score)
+	add_child(display)
+	last_score = get_tree().current_scene.score
+	score_label_raw.text = str(last_score)
+	
+	
 ## method to adjust the ability ui
 func on_ability_changed(fill_fraction: float) -> void:
 	$ability_bar.value = fill_fraction*100

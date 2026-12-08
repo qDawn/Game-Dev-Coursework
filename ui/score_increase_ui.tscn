@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cluut2see3vy"]
+
+[ext_resource type="Script" uid="uid://dkr45at8garw6" path="res://ui/score_increase_ui.gd" id="1_61vnc"]
+
+[node name="score_increase_ui" type="Label" unique_id=571836010]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_61vnc")

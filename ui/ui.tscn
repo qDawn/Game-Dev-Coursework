@@ -36,16 +36,29 @@ text = "Health"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="score_label" type="Label" parent="." unique_id=248566692]
+[node name="score_label_display" type="Label" parent="." unique_id=248566692]
+offset_left = 832.0
+offset_right = 964.0
+offset_bottom = 64.0
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 45
+text = "Score:"
+
+[node name="score_label_raw" type="Label" parent="." unique_id=1559481380]
 unique_name_in_owner = true
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 960.0
+offset_right = 1152.0
+offset_bottom = 64.0
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 45
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="possession_health_bar" type="TextureProgressBar" parent="." unique_id=1907032920]
-visible = false
-offset_top = 72.0
+offset_top = 40.0
 offset_right = 256.0
-offset_bottom = 200.0
+offset_bottom = 168.0
 texture_under = ExtResource("2_ag0dx")
 texture_progress = ExtResource("4_atbq8")
 

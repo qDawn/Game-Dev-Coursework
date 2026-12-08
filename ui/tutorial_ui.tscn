@@ -14,7 +14,6 @@ offset_bottom = 96.0
 visible = false
 
 [node name="possession_health_bar" parent="." index="2" unique_id=1907032920]
-visible = true
 offset_top = 0.0
 offset_bottom = 128.0
 
