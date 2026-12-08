@@ -1,7 +1,7 @@
 extends Resource
 
-const bosses: Array[Dictionary] = [#{"resource": "res://enemies/bosses/summoner_boss.tscn", "first_appearance": 7}, 
-									#{"resource": "res://enemies/bosses/hero_party.tscn", "first_appearance": 14}, 
+const bosses: Array[Dictionary] = [{"resource": "res://enemies/bosses/summoner_boss.tscn", "first_appearance": 7}, 
+									{"resource": "res://enemies/bosses/hero_party.tscn", "first_appearance": 14}, 
 									{"resource": "res://enemies/bosses/grand_priest.tscn", "first_appearance": 22}]
 
 const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/basic_shooter.tscn", 
@@ -46,7 +46,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Soldier of the holy empire",
 									'weapon_desc': "Standard-issue sword- A well-balanced melee weapon.",
 									'ability_desc': "Leaps into the air and slams down, stunning whoever it lands on and dealing damage.",
-									'desc': "You might be wondering, just how is this fighter able to hit ghosts?\n'I just pour the water that peddler sells all over my sword', he says.\n'I mean, yeah, it is kinda pricey to do it every hour, but at least it's not ME paying for it, it's the church'.",
+									'desc': "Hired straight from the Roman holy empire, you might be wondering just how this fighter is able to hit ghosts?\n'I just pour the water that peddler sells all over my sword', he says.\n'I mean, yeah, it is kinda pricey to do it every hour, but at least it's not ME paying for it, it's the church'.",
 									'theme': "res://assets/sounds/themes/soldier_theme.ogg"},
 									
 									{"resource": "res://enemies/ranged/shooters/burst_shooter.tscn", 
@@ -55,7 +55,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Monk",
 									'weapon_desc': "Mala beads- fires a burst of shots from a medium range.",
 									'ability_desc': "Increases burst count, and attack speed. Can stack up to 3 times. Passive: Every attack has a 10% chance to activate the ability.",
-									'desc': "He spends his time sitting on a mat meditating.\nHe doesn't actually care about the prophecy of the 'evil spirit'.\nHe's just helping because he's bored out of his mind from meditating.",
+									'desc': "Hired from the secluded mountains in China, he spends his time sitting on a mat meditating.\nHe doesn't actually care about the prophecy of the 'evil spirit'.\nHe's just helping because he's bored out of his mind from meditating.",
 									'theme': "res://assets/sounds/themes/monk_theme.ogg"},
 									
 									{"resource": "res://enemies/ranged/shooters/smite_shooter.tscn", 
@@ -64,7 +64,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Miko",
 									'weapon_desc': "Talisman wand- fires a single shot from a medium range.",
 									'ability_desc': "Marks the ground. after a short delay, opponents caught in the area take big damage.",
-									'desc': "You'd think that after the appearance of the 'Prophesized evil spirit' more people would start visiting her shrine.\nBut alas, it looks like it's going to be another day without any visitors or donations...",
+									'desc': "Hired from a shrine in a small village in Japan, you'd think that after the appearance of the 'Prophesized evil spirit' more people would start visiting her shrine.\nBut alas, it looks like it's going to be another day without any visitors or donations...",
 									'theme': "res://assets/sounds/themes/miko_theme.ogg"},
 
 									{"resource": "res://enemies/ranged/bomber.tscn", 
@@ -73,7 +73,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Taoist",
 									'weapon_desc': "Paper talisman- throws explosive paper talismans.",
 									'ability_desc': "Throws an extra large talisman that explodes after a delay (if not touched).",
-									'desc': "Folks often compliment his luscious hair and ask him what his secret is.\n'My secret? Well, there isn't really a secret. It's mostly just genetics; I don't do anything special~'",
+									'desc': "Hired from from a secluded cave in an unknown location in Asia, folks often compliment his luscious hair and ask him what his secret is.\n'My secret? Well, there isn't really a secret. It's mostly just genetics; I don't do anything special~'",
 									'theme': "res://assets/sounds/themes/bomber_theme.ogg"},
 
 									{"resource": "res://enemies/melee/katana_enemy.tscn", 
@@ -82,7 +82,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Woo-Chi- The bamboo-hatted",
 									'weapon_desc': "3-Tiger sword- a fast melee weapon.",
 									'ability_desc': "Enhances the next attack to deal double damage. On kill: instantly refreshes ability.",
-									'desc': "It is said that no one has ever peeked under his hat and lived to tell the tale.\n'Some things are just better left alone.', He says.",
+									'desc': "Hired from the backstreets of a small village in Korea, it is said that no one has ever peeked under his hat and lived to tell the tale.\n'Some things are just better left alone.', He says.",
 									'theme': "res://assets/sounds/themes/katana_theme.ogg"},
 									
 									{"resource": "res://enemies/ranged/aoe_dot_shooter.tscn", 
@@ -100,7 +100,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Spirit whisperer",
 									'weapon_desc': "Spirit watch- fires small orbs from afar that deal little damage.",
 									'ability_desc': "Summons spirit 'friends' to assist in battle.",
-									'desc': "The young, self-proclaimed exorcist who summons other spirits to fight for him- in the name of 'friendship' of course.\nThe church's HR department had a nightmare trying to process his application.",
+									'desc': "Hired from a small town in Japan, this young, self-proclaimed exorcist summons other spirits to fight for him- in the name of 'friendship' of course.\nThe church's HR department had a nightmare trying to process his application.",
 									'theme': "res://assets/sounds/themes/summoner_theme.ogg"},
 
 									{"resource": "res://enemies/melee/spike_enemy.tscn", 
@@ -109,16 +109,16 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Priest ball",
 									'weapon_desc': "Balling- Opponents that get too close take continuous damage.",
 									'ability_desc': "Increased bounciness for a short period.",
-									'desc': "'For the record', he says,'I NEVER agreed to participate in this experiment'.\nI just can't understand why the holy lord would want something like this...",
+									'desc': "'For the record', he says,'I NEVER agreed to participate in this experiment'.\nI just find it bizarre why the holy lord would want something like this...",
 									'theme': "res://assets/sounds/themes/spikey_theme.ogg"},
 									
 									{"resource": "res://enemies/ranged/shooters/reflection_shooter.tscn", 
 									"endless_appearance": 13, 
 									"first_appearance": 17,
-									'title': "T̶h̶e̶ s̶t̶r̶o̶n̶g̶e̶s̶t̶",
+									'title': "The 'messiah'",
 									'weapon_desc': "Holy sorcery- fire projectiles from a long range.",
 									'ability_desc': "Reflects and buffs opponent's projectiles for a period.",
-									'desc': "'It's not easy being the strongest, you know?', he says, arrogant as ever. 'People just couldn't keep up with me ever since I was born~'.\nHe gets on the nerves of almost everyone in the holy church.",
+									'desc': "Born and raised by the holy church, 'It's not easy being the strongest, you know?', he says, arrogant as ever. 'People just couldn't keep up with me ever since I was born~'.\nHe gets on the nerves of almost everyone in the holy church.",
 									'theme': "res://assets/sounds/themes/reflector_theme.ogg"},
 									
 									{"resource": "res://enemies/melee/paladin_enemy.tscn", 
@@ -127,7 +127,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Knight",
 									'weapon_desc': "Spear/Greatsword- long-ranged melee weapons.",
 									'ability_desc': "Gives itself a barrier and switches to a heavier blade.",
-									'desc': "Despite his menacing appearance, underneath his mask lies a kind soul.\nHe often collaborates with local Priests to buy young followers gifts during Chistmas.",
+									'desc': "A lone, wandering knight that was hired shortly after his old boss was killed, despite his menacing appearance, underneath his mask lies a kind soul.\nHe often collaborates with local Priests to buy young followers gifts during Chistmas.",
 									'theme': "res://assets/sounds/themes/paladin_theme.ogg"},
 									
 									{"resource": "res://enemies/melee/hammer_enemy.tscn", 
@@ -136,6 +136,6 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Royal hammer guard",
 									'weapon_desc': "Hammer- A slow, but powerful melee weapon.",
 									'ability_desc': "After charging up, slams the ground, stunning anyone within range.",
-									'desc':"He's quite eager to get this whole 'evil spirit' ordeal sorted as quickly as possible.\nSupposedly, he has a highly anticipated game- Grand Priest Ascension VI- waiting for him in his mailbox.",
+									'desc':"Hired from a small town in America, he's quite eager to get this whole 'evil spirit' ordeal sorted as quickly as possible.\nSupposedly, he has a highly anticipated game- Grand Priest Ascension VI- waiting for him in his mailbox.",
 									'theme': "res://assets/sounds/themes/hammer_theme.ogg"},
 									]
