@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://slm6cejn2k5d"]
 
 [ext_resource type="Script" uid="uid://8fvjfb2a1x5" path="res://spawnables/health_pack.gd" id="1_drx10"]
-[ext_resource type="Texture2D" uid="uid://cfhsa0nat2wck" path="res://assets/kenney_smoke-particles/PNG/Fart/fart01.png" id="2_0oste"]
+[ext_resource type="Texture2D" uid="uid://crw2v6erywbfd" path="res://assets/sprites/health_pack.png" id="2_0oste"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lgns8"]
 size = Vector2(67.0625, 56.4375)
@@ -13,7 +13,8 @@ script = ExtResource("1_drx10")
 shape = SubResource("RectangleShape2D_lgns8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=996384171]
-scale = Vector2(0.119170986, 0.09880436)
+position = Vector2(-2.999998, 1.4999962)
+scale = Vector2(1.2881355, 1.1206896)
 texture = ExtResource("2_0oste")
 
 [node name="ExpiryTimer" type="Timer" parent="." unique_id=35094004]

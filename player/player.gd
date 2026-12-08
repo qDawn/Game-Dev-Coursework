@@ -76,6 +76,7 @@ func _on_take_damage(_damage: int, pos : Vector2 = global_position) -> void:
 	
 func _on_heal(h : int) -> void:
 	current_health = min(current_health + h, max_health)
+	$AbsoringSoulParticle.restart()
 	$'../cam/ui'.emit_signal("health_changed")
 	
 func _on_attack(direction: Vector2) -> bool:
