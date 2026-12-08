@@ -113,7 +113,7 @@ func on_possession_health_changed() -> void:
 ## method to adjust the score ui
 func on_score_changed() -> void:
 	var display: Label = SCORE_INCREASE_UI.instantiate()
-	display.position = Vector2(1056,60)
+	display.position = Vector2(1024,60)
 	display.text = "+%s" % (get_tree().current_scene.score - last_score)
 	add_child(display)
 	last_score = get_tree().current_scene.score
