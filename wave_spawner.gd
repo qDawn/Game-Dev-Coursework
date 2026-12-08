@@ -12,6 +12,8 @@ var wave_time_limit: float = 45
 var waves: Array[Wave]
 var current_wave: Wave
 var boss_prepped: bool = false
+#Used to randomly pick a boss for endless mode. All types of bosses must be spawned before repeating
+var bosses_left : Dictionary = {0:0, 1:1, 2:2}
 
 enum Stage {INTERMISSION, ACTIVE, BOSS, END}
 var stage: Stage = Stage.INTERMISSION
@@ -142,7 +144,7 @@ func _begin_intermission() -> void:
 	stage = Stage.INTERMISSION
 	if PlayerInfo.endless:
 		if wave % BOSS_EVERY == 0: 
-			var random_boss: Dictionary = bosses.pick_random()
+			var random_boss: Dictionary = bosses[get_random_boss()]
 			spawn_spawner(load(random_boss["resource"]))
 		else: generate_enemies()
 	else:
@@ -169,3 +171,15 @@ func _finish_wave() -> void:
 func _boss_defeated() -> void:
 	$"../cam/ui".show_message("BOSS DEFEATED", 3.0, Color.YELLOW)
 	_finish_wave()
+
+func get_random_boss() -> int:
+	while true:
+		#Reset abilites remaining if its empty
+		if bosses_left.is_empty():
+			bosses_left = {0:0, 1:1, 2:2,}
+		var rand : int = bosses_left.keys().pick_random()
+		bosses_left.erase(rand)
+		return rand
+		
+	#invalid index
+	return -1
