@@ -7,6 +7,9 @@ func _ready() -> void:
 	
 	if PlayerInfo.current_level < 21: $next_level_button.text = "Next level"
 	else: $next_level_button.visible = false
+	
+	#difficulty loading
+	$difficulty_button.select(difficulty_to_index(PlayerInfo.difficulty))
 
 func _on_next_level_button_pressed() -> void:
 	PlayerInfo.current_level = PlayerInfo.last_level + 1
@@ -18,3 +21,16 @@ func _on_menu_button_pressed() -> void:
 func _on_restart_button_pressed() -> void:
 	PlayerInfo.current_level = PlayerInfo.last_level
 	get_tree().change_scene_to_file("res://game.tscn")
+
+func _on_difficulty_button_item_selected(index: int) -> void:
+	match index:
+		0: PlayerInfo.difficulty = 0.75 # easy
+		1: PlayerInfo.difficulty = 1.0 # normal
+		2: PlayerInfo.difficulty = 1.25 # hard
+		
+func difficulty_to_index(difficulty : float) -> int:
+	match difficulty:
+		0.75: return 0
+		1.0: return 1
+		1.25: return 2
+	return -1

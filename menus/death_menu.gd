@@ -1,64 +1,32 @@
-extends CanvasLayer
-
-const MAIN_MENU := "uid://ctph0yn4fj6pl"
-const GAME := "uid://dlbjkwvlm4ula"
+extends Node2D
 
 var score_label: Label
 var restart_button: Button
 
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS  # keeps the buttons working while paused
-	hide()
+	#difficulty loading
+	$difficulty_button.select(difficulty_to_index(PlayerInfo.difficulty))
+	
+	$Panel/score_label.text = "Final score: %s" % PlayerInfo.last_score
+	$Panel/kills_label.text = "Enemies defeated: %s" % PlayerInfo.last_kills
+	$Panel/time_label.text = "Time taken: %s" % PlayerInfo.last_time_taken
 
-	# centre everything on screen
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
+func _on_difficulty_button_item_selected(index: int) -> void:
+	match index:
+		0: PlayerInfo.difficulty = 0.75 # easy
+		1: PlayerInfo.difficulty = 1.0 # normal
+		2: PlayerInfo.difficulty = 1.25 # hard
 
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 14)
-	center.add_child(column)
+func difficulty_to_index(difficulty : float) -> int:
+	match difficulty:
+		0.75: return 0
+		1.0: return 1
+		1.25: return 2
+	return -1
+	
+func _on_restart_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://game.tscn")
 
-	var title := Label.new()
-	title.text = "YOU DIED"
-	title.add_theme_font_size_override("font_size", 56)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(title)
-
-	score_label = Label.new()
-	score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(score_label)
-
-	restart_button = _make_button("Try again", column, _on_restart_pressed)
-	_make_button("Main menu", column, _on_menu_pressed)
-
-
-func _make_button(text: String, parent: Node, callback: Callable) -> Button:
-	var button := Button.new()
-	button.text = text
-	button.custom_minimum_size = Vector2(260, 0)
-	button.pressed.connect(callback)
-	parent.add_child(button)
-	return button
-
-
-func _on_player_died() -> void:
-	await get_tree().create_timer(0.6).timeout
-	score_label.text = "Score  %d" % PlayerInfo.last_score
-	show()
-	get_tree().paused = true
-	restart_button.grab_focus()
-
-
-func _on_restart_pressed() -> void:
-	get_tree().paused = false
-	PlayerInfo.start_new_run()
-	#get_tree().change_scene_to_file(GAME)
-	get_tree().reload_current_scene()
-
-
-func _on_menu_pressed() -> void:
-	get_tree().paused = false
-	PlayerInfo.start_new_run()
-	get_tree().change_scene_to_file(MAIN_MENU)
+func _on_menu_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://menus/main_menu.tscn")

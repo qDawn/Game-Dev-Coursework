@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://vchvo6pj8ihs" path="res://game.gd" id="1_7jktm"]
 [ext_resource type="PackedScene" uid="uid://2xw46ms6io6n" path="res://player/player.tscn" id="2_ryrav"]
-[ext_resource type="Script" uid="uid://cf17t6fckymts" path="res://menus/death_menu.gd" id="3_7jktm"]
 [ext_resource type="PackedScene" uid="uid://cdp1g1sd4eogy" path="res://wave_spawner.tscn" id="4_hve3p"]
 [ext_resource type="Texture2D" uid="uid://b2jjlhr4s660m" path="res://assets/kenny_dungeon/Tilemap/tilemap_packed.png" id="5_vef74"]
 [ext_resource type="Texture2D" uid="uid://c81jtejiy8aov" path="res://assets/kenny_dungeon/Tiles/corner_top_right_32x32.png" id="6_hve3p"]
@@ -451,9 +450,6 @@ script = ExtResource("1_7jktm")
 
 [node name="Player" parent="." unique_id=737089679 instance=ExtResource("2_ryrav")]
 unique_name_in_owner = true
-
-[node name="DeathMenu" type="CanvasLayer" parent="." unique_id=1492261293]
-script = ExtResource("3_7jktm")
 
 [node name="wave_spawner" parent="." unique_id=51660128 instance=ExtResource("4_hve3p")]
 unique_name_in_owner = true

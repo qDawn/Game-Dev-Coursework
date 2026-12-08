@@ -16,7 +16,6 @@ texture = ExtResource("2_1cph0")
 offset_left = -576.0
 offset_top = -192.0
 offset_right = -192.0
-offset_bottom = 224.0
 
 [node name="score_label" type="Label" parent="Panel" unique_id=1628175134]
 layout_mode = 0
@@ -78,6 +77,28 @@ text = "Try Again"
 stream = ExtResource("3_slff5")
 autoplay = true
 
+[node name="difficulty_button" type="OptionButton" parent="." unique_id=1203823164]
+offset_left = -48.0
+offset_top = -248.0
+offset_right = 51.0
+offset_bottom = -217.0
+item_count = 3
+popup/item_0/text = "Easy"
+popup/item_0/id = 0
+popup/item_1/text = "Normal"
+popup/item_1/id = 1
+popup/item_2/text = "Hard"
+popup/item_2/id = 2
+
+[node name="Label" type="Label" parent="difficulty_button" unique_id=1949591772]
+layout_mode = 0
+offset_left = -72.0
+offset_right = -2.0
+offset_bottom = 31.0
+text = "Difficulty"
+vertical_alignment = 1
+
 [connection signal="pressed" from="next_level_button" to="." method="_on_next_level_button_pressed"]
 [connection signal="pressed" from="menu_button" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="restart_button" to="." method="_on_restart_button_pressed"]
+[connection signal="item_selected" from="difficulty_button" to="." method="_on_difficulty_button_item_selected"]
