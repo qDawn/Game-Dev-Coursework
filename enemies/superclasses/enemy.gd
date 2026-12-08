@@ -87,7 +87,7 @@ func _process(_delta: float) -> void:
 		#update the corpse timer bar with the time left to possess
 		$corpse_timer.value = $possession_window.time_left
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	# Skip if enemy is dead or stunned in effects
 	if state == "dead" or (not target and state != 'possessed'): return
 	if effects.has("stun"): return

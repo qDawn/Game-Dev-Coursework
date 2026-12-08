@@ -18,7 +18,7 @@ func _process(_delta: float) -> void:
 func _physics_process(_delta: float) -> void:
 	pass
 
-func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
+func _on_take_damage(d: float, _pos : Vector2 = global_position) -> void:
 	self.current_health -= d
 	if self.current_health < 0:
 		if get_tree().current_scene.get_node('Player').possession_target:
