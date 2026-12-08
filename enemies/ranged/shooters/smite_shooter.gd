@@ -1,6 +1,6 @@
 extends "res://enemies/superclasses/enemy_shooter.gd"
 
-const SMITE_AREA = preload("uid://o081a2w788tq")
+var smite_resource: Resource = preload("uid://o081a2w788tq")
 var smite_bonus_damage: int = 15
 var smite_range : int = 700
 var smite_scale: Vector2 = Vector2.ONE
@@ -59,7 +59,7 @@ func _on_ability_active_timeout() -> void:
 	$ability_sfx.emit_signal("finished")
 
 func spawn_smite() -> void:
-	var smite: Area2D = SMITE_AREA.instantiate()
+	var smite: Area2D = smite_resource.instantiate()
 	if is_in_group("enemy"):
 		smite.global_position = target.global_position + target.velocity
 		smite.attack_group = "ally"

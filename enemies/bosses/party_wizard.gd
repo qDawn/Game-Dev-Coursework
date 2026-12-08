@@ -16,6 +16,7 @@ func _ready() -> void:
 	ability_cooldown = 5
 	smite_scale = Vector2(2,2)
 	default_bullet = preload("uid://opb7dv63vy0u")
+	smite_resource = load("res://spawnables/smite_area.tscn")
 
 func _on_defeat() -> void:
 	if state == 'possessed':
