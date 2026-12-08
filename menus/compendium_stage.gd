@@ -21,10 +21,16 @@ func _ready() -> void:
 		_on_enemy_selected(0)
 
 func _on_enemy_selected(index: int) -> void:
-	var desc: String = "%s\nWeapon: %s\nAbility: %s\n\n%s" % [enemies[index]["title"], enemies[index]["weapon_desc"], enemies[index]["ability_desc"], enemies[index]["desc"]]
+	var enemy_info: Dictionary = enemies[index]
+	var desc: String = "%s\nWeapon: %s\nAbility: %s\n\n%s" % [enemy_info["title"], enemy_info["weapon_desc"], enemy_info["ability_desc"], enemy_info["desc"]]
 	description.text = desc
 	current_id = index
 	
+	if "theme" in enemy_info:
+		$theme_player.stream = load(enemy_info["theme"])
+	else:
+		$theme_player.stream = null
+		
 	#spawn the enemy
 	if enemies[index].has("spawn_repeat"):
 		spawn_repeat = true
@@ -78,3 +84,7 @@ func _on_ability_button_pressed() -> void:
 
 func _on_back_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://menus/main_menu.tscn")
+
+
+func _on_theme_button_pressed() -> void:
+	if $theme_player.stream: $theme_player.play()

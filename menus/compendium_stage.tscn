@@ -448,14 +448,21 @@ script = ExtResource("1_w0xom")
 offset_left = -576.0
 offset_top = -328.0
 offset_right = -256.0
-offset_bottom = -72.0
+offset_bottom = -128.0
 
 [node name="ability_button" type="Button" parent="." unique_id=1082269692]
 offset_left = -576.0
-offset_top = -72.0
+offset_top = -128.0
 offset_right = -256.0
-offset_bottom = -24.0
+offset_bottom = -64.0
 text = "Play ability"
+
+[node name="theme_button" type="Button" parent="." unique_id=111922186]
+offset_left = 448.0
+offset_top = -128.0
+offset_right = 576.0
+offset_bottom = -64.0
+text = "Play theme"
 
 [node name="back_button" type="Button" parent="." unique_id=1781315709]
 offset_left = -576.0
@@ -547,6 +554,10 @@ tile_set = SubResource("TileSet_gcaiy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1370820133]
 
+[node name="theme_player" type="AudioStreamPlayer2D" parent="." unique_id=427436434]
+position = Vector2(-576, -72)
+
 [connection signal="item_selected" from="enemy_list" to="." method="_on_enemy_selected"]
 [connection signal="pressed" from="ability_button" to="." method="_on_ability_button_pressed"]
+[connection signal="pressed" from="theme_button" to="." method="_on_theme_button_pressed"]
 [connection signal="pressed" from="back_button" to="." method="_on_back_button_pressed"]
