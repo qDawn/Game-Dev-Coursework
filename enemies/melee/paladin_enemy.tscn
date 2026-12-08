@@ -49,8 +49,8 @@ shape = SubResource("CircleShape2D_lgns8")
 
 [node name="Sprite2D" type="Sprite2D" parent="barrier" index="1" unique_id=2074488780]
 modulate = Color(0.047058824, 0.1764706, 0.8784314, 0.34117648)
-position = Vector2(1.4999981, 7.6293945e-06)
-scale = Vector2(5.59375, 5.375001)
+position = Vector2(1.4999981, -22.999987)
+scale = Vector2(5.59375, 6.8125005)
 texture = ExtResource("4_0gwwa")
 
 [node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]

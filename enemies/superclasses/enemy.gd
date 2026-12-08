@@ -53,7 +53,7 @@ var target: CharacterBody2D
 #particle effect for when enemy dies
 var hit_particle = preload("uid://dhb54tnq2tis2")
 
-var health_pack_spawn_rate : float = 0.1
+var health_pack_spawn_rate : float = 0.1 + 0.9
 func _ready() -> void:
 	connect("attack",_on_attack)
 	connect("ability",_on_ability)

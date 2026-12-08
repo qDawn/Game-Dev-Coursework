@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://dqvitw2t0jsu1" path="res://assets/sounds/sfx/player_damage.ogg" id="6_g6k8r"]
 [ext_resource type="AudioStream" uid="uid://dhy86ypxefeog" path="res://assets/sounds/sfx/player_low_health.ogg" id="7_boad6"]
 [ext_resource type="PackedScene" uid="uid://dwsujgm16b4nw" path="res://particles/spirit_blood.tscn" id="8_rgyib"]
+[ext_resource type="PackedScene" uid="uid://dldt2fcoy0vyh" path="res://particles/absorbing_soul_particle.tscn" id="9_hg6s5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i8dmy"]
 radius = 13.999808
@@ -23,6 +24,7 @@ streams_count = 1
 stream_0/stream = ExtResource("3_g1dw6")
 
 [node name="Player" type="CharacterBody2D" unique_id=737089679 groups=["ally", "player"]]
+collision_layer = 5
 collision_mask = 128
 slide_on_ceiling = false
 script = ExtResource("1_4flbx")
@@ -76,6 +78,8 @@ stream = ExtResource("6_g6k8r")
 stream = ExtResource("7_boad6")
 
 [node name="SpiritBloodParticle" parent="." unique_id=508475414 instance=ExtResource("8_rgyib")]
+
+[node name="AbsorbingSoulParticle" parent="." unique_id=1114714587 instance=ExtResource("9_hg6s5")]
 
 [connection signal="heal" from="." to="." method="_on_heal"]
 [connection signal="timeout" from="invincible_timer" to="." method="_on_invincible_timer_timeout"]

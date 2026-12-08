@@ -1,5 +1,6 @@
 extends Area2D
 
+const EXPLOSION_PARTICLE = preload("uid://r8tbki02yhy")
 #Heals the player by heal amount
 var heal : float 
 
@@ -18,7 +19,14 @@ func _on_body_entered(body: Node2D) -> void:
 		
 		#instantly makes it invisble. Looks like its gone even if its waiting to be freed
 		visible = false
+		#spawn_particle()
 		queue_free()
 
 func _on_expiry_timer_timeout() -> void:
 	queue_free()
+
+func spawn_particle() -> void:
+		var p = EXPLOSION_PARTICLE.instantiate()
+		p.global_position = global_position
+		p.restart()
+		get_tree().current_scene.add_child(p)
