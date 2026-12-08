@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _physics_process(_delta: float) -> void:
-	if $fuse_timer.is_stopped():
+	if $fuse_timer.is_stopped() and target:
 		var direction: Vector2 = global_position.direction_to(target.global_position)
 		velocity = direction*speed
 		move_and_slide()
