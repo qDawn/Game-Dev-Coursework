@@ -61,7 +61,7 @@ func _on_ability_active_timeout() -> void:
 func spawn_smite() -> void:
 	var smite: Area2D = SMITE_AREA.instantiate()
 	if is_in_group("enemy"):
-		smite.global_position = target.global_position + target.velocity*35
+		smite.global_position = target.global_position + target.velocity
 		smite.attack_group = "ally"
 	else:
 		smite.global_position = get_global_mouse_position()

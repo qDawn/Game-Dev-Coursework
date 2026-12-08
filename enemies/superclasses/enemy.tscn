@@ -127,6 +127,11 @@ volume_db = -5.0
 [node name="BloodParticle" parent="." unique_id=508475414 instance=ExtResource("9_032fu")]
 local_coords = true
 
+[node name="nav" type="NavigationAgent2D" parent="." unique_id=1534320941]
+path_postprocessing = 1
+avoidance_enabled = true
+radius = 100.0
+
 [connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]
 [connection signal="timeout" from="ability_visual_effect" to="." method="_on_ability_visual_effect_timeout"]
 [connection signal="timeout" from="ability_active" to="." method="_on_ability_active_timeout"]

@@ -65,6 +65,8 @@ func _ready() -> void:
 		$aura.visible = true
 	_on_retarget_cooldown_timeout()
 
+	$nav.target_desired_distance = min_range
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if state != 'dead':
@@ -90,21 +92,27 @@ func _physics_process(delta: float) -> void:
 	if state == "dead" or (not target and state != 'possessed'): return
 	if effects.has("stun"): return
 	velocity = Vector2.ZERO
+	var direction: Vector2 = Vector2.ZERO
 	if state == 'alive':
 		var distance: float = global_position.distance_to(target.global_position)
+		
 		if abs(distance - min_range) < 10: return
-
-		var direction: Vector2 = global_position.direction_to(target.global_position+target.velocity*target.speed*delta*5)
-		if distance < min_range: direction *= -0.5
-		velocity += direction*speed*delta
+		if distance > min_range:
+			$nav.target_position = target.global_position
+			var next_position: Vector2 = $nav.get_next_path_position()
+			direction = global_position.direction_to(next_position)
+			velocity = direction*speed*delta
+		elif distance < min_range:
+			direction = global_position.direction_to(target.global_position) * -1
+			velocity = direction*speed*delta*0.5
+		
 
 	elif state == 'possessed':
 		#move in the direction the player moves
 		velocity = get_tree().current_scene.get_node('%Player').get_player_direction()*speed*delta
-
 	if effects.has("slow"): velocity *= 0.5
-	
-	move_and_collide(velocity)
+	velocity *= 50
+	move_and_slide()
 
 ##This method describes how the enemy attacks. Returns true if successful. False otherwise.
 func _on_attack(_direction: Vector2) -> bool:
@@ -120,8 +128,6 @@ func _on_ability() -> bool:
 		$ability_sfx.play()
 		$ability_active.start(ability_duration)
 		$ability_visual_effect.start()
-		
-		
 		return true
 	return false
 
