@@ -67,7 +67,6 @@ func _explode() -> void:
 	player.finished.connect(player.queue_free)
 	get_tree().current_scene.add_child(player)
 	player.play()
-	get_tree().current_scene.add_score(score)
 	queue_free()
 
 func _spawn_blast_effect() -> void:
