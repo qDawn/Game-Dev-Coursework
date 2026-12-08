@@ -8,8 +8,11 @@ script/source = "extends Node2D
 func _ready() -> void:
 	$Panel/score_label.text = \"Final score: %s\" % PlayerInfo.last_score
 	$Panel/kills_label.text = \"Enemies defeated: %s\" % PlayerInfo.last_kills
-	$Panel/time_label.text = \"Time taken: %s\" % PlayerInfo.last_time_taken
-	$RestartButton.text = \"Try level %s again\" % PlayerInfo.last_level
+	if not PlayerInfo.endless:
+		$Panel/time_label.text = \"Time taken: %s\" % PlayerInfo.last_time_taken
+		$RestartButton.text = \"Try level %s again\" % PlayerInfo.last_level
+	else:
+		$Panel/time_label.text = \"Time survived: %s\" % PlayerInfo.last_time_taken
 
 func _on_restart_button_pressed() -> void:
 	get_tree().change_scene_to_file(\"res://game.tscn\")
