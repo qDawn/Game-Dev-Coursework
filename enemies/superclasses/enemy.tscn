@@ -113,14 +113,14 @@ position = Vector2(-1, -11)
 [node name="retarget_cooldown" type="Timer" parent="." unique_id=211168863]
 autostart = true
 
-[node name="death_sfx" type="AudioStreamPlayer2D" parent="." unique_id=702625331]
+[node name="death_sfx" type="AudioStreamPlayer2D" parent="." unique_id=702625331 groups=["sfx"]]
 stream = SubResource("AudioStreamRandomizer_uadwf")
 
-[node name="damage_sfx" type="AudioStreamPlayer2D" parent="." unique_id=2087346321]
+[node name="damage_sfx" type="AudioStreamPlayer2D" parent="." unique_id=2087346321 groups=["sfx"]]
 stream = SubResource("AudioStreamRandomizer_2i0nq")
 volume_db = 5.0
 
-[node name="ability_sfx" type="AudioStreamPlayer2D" parent="." unique_id=377031304]
+[node name="ability_sfx" type="AudioStreamPlayer2D" parent="." unique_id=377031304 groups=["sfx"]]
 stream = SubResource("AudioStreamRandomizer_ncer4")
 volume_db = -5.0
 

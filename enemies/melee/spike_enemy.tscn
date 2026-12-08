@@ -28,9 +28,6 @@ texture = ExtResource("3_xfsss")
 position = Vector2(0, 0)
 shape = SubResource("CircleShape2D_xfsss")
 
-[node name="weapon" parent="." index="13" unique_id=911033185]
-visible = false
-
 [node name="SparkParticle" parent="." index="14" unique_id=508475414 instance=ExtResource("4_4op5k")]
 top_level = true
 
@@ -44,7 +41,10 @@ shape = SubResource("CircleShape2D_ncer4")
 wait_time = 0.3
 autostart = true
 
-[node name="bounce_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=95739465]
+[node name="weapon" parent="." index="17" unique_id=911033185]
+visible = false
+
+[node name="bounce_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=95739465 groups=["sfx"]]
 stream = SubResource("AudioStreamRandomizer_qstu6")
 
 [connection signal="timeout" from="damage_timer" to="." method="_on_damage_timer_timeout"]

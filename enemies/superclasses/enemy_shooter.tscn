@@ -24,8 +24,8 @@ wait_time = 2.0
 [node name="ability_cooldown" parent="." index="7" unique_id=286294713]
 wait_time = 12.0
 
-[node name="ability_active" parent="." index="8" unique_id=853278684]
+[node name="ability_active" parent="." index="9" unique_id=853278684]
 wait_time = 8.0
 
-[node name="shoot_sfx" type="AudioStreamPlayer2D" parent="." index="16" unique_id=1912988216]
+[node name="shoot_sfx" type="AudioStreamPlayer2D" parent="." index="16" unique_id=1912988216 groups=["sfx"]]
 stream = SubResource("AudioStreamRandomizer_qjkh3")

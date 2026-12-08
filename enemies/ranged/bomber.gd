@@ -4,7 +4,7 @@ const BOMB = preload("res://projectiles/thrown_bomb.tscn")
 
 var bomb_speed: float = 320
 var blast_radius: float = 70
-var ability_bonus_damage: float = 3
+var ability_bonus_damage: float = 5
 var ability_blast_radius: float = 160
 var ability_scale: float = 1.8
 var ability_fuse: float = 1.0
@@ -17,7 +17,7 @@ func _ready() -> void:
 	min_range = 260
 	attack_range = 420
 	attack_cooldown = 2
-	damage = 5
+	damage = 8
 	ability_cooldown = 8
 
 func _process(delta: float) -> void:

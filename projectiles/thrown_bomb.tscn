@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://26pmo2aavw5" path="res://projectiles/thrown_bomb.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bv3kx7un0j77i" path="res://assets/sprites/projectiles/talisman.png" id="2_jkmy7"]
+[ext_resource type="AudioStream" uid="uid://d2mnis3wofq2v" path="res://assets/sounds/sfx/bomb_explosion.ogg" id="3_24l0r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jyqph"]
 size = Vector2(15, 31)
@@ -30,6 +31,9 @@ shape = SubResource("CircleShape2D_ncer4")
 
 [node name="blast_warning" type="Polygon2D" parent="." unique_id=1042967110]
 scale = Vector2(1e-05, 1e-05)
+
+[node name="explosion" type="AudioStreamPlayer2D" parent="." unique_id=1876951185 groups=["sfx"]]
+stream = ExtResource("3_24l0r")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="fuse_timer" to="." method="_on_fuse_timer_timeout"]
