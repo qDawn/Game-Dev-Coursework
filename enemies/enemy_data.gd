@@ -109,7 +109,8 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Priest ball",
 									'weapon_desc': "Balling- Opponents that get too close take continuous damage.",
 									'ability_desc': "Increased bounciness for a short period.",
-									'desc': "'For the record', he says,'I NEVER agreed to participate in this experiment'.\nI just can't understand why the holy lord would want something like this...",},
+									'desc': "'For the record', he says,'I NEVER agreed to participate in this experiment'.\nI just can't understand why the holy lord would want something like this...",
+									'theme': "res://assets/sounds/themes/spikey_theme.ogg"},
 									
 									{"resource": "res://enemies/ranged/shooters/reflection_shooter.tscn", 
 									"endless_appearance": 13, 

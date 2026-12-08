@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dhvcl8f06upfi" path="res://enemies/superclasses/enemy.tscn" id="1_2quno"]
 [ext_resource type="Script" uid="uid://c1xkqaw6uj8j0" path="res://enemies/melee/spike_enemy.gd" id="2_jxsrh"]
+[ext_resource type="AudioStream" uid="uid://dx4pnxyinsynr" path="res://assets/sounds/themes/spikey_theme.ogg" id="3_qstu6"]
 [ext_resource type="Texture2D" uid="uid://uaglk8k8a3f4" path="res://assets/sprites/enemies/ball.png" id="3_xfsss"]
 [ext_resource type="PackedScene" uid="uid://2xaovhhue8xj" path="res://particles/spark_particle.tscn" id="4_4op5k"]
 [ext_resource type="AudioStream" uid="uid://do0p8rjxrag76" path="res://assets/sounds/sfx/bounce.ogg" id="5_cxtja"]
@@ -20,6 +21,7 @@ stream_0/stream = ExtResource("5_cxtja")
 
 [node name="spike_enemy" unique_id=1378295628 instance=ExtResource("1_2quno")]
 script = ExtResource("2_jxsrh")
+theme = ExtResource("3_qstu6")
 
 [node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_xfsss")

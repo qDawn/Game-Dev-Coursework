@@ -444,60 +444,6 @@ sources/5 = SubResource("TileSetAtlasSource_pq0nf")
 [node name="CompendiumStage" type="Node2D" unique_id=1741348056]
 script = ExtResource("1_w0xom")
 
-[node name="enemy_list" type="ItemList" parent="." unique_id=908669041]
-offset_left = -576.0
-offset_top = -328.0
-offset_right = -256.0
-offset_bottom = -128.0
-
-[node name="ability_button" type="Button" parent="." unique_id=1082269692]
-offset_left = -576.0
-offset_top = -128.0
-offset_right = -256.0
-offset_bottom = -64.0
-text = "Play ability"
-
-[node name="theme_button" type="Button" parent="." unique_id=111922186]
-offset_left = 448.0
-offset_top = -128.0
-offset_right = 576.0
-offset_bottom = -64.0
-text = "Play theme"
-
-[node name="back_button" type="Button" parent="." unique_id=1781315709]
-offset_left = -576.0
-offset_top = 280.0
-offset_right = -448.0
-offset_bottom = 328.0
-text = "Back"
-
-[node name="Panel" type="Panel" parent="." unique_id=826865118]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -256.0
-offset_top = -320.0
-offset_right = 576.0
-offset_bottom = -128.0
-grow_horizontal = 2
-
-[node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=1071015224]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 816.0
-offset_bottom = 176.0
-
-[node name="description" type="Label" parent="Panel/ScrollContainer" unique_id=129769018]
-custom_minimum_size = Vector2(800, -1)
-custom_maximum_size = Vector2(800, -1)
-layout_mode = 2
-text = "Select an enemy
-
-
-"
-autowrap_mode = 3
-
 [node name="walls" type="Node2D" parent="." unique_id=1446094585]
 
 [node name="Left" type="StaticBody2D" parent="walls" unique_id=1006459463]
@@ -557,7 +503,60 @@ tile_set = SubResource("TileSet_gcaiy")
 [node name="theme_player" type="AudioStreamPlayer2D" parent="." unique_id=427436434]
 position = Vector2(-576, -72)
 
-[connection signal="item_selected" from="enemy_list" to="." method="_on_enemy_selected"]
-[connection signal="pressed" from="ability_button" to="." method="_on_ability_button_pressed"]
-[connection signal="pressed" from="theme_button" to="." method="_on_theme_button_pressed"]
-[connection signal="pressed" from="back_button" to="." method="_on_back_button_pressed"]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=401729649]
+layer = 5
+
+[node name="enemy_list" type="ItemList" parent="CanvasLayer" unique_id=908669041]
+offset_top = -8.0
+offset_right = 320.0
+offset_bottom = 192.0
+
+[node name="ability_button" type="Button" parent="CanvasLayer" unique_id=1082269692]
+offset_top = 192.0
+offset_right = 320.0
+offset_bottom = 256.0
+text = "Play ability"
+
+[node name="theme_button" type="Button" parent="CanvasLayer" unique_id=111922186]
+offset_left = 1024.0
+offset_top = 192.0
+offset_right = 1152.0
+offset_bottom = 256.0
+text = "Play theme"
+
+[node name="back_button" type="Button" parent="CanvasLayer" unique_id=1781315709]
+offset_top = 600.0
+offset_right = 128.0
+offset_bottom = 648.0
+text = "Back"
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=826865118]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -256.0
+offset_right = 576.0
+offset_bottom = 192.0
+grow_horizontal = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Panel" unique_id=1071015224]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 816.0
+offset_bottom = 176.0
+
+[node name="description" type="Label" parent="CanvasLayer/Panel/ScrollContainer" unique_id=129769018]
+custom_minimum_size = Vector2(800, -1)
+custom_maximum_size = Vector2(800, -1)
+layout_mode = 2
+text = "Select an enemy
+
+
+"
+autowrap_mode = 3
+
+[connection signal="item_selected" from="CanvasLayer/enemy_list" to="." method="_on_enemy_selected"]
+[connection signal="pressed" from="CanvasLayer/ability_button" to="." method="_on_ability_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/theme_button" to="." method="_on_theme_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/back_button" to="." method="_on_back_button_pressed"]

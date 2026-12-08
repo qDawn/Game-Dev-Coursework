@@ -7,8 +7,8 @@ var current_enemy: Enemy
 var spawn_repeat : = false
 var current_id: int = 0
 
-@onready var enemy_list: ItemList = $enemy_list
-@onready var description: Label = $Panel/ScrollContainer/description
+@onready var enemy_list: ItemList = $CanvasLayer/enemy_list
+@onready var description: Label = $CanvasLayer/Panel/ScrollContainer/description
 
 func _ready() -> void:
 	for enemy: Dictionary in enemies:
