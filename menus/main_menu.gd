@@ -7,12 +7,6 @@ func _ready() -> void:
 	Options.load_options()
 	#load the save
 	PlayerInfo.load_save()
-	if PlayerInfo.highscores:
-		var highscore_str: String = "Top highscores\n"
-		for highscore in PlayerInfo.highscores:
-			highscore_str += "%s\n" % highscore
-		$highscores_label.text = highscore_str
-	else: $highscores_label.text = ""
 	
 	#difficulty loading
 	%difficulty_button.select(difficulty_to_index(PlayerInfo.difficulty))
@@ -25,6 +19,7 @@ func _ready() -> void:
 	
 	var current_level: int = %level_selector.item_count-1
 	%level_selector.select(current_level)
+	_on_level_selector_item_selected(current_level)
 	PlayerInfo.current_level = current_level
 	
 	#first play
@@ -35,6 +30,15 @@ func _ready() -> void:
 		%level_selector.hide()
 	if PlayerInfo.highest_level < last_level+1:
 		$endless_button.hide()
+		
+	#The player's endless highscores
+	if PlayerInfo.endless_highscores:
+		var highscore_str: String = "Top highscores\n"
+		for highscore in PlayerInfo.endless_highscores:
+			highscore_str += "%s\n" % highscore
+		$endless_highscores.text = highscore_str
+	else: 
+		$endless_highscores.text = ""
 
 func _on_difficulty_button_item_selected(index: int) -> void:
 	match index:
@@ -77,6 +81,10 @@ func _on_credits_button_pressed() -> void:
 
 func _on_level_selector_item_selected(index: int) -> void:
 	PlayerInfo.current_level = index
+	if index in PlayerInfo.story_highscores:
+		$story_highscore.text = "Level %s highscore:\n%s" % [index, PlayerInfo.story_highscores[index]]
+	else:
+		$story_highscore.text = ""
 	
 func _on_unlock_all_button_pressed() -> void:
 	unlock_all_press_count += 1

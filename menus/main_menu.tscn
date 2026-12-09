@@ -28,7 +28,7 @@ script = ExtResource("1_8gy84")
 [node name="bg" type="Sprite2D" parent="." unique_id=210469123]
 texture = ExtResource("2_ij7vn")
 
-[node name="highscores_label" type="Label" parent="." unique_id=1290565086]
+[node name="endless_highscores" type="Label" parent="." unique_id=1290565086]
 layout_mode = 0
 offset_left = -568.00006
 offset_top = -199.99998
@@ -39,6 +39,19 @@ scale = Vector2(0.9, 1)
 theme_override_colors/font_color = Color(1, 0.5411765, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Endless highscores:"
+horizontal_alignment = 1
+
+[node name="story_highscore" type="Label" parent="." unique_id=650961708]
+layout_mode = 0
+offset_left = -320.0
+offset_top = -168.00002
+offset_right = -96.0
+offset_bottom = -78.42891
+rotation = -0.06981317
+scale = Vector2(0.9, 1)
+theme_override_colors/font_color = Color(1, 0.5411765, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Level 1 highscore:"
 horizontal_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2083926560]

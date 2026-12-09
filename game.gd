@@ -17,6 +17,7 @@ func _ready() -> void:
 
 ## Method for when the player is defeated
 func _on_gameover() -> void:
+	PlayerInfo.last_level = PlayerInfo.current_level
 	set_player_statistics(false)
 	
 	var bgm_tween: Tween = create_tween()

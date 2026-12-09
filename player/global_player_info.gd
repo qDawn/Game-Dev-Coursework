@@ -33,7 +33,7 @@ func add_high_score(new_score: int) -> void:
 		while endless_highscores.size() > 3: 
 			endless_highscores.pop_back()
 	else:
-		var old_highscore: int = story_highscores[last_level]
+		var old_highscore: int = story_highscores.get(last_level,0)
 		if old_highscore < new_score:
 			story_highscores[last_level] = new_score
 	save()
