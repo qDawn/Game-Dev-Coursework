@@ -170,3 +170,7 @@ func activate_spawners() -> void:
 func skip_hint() -> void:
 	if current_hint.get("continuous"):
 		progression = 100
+
+func _on_skip_tutorial_button_pressed() -> void:
+	if PlayerInfo.highest_level == 0: PlayerInfo.increment_level()
+	get_tree().change_scene_to_file("res://menus/main_menu.tscn")

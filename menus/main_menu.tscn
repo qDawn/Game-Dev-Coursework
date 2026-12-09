@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cn5cvikccy0a7" path="res://assets/sprites/ui/enemy_almanac.png" id="9_caclp"]
 [ext_resource type="Texture2D" uid="uid://c0b0y1ej276ab" path="res://assets/sprites/ui/enemy_almanac_selected.png" id="10_nc6jr"]
 [ext_resource type="Texture2D" uid="uid://bkixlc3usq3n3" path="res://assets/sprites/ui/ghost_button.png" id="12_kk4mm"]
+[ext_resource type="AudioStream" uid="uid://bchljmwfx612q" path="res://assets/sounds/sfx/button_sfx.ogg" id="13_rx1ud"]
 
 [node name="MainMenu" type="Control" unique_id=60041413]
 layout_mode = 3
@@ -168,6 +169,9 @@ offset_right = 86.0
 offset_bottom = 322.0
 texture_normal = ExtResource("12_kk4mm")
 texture_hover = ExtResource("12_kk4mm")
+
+[node name="button_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1653514769]
+stream = ExtResource("13_rx1ud")
 
 [connection signal="pressed" from="story_button" to="." method="_on_story_button_pressed"]
 [connection signal="item_selected" from="story_button/level_selector" to="." method="_on_level_selector_item_selected"]

@@ -25,7 +25,6 @@ func _process(_delta: float) -> void:
 	else: on_attack_changed(%Player.possession_target.get_attack_cooldown())
 		
 
-	
 func _on_progression_change(new_progression):
 	$progress.value = new_progression
 

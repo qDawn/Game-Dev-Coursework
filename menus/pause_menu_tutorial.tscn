@@ -5,3 +5,15 @@
 
 [node name="pause_menu_tutorial" unique_id=308968707 instance=ExtResource("1_dw4ns")]
 script = ExtResource("2_t2dar")
+
+[node name="skip_tutorial_button" type="Button" parent="MenuButtons/PanelContainer/Control" parent_id_path=PackedInt32Array(2126478484) index="0" unique_id=271902224]
+layout_mode = 0
+offset_left = -128.0
+offset_top = -260.0
+offset_right = 128.0
+offset_bottom = -196.0
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 28
+text = "Skip tutorial"
+
+[connection signal="pressed" from="MenuButtons/PanelContainer/Control/skip_tutorial_button" to="." method="_on_skip_tutorial_button_pressed"]

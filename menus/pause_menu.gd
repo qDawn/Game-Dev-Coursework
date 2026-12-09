@@ -14,11 +14,16 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if not get_tree().current_scene.has_node("Player"): return
 		
-	if Input.is_action_just_pressed("pause") and !paused:
-		get_tree().paused = true
-		$MenuButtons.visible = true
-		$ColorRect.visible = true
-		paused = true
+	
+	if Input.is_action_just_pressed("pause"):
+		if !paused:
+			get_tree().paused = true
+			$MenuButtons.visible = true
+			$ColorRect.visible = true
+			paused = true
+		else:
+			_on_resume_pressed()
+	
 
 
 func _on_main_menu_pressed() -> void:
