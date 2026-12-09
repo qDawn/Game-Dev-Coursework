@@ -328,6 +328,7 @@ func difficulty_scale() -> void:
 
 func _on_defeat() -> void:
 	if not $ability_active.is_stopped():
+		$ability_active.stop()
 		_on_ability_active_timeout()
 	if $ability_sfx.playing:
 		$ability_sfx.stop()
