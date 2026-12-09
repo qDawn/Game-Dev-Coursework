@@ -17,6 +17,13 @@ fill_from = Vector2(0.5, 0.5)
 [node name="ui" type="CanvasLayer" unique_id=1116760094]
 script = ExtResource("1_5ldll")
 
+[node name="vignette" type="TextureRect" parent="." unique_id=1551147971]
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = SubResource("GradientTexture2D_ncer4")
+expand_mode = 1
+
 [node name="player_health_bar" type="TextureProgressBar" parent="." unique_id=655023919]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 28)
@@ -142,10 +149,3 @@ theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
-
-[node name="vignette" type="TextureRect" parent="." unique_id=1551147971]
-self_modulate = Color(1, 1, 1, 0)
-offset_right = 1152.0
-offset_bottom = 648.0
-texture = SubResource("GradientTexture2D_ncer4")
-expand_mode = 1
