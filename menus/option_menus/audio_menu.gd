@@ -1,9 +1,10 @@
 extends CanvasLayer
 
 const DEFAULT_VOL: float = 0.5
-
+var sliders: Array
 func _ready() -> void:
-	for slider : HSlider in $Control.get_children():
+	sliders = [$bgm, $sfx]
+	for slider in sliders:
 		slider.value_changed.connect(_on_value_changed.bind(slider))
 		if Options.audio_option.has(slider.name):
 			slider.value = Options.audio_option[slider.name] / 2
