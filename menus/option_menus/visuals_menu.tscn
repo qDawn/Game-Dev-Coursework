@@ -25,43 +25,53 @@ text = "RETURN"
 
 [node name="Blood" type="CheckButton" parent="." unique_id=419888530]
 offset_left = 448.0
-offset_top = 64.0
+offset_top = 128.0
 offset_right = 704.0
-offset_bottom = 128.0
+offset_bottom = 192.0
 theme_override_font_sizes/font_size = 36
 text = "Blood
 "
 
 [node name="Impact" type="CheckButton" parent="." unique_id=1253336052]
 offset_left = 448.0
-offset_top = 128.0
+offset_top = 192.0
 offset_right = 704.0
-offset_bottom = 192.0
+offset_bottom = 256.0
 theme_override_font_sizes/font_size = 36
 text = "Impact"
 
 [node name="Holy" type="CheckButton" parent="." unique_id=1985153535]
 offset_left = 448.0
-offset_top = 192.0
+offset_top = 256.0
 offset_right = 704.0
-offset_bottom = 256.0
+offset_bottom = 320.0
 theme_override_font_sizes/font_size = 36
 text = "Holy"
 
 [node name="Environment" type="CheckButton" parent="." unique_id=827637170]
 offset_left = 448.0
-offset_top = 256.0
-offset_right = 696.0
-offset_bottom = 320.0
+offset_top = 320.0
+offset_right = 704.0
+offset_bottom = 384.0
 theme_override_font_sizes/font_size = 24
 text = "Environment"
 
 [node name="Explosion" type="CheckButton" parent="." unique_id=1374548978]
 offset_left = 448.0
-offset_top = 320.0
+offset_top = 384.0
 offset_right = 704.0
-offset_bottom = 384.0
+offset_bottom = 448.0
 theme_override_font_sizes/font_size = 36
 text = "Explosion"
+
+[node name="Label" type="Label" parent="." unique_id=1669982867]
+offset_left = 448.0
+offset_right = 704.0
+offset_bottom = 64.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Visuals menu"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="Return" to="." method="_on_return_pressed"]
