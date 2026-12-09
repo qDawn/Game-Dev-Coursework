@@ -23,6 +23,7 @@ func _ready() -> void:
 	connect("take_damage",_on_take_damage)
 	connect("break_possession",_on_break_possession)
 	connect("cancel_possession", _on_cancel_possession)
+	difficulty_scale()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:

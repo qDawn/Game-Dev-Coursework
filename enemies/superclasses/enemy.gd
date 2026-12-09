@@ -66,6 +66,7 @@ func _ready() -> void:
 	_on_retarget_cooldown_timeout()
 	
 	$nav.target_desired_distance = min_range
+	difficulty_scale()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -305,8 +306,7 @@ func spawn_particle(particle : PackedScene, pos : Vector2, type : String) -> voi
 		var p : GPUParticles2D = particle.instantiate()
 		p.global_position = pos
 		p.restart()
-		get_tree().current_scene.add_child(p)
-		
+		get_tree().current_scene.add_child(p)	
 	
 #Blood particles uses local coordinates hence drawn near the player at all times
 func spawn_hit_particle(pos : Vector2) -> void:
@@ -323,7 +323,6 @@ func difficulty_scale() -> void:
 	
 	# Enemy speed capped at player speed
 	speed = min(speed * difficulty, 400)
-	
 	# Increased score with difficulty
 	score = round(difficulty * score)
 

@@ -16,6 +16,5 @@ func _on_spawn() -> void:
 	var e: Enemy = enemy.instantiate()
 	e.global_position = global_position
 	get_tree().current_scene.call_deferred("add_child",e)
-	e.difficulty_scale()
 	e.possessable = possessable
 	queue_free()
