@@ -3,14 +3,19 @@ extends "res://enemies/superclasses/enemy.gd"
 const SMITE_AREA = preload("uid://ccyp3ra11vl6l")
 const LASER = preload("uid://bqa3wjbpwh3yv")
 const BASIC_BULLET = preload("uid://mq4hucp4nyfe")
-
+const enemy_types: Array[String] = ["res://enemies/ranged/shooters/basic_shooter.tscn", 
+									"res://enemies/ranged/shooters/spread_shooter.tscn", 
+									"res://enemies/ranged/shooters/sniper_shooter.tscn",
+									"res://enemies/ranged/aoe_dot_shooter.tscn",
+									"res://enemies/melee/jump_melee.tscn"]
+									
 var ability_on : bool = false
 #Ability type can be bullet, smite or laser
 var ability_type : String = ""
 var phase : int = 1
 var min_long_attack_range : int = min(int(600 / difficulty), 600)
 var target_pos : Vector2 = Vector2(0,0)
-var abilities_left : Dictionary = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6}
+var abilities_left : Dictionary = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6, 7:7}
 
 func _ready() -> void:
 	super()
@@ -67,18 +72,13 @@ func _on_ability() -> bool:
 		while !$ability_active.is_stopped():
 			var smite_gap : int = max(280,320 / difficulty)
 			match rand:
-				1:
-					await bullet_pattern_1()
-				2:
-					await bullet_pattern_2()	
-				3:
-					await smite_pattern_1(min(5,round(3*difficulty)), smite_gap)
-				4:
-					await smite_pattern_2(5, smite_gap)
-				5:
-					await bullet_pattern_3(floor(25 * difficulty))
-				6:
-					await spawn_lasers(round(11 * difficulty))
+				1: await bullet_pattern_1()
+				2: await bullet_pattern_2()	
+				3: await summon_enemy()
+				4: await smite_pattern_1(min(5,round(3*difficulty)), smite_gap)
+				5: await smite_pattern_2(5, smite_gap)
+				6: await bullet_pattern_3(floor(25 * difficulty))
+				7: await spawn_lasers(round(11 * difficulty))
 		ability_on = false
 		return true
 	return false
@@ -89,16 +89,26 @@ func get_random_ability_index() -> int:
 	while true:
 		#Reset abilites remaining if its empty
 		if abilities_left.is_empty():
-			abilities_left = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6}
+			abilities_left = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6, 7:7}
 			
 		var rand : int = abilities_left.keys().pick_random()
+		# The maximum index a chosen ability can be for phase 1
+		var max_phase_one = max(int(4 * difficulty),4)
 		abilities_left.erase(rand)
-		if phase == 1 and rand <= 3:
+		if phase == 1 and rand <= max_phase_one:
 			return rand
-		elif phase == 2 and rand >= 3:
+		elif phase == 2 and rand >= max_phase_one:
 			return rand
 	#invalid index
 	return -1
+	
+func summon_enemy() -> void:
+	await wait(3)
+	var enemy: Enemy = load(enemy_types.pick_random()).instantiate()
+	enemy.global_position = Vector2(global_position.x + randf_range(-200,200), global_position.y + randf_range(-200,200))
+	#Enemy spawned is stunned for a brief moment
+	enemy.emit_signal("take_effect", "stun", 0.5)
+	get_tree().current_scene.call_deferred("add_child", enemy)
 	
 #spawns lasers. Originates from the enemy centre
 func spawn_lasers(count : int):
