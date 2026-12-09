@@ -4,6 +4,7 @@ const BASE_SPEED: float = 150
 const BASE_DAMAGE: float = 5
 
 func _ready() -> void:
+	
 	max_health = BASE_MAX_HEALTH
 	current_health = max_health
 	speed = BASE_SPEED
@@ -14,9 +15,9 @@ func _ready() -> void:
 	damage = BASE_DAMAGE
 	ability_cooldown = 5
 	smite_scale = Vector2(2,2)
+	super()
 	default_bullet = preload("uid://opb7dv63vy0u")
 	smite_resource = load("res://spawnables/smite_area.tscn")
-	super()
 
 func _on_defeat() -> void:
 	if state == 'possessed':
