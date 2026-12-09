@@ -8,8 +8,7 @@ var audio_option = {}
 func save_options() -> void:
 	config.save(CONFIG_PATH)
 
-#Saves options that has string values
-func set_option(section : String, key : String, value: String) -> void:
+func set_option_float(section : String, key : String, value: float) -> void:
 	config.set_value(section, key, value)
 	
 #Saves options that has boolean values
@@ -61,10 +60,14 @@ func load_particles() -> void:
 func load_audio() -> void:
 	if !config.has_section("audio"):return
 	for audio in config.get_section_keys("audio"):
-		var val = config.get_value("audio", audio)
+		var val : float = config.get_value("audio", audio)
 		audio_option[audio] = val	
 		var bus_index = AudioServer.get_bus_index(audio)
-		if bus_index >= 0: AudioServer.set_bus_mute(bus_index, !val)
+		
+		if bus_index >= 0: 
+			#change audio volume if valid index
+			AudioServer.set_bus_volume_db(AudioServer.get_bus_index(audio), linear_to_db(val))
+		
 # Returns false if particle is toggled off. True otherwise
 func particle_toggled(particle : String) -> bool:
 	if !particle_option.has(particle):
