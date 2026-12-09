@@ -54,7 +54,7 @@ offset_left = -1.0
 offset_top = -18.0
 offset_right = 39.0
 offset_bottom = 5.0
-text = "0"
+text = "Min"
 
 [node name="Label3" type="Label" parent="Control/bgm" unique_id=1407217160]
 layout_mode = 0
@@ -62,7 +62,7 @@ offset_left = 169.0
 offset_top = -19.0
 offset_right = 209.0
 offset_bottom = 4.0
-text = "1"
+text = "Max"
 
 [node name="sfx" type="HSlider" parent="Control" unique_id=2045190446]
 layout_mode = 0
@@ -88,7 +88,7 @@ layout_mode = 0
 offset_top = -17.0
 offset_right = 40.0
 offset_bottom = 6.0
-text = "0"
+text = "Min"
 
 [node name="Label3" type="Label" parent="Control/sfx" unique_id=1341580361]
 layout_mode = 0
@@ -96,6 +96,6 @@ offset_left = 169.0
 offset_top = -19.0
 offset_right = 209.0
 offset_bottom = 4.0
-text = "1"
+text = "Max"
 
 [connection signal="pressed" from="Return" to="." method="_on_return_pressed"]

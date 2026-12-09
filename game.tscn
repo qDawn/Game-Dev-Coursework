@@ -475,7 +475,8 @@ autoplay = true
 bus = &"bgm"
 
 [node name="theme_player" type="AudioStreamPlayer2D" parent="." unique_id=1801187781 groups=["bgm"]]
-bus = &"sfx"
+volume_db = 5.0
+bus = &"theme"
 script = ExtResource("11_mfdv2")
 
 [node name="Timer" type="Timer" parent="." unique_id=2067219014]
