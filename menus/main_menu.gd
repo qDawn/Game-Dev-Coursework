@@ -33,7 +33,7 @@ func _ready() -> void:
 		
 	#The player's endless highscores
 	if PlayerInfo.endless_highscores:
-		var highscore_str: String = "Top highscores\n"
+		var highscore_str: String = "Endless highscores\n"
 		for highscore in PlayerInfo.endless_highscores:
 			highscore_str += "%s\n" % highscore
 		$endless_highscores.text = highscore_str
