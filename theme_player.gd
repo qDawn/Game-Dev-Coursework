@@ -8,6 +8,8 @@ var bgm_tween: Tween
 var theme_duration: float = 10
 
 func play_theme(theme: AudioStream):
+	if AudioServer.get_bus_volume_db(3) == -INF: return
+	
 	if theme_tween and bgm_tween:
 		theme_tween.kill()
 		bgm_tween.kill()

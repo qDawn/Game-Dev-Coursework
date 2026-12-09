@@ -3,7 +3,7 @@ extends CanvasLayer
 const DEFAULT_VOL: float = 0.5
 var sliders: Array
 func _ready() -> void:
-	sliders = [$bgm, $sfx]
+	sliders = [$bgm, $sfx, $theme]
 	for slider in sliders:
 		slider.value_changed.connect(_on_value_changed.bind(slider))
 		if Options.audio_option.has(slider.name):
@@ -31,3 +31,7 @@ func _on_bgm_reset_pressed() -> void:
 func _on_sfx_reset_pressed() -> void:
 	$sfx.value = DEFAULT_VOL
 	_on_value_changed(DEFAULT_VOL,$sfx)
+
+func _on_theme_reset_pressed() -> void:
+	$theme.value = DEFAULT_VOL
+	_on_value_changed(DEFAULT_VOL,$theme)
