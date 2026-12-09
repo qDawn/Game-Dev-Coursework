@@ -8,9 +8,9 @@ var buttons: Array
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	buttons = [$left_bind/move_left, $right_bind/move_right, 
-					$up_bind/move_up, $down_bind/move_down, 
-					$shoot_bind/shoot, $possess_bind/possess,
-					$cancel_possess_bind/cancel_possession, $ability_bind/ability]
+				$up_bind/move_up, $down_bind/move_down, 
+				$shoot_bind/shoot, $possess_bind/possess,
+				$cancel_possess_bind/cancel_possession, $ability_bind/ability]
 	
 	# Every button that can be mapped to input is connected to a function
 	for button in buttons:

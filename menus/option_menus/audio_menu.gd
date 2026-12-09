@@ -7,7 +7,7 @@ func _ready() -> void:
 	for slider in sliders:
 		slider.value_changed.connect(_on_value_changed.bind(slider))
 		if Options.audio_option.has(slider.name):
-			slider.value = Options.audio_option[slider.name] / 2
+			slider.value = Options.audio_option[slider.name]
 		else: slider.value = DEFAULT_VOL
 	
 func _on_value_changed(val : float, slider : HSlider):
@@ -25,9 +25,9 @@ func _on_return_pressed() -> void:
 	queue_free()
 
 func _on_bgm_reset_pressed() -> void:
-	$Control/bgm.value = DEFAULT_VOL
-	_on_value_changed(DEFAULT_VOL,$Control/bgm)
+	$bgm.value = DEFAULT_VOL
+	_on_value_changed(DEFAULT_VOL,$bgm)
 
 func _on_sfx_reset_pressed() -> void:
-	$Control/sfx.value = DEFAULT_VOL
-	_on_value_changed(DEFAULT_VOL,$Control/sfx)
+	$sfx.value = DEFAULT_VOL
+	_on_value_changed(DEFAULT_VOL,$sfx)
