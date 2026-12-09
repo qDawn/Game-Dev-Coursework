@@ -40,6 +40,7 @@ boss=""
 enemy_spawner=""
 bgm=""
 sfx=""
+spawnable="All spawnable objects"
 
 [input]
 

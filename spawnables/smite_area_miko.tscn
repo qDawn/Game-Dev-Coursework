@@ -8,7 +8,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_pg3c0"]
 radius = 136.0
 
-[node name="smite_area_miko" unique_id=1431378648 instance=ExtResource("1_2yvmf")]
+[node name="smite_area_miko" unique_id=1431378648 groups=["spawnable"] instance=ExtResource("1_2yvmf")]
 script = ExtResource("2_pg3c0")
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1769368306]

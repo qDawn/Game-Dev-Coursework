@@ -39,7 +39,6 @@ func _on_enemy_selected(index: int) -> void:
 		_spawn_preview(load(enemies[index]["resource"]))
 
 func spawn_repeated(packed: PackedScene, index : int) -> void:
-	_clear_preview()
 	current_enemy = packed.instantiate()
 	current_enemy.position = Vector2(0, 128)
 	add_child(current_enemy)
@@ -64,15 +63,13 @@ func _clear_preview() -> void:
 		if enemy != $training_dummy:
 			enemy.queue_free()
 	_clear_root_effects()
-	_clear_root_effects.call_deferred()
 
 func _clear_root_effects() -> void:
-	for node in get_tree().root.get_children():
+	for node in get_tree().current_scene.get_children():
 		if node == self:
 			continue
-		if node.is_in_group("projectile") or node.is_in_group("enemy_bullet"):
-			node.queue_free()
-		elif node.name in ["aoe_dot", "lazer", "damage_ui", "smite_area"]:
+		if node.is_in_group("projectile") or node.is_in_group("enemy_bullet") or node.is_in_group("spawnable") or node.name == "damage_ui":
+			node.visible = false
 			node.queue_free()
 
 func _on_ability_button_pressed() -> void:

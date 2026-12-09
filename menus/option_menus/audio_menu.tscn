@@ -36,7 +36,7 @@ offset_top = 75.0
 offset_right = 234.0
 offset_bottom = 150.0
 theme_override_font_sizes/font_size = 48
-text = "BGM"
+text = "Music"
 
 [node name="sfx" type="CheckButton" parent="Control" unique_id=365426686]
 layout_mode = 0
