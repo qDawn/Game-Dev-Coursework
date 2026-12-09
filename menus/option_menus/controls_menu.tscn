@@ -34,6 +34,7 @@ offset_bottom = 128.0
 layout_mode = 0
 offset_right = 128.0
 offset_bottom = 64.0
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
 text = "Left
 "
@@ -58,6 +59,7 @@ offset_bottom = 256.0
 layout_mode = 0
 offset_right = 128.0
 offset_bottom = 64.0
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
 text = "Right
 "
@@ -82,6 +84,7 @@ offset_bottom = 384.0
 layout_mode = 0
 offset_right = 128.0
 offset_bottom = 64.0
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
 text = "Up
 "
@@ -106,6 +109,7 @@ offset_bottom = 512.0
 layout_mode = 0
 offset_right = 128.0
 offset_bottom = 64.0
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
 text = "Down"
 
@@ -129,6 +133,7 @@ offset_bottom = 128.0
 layout_mode = 0
 offset_right = 128.0
 offset_bottom = 64.0
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
 text = "Shoot"
 
@@ -152,6 +157,7 @@ offset_bottom = 256.0
 layout_mode = 0
 offset_right = 128.0
 offset_bottom = 64.0
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
 text = "Possess"
 
@@ -175,6 +181,7 @@ offset_bottom = 384.0
 layout_mode = 0
 offset_right = 128.0
 offset_bottom = 64.0
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 20
 text = "Cancel
 Possess"
@@ -199,6 +206,7 @@ offset_bottom = 512.0
 layout_mode = 0
 offset_right = 128.0
 offset_bottom = 64.0
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
 text = "Ability"
 
@@ -209,6 +217,16 @@ offset_right = 320.0
 offset_bottom = 64.0
 theme_override_font_sizes/font_size = 18
 text = "Space"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=596435079]
+offset_left = 448.0
+offset_right = 704.0
+offset_bottom = 64.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Controls menu"
 horizontal_alignment = 1
 vertical_alignment = 1
 
