@@ -41,6 +41,7 @@ func _on_enemy_selected(index: int) -> void:
 		spawn_preview(load(enemies[index]["resource"]))
 
 func spawn_repeated(packed: PackedScene, index : int) -> void:
+	clear_preview()
 	current_enemy = packed.instantiate()
 	current_enemy.position = Vector2(0, 128)
 	add_child(current_enemy)
