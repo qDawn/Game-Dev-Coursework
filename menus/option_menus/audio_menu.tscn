@@ -23,32 +23,27 @@ offset_bottom = 605.0
 theme_override_font_sizes/font_size = 48
 text = "RETURN"
 
-[node name="Control" type="Control" parent="." unique_id=1671255021]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="bgm" type="HSlider" parent="Control" unique_id=1317079518]
-layout_mode = 0
-offset_left = 264.0
-offset_top = 184.0
-offset_right = 447.0
-offset_bottom = 200.0
+[node name="bgm" type="HSlider" parent="." unique_id=1317079518]
+offset_left = 456.0
+offset_top = 152.0
+offset_right = 639.0
+offset_bottom = 168.0
 max_value = 1.0
 step = 0.01
 value = 0.5
 
-[node name="Label" type="Label" parent="Control/bgm" unique_id=423601004]
+[node name="Label" type="Label" parent="bgm" unique_id=423601004]
 layout_mode = 0
-offset_left = -200.0
-offset_top = -32.0
-offset_right = -65.0
-offset_bottom = 35.0
-theme_override_font_sizes/font_size = 48
+offset_left = -136.0
+offset_top = -24.0
+offset_right = -8.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 36
 text = "Music"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="Control/bgm" unique_id=265711971]
+[node name="Label2" type="Label" parent="bgm" unique_id=265711971]
 layout_mode = 0
 offset_left = -1.0
 offset_top = -18.0
@@ -56,7 +51,7 @@ offset_right = 39.0
 offset_bottom = 5.0
 text = "Min"
 
-[node name="Label3" type="Label" parent="Control/bgm" unique_id=1407217160]
+[node name="Label3" type="Label" parent="bgm" unique_id=1407217160]
 layout_mode = 0
 offset_left = 169.0
 offset_top = -19.0
@@ -64,7 +59,7 @@ offset_right = 209.0
 offset_bottom = 4.0
 text = "Max"
 
-[node name="bgm_reset" type="Button" parent="Control/bgm" unique_id=874467089]
+[node name="bgm_reset" type="Button" parent="bgm" unique_id=874467089]
 layout_mode = 0
 offset_left = 224.0
 offset_top = -16.0
@@ -72,33 +67,34 @@ offset_right = 312.0
 offset_bottom = 32.0
 text = "Reset"
 
-[node name="sfx" type="HSlider" parent="Control" unique_id=2045190446]
-layout_mode = 0
-offset_left = 264.0
-offset_top = 376.0
-offset_right = 445.0
-offset_bottom = 392.0
+[node name="sfx" type="HSlider" parent="." unique_id=2045190446]
+offset_left = 456.0
+offset_top = 216.0
+offset_right = 637.0
+offset_bottom = 232.0
 max_value = 1.0
 step = 0.01
 value = 0.5
 
-[node name="Label" type="Label" parent="Control/sfx" unique_id=491297547]
+[node name="Label" type="Label" parent="sfx" unique_id=491297547]
 layout_mode = 0
-offset_left = -199.0
-offset_top = -32.0
-offset_right = -117.0
-offset_bottom = 35.0
-theme_override_font_sizes/font_size = 48
+offset_left = -136.0
+offset_top = -24.0
+offset_right = -8.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 36
 text = "SFX"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="Control/sfx" unique_id=1608560093]
+[node name="Label2" type="Label" parent="sfx" unique_id=1608560093]
 layout_mode = 0
 offset_top = -17.0
 offset_right = 40.0
 offset_bottom = 6.0
 text = "Min"
 
-[node name="Label3" type="Label" parent="Control/sfx" unique_id=1341580361]
+[node name="Label3" type="Label" parent="sfx" unique_id=1341580361]
 layout_mode = 0
 offset_left = 169.0
 offset_top = -19.0
@@ -106,7 +102,7 @@ offset_right = 209.0
 offset_bottom = 4.0
 text = "Max"
 
-[node name="sfx_reset" type="Button" parent="Control/sfx" unique_id=1123370122]
+[node name="sfx_reset" type="Button" parent="sfx" unique_id=1123370122]
 layout_mode = 0
 offset_left = 224.0
 offset_top = -16.0
@@ -115,5 +111,5 @@ offset_bottom = 32.0
 text = "Reset"
 
 [connection signal="pressed" from="Return" to="." method="_on_return_pressed"]
-[connection signal="pressed" from="Control/bgm/bgm_reset" to="." method="_on_bgm_reset_pressed"]
-[connection signal="pressed" from="Control/sfx/sfx_reset" to="." method="_on_sfx_reset_pressed"]
+[connection signal="pressed" from="bgm/bgm_reset" to="." method="_on_bgm_reset_pressed"]
+[connection signal="pressed" from="sfx/sfx_reset" to="." method="_on_sfx_reset_pressed"]
