@@ -1,5 +1,6 @@
 extends Control
 
+const OPTION_MENU = preload("uid://dbtsqrdnhsgin")
 var unlock_all_press_count: int = 0
 var last_level: int = 21
 
@@ -55,7 +56,9 @@ func difficulty_to_index(difficulty : float) -> int:
 
 func _on_settings_button_pressed() -> void:
 	get_tree().paused = true
-	get_tree().change_scene_to_file("res://menus/option_menus/option_menu.tscn")
+	var menu = OPTION_MENU.instantiate()
+	get_parent().add_child(menu)
+	visible = false
 
 
 func _on_story_button_pressed() -> void:
