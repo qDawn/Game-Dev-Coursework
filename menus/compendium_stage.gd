@@ -11,6 +11,7 @@ var current_id: int = 0
 @onready var description: Label = $CanvasLayer/Panel/ScrollContainer/description
 
 func _ready() -> void:
+	#Only enemies that has appeared in story mode levels are shown in compendium
 	for enemy: Dictionary in enemies:
 		if enemy["first_appearance"] < PlayerInfo.highest_level:
 			enemy_list.add_item(enemy["title"])
@@ -33,10 +34,11 @@ func _on_enemy_selected(index: int) -> void:
 		
 	#spawn the enemy
 	if enemies[index].has("spawn_repeat"):
+		#Enemy spawned again when it despawns
 		spawn_repeat = true
 		spawn_repeated(load(enemies[index]["resource"]), index)
 	else:
-		_spawn_preview(load(enemies[index]["resource"]))
+		spawn_preview(load(enemies[index]["resource"]))
 
 func spawn_repeated(packed: PackedScene, index : int) -> void:
 	current_enemy = packed.instantiate()
@@ -51,20 +53,19 @@ func spawn_repeated(packed: PackedScene, index : int) -> void:
 		await get_tree().create_timer(1.5).timeout
 	spawn_repeat = false
 		
-func _spawn_preview(packed: PackedScene) -> void:
-	_clear_preview()
+func spawn_preview(packed: PackedScene) -> void:
+	clear_preview()
 	current_enemy = packed.instantiate()
 	current_enemy.position = Vector2(0, 128)
 	add_child(current_enemy)
 
 ## Drops the previous enemy and anything it left in the room: shots, rocks, pools, beams, summons, damage numbers.
-func _clear_preview() -> void:
+func clear_preview() -> void:
+	#All enemeis except the training dummy is removed
 	for enemy in get_tree().get_nodes_in_group("enemy"):
 		if enemy != $training_dummy:
 			enemy.queue_free()
-	_clear_root_effects()
-
-func _clear_root_effects() -> void:
+	#All projectiles, spawnables and damage ui are removed
 	for node in get_tree().current_scene.get_children():
 		if node == self:
 			continue

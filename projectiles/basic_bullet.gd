@@ -44,7 +44,7 @@ func _on_add_effect(effect_name: String, duration: float) -> void:
 	effects[effect_name] = duration
 
 func spawn_break_particle() -> void:
-	if break_particle and Options.particle_toggled("Explosion"):
+	if break_particle and Options.particle_toggled("Impact"):
 		var p : GPUParticles2D = break_particle.instantiate()
 		p.global_position = global_position
 		p.restart()
