@@ -4,12 +4,19 @@
 [ext_resource type="Script" uid="uid://53wapwx4jx1g" path="res://enemies/bosses/grand_priest.gd" id="2_34bya"]
 [ext_resource type="Texture2D" uid="uid://b0d5wiwtc7761" path="res://assets/sprites/enemies/grand_priest.png" id="3_x5iiq"]
 [ext_resource type="PackedScene" uid="uid://d20wv0k8n81ar" path="res://particles/cross_area_particle.tscn" id="4_3gces"]
+[ext_resource type="AudioStream" uid="uid://1r5cy56pcg8q" path="res://assets/sounds/sfx/enemy_shoot.ogg" id="5_ocqeo"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3gces"]
 load_path = "res://.godot/imported/aura.png-fa3d89134289d549117b60fe7d9f647f.ctex"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3gces"]
 size = Vector2(70, 126)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_q2ro0"]
+random_pitch = 1.122462
+random_volume_offset_db = 3.0
+streams_count = 1
+stream_0/stream = ExtResource("5_ocqeo")
 
 [node name="grand_priest" unique_id=1378295628 groups=["boss"] instance=ExtResource("1_h3pjh")]
 script = ExtResource("2_34bya")
@@ -38,3 +45,8 @@ visible = false
 
 [node name="spr" parent="weapon" index="0" unique_id=2048158550]
 position = Vector2(68, 0)
+
+[node name="shoot_projectile_sfx" type="AudioStreamPlayer2D" parent="." index="22" unique_id=1817650045]
+stream = SubResource("AudioStreamRandomizer_q2ro0")
+volume_db = -5.0
+bus = &"sfx"

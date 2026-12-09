@@ -218,6 +218,7 @@ func shoot_bullets(count : int, min_speed: int, max_speed: int) -> void:
 		var direction : Vector2 = global_position.direction_to(get_target_pos()).rotated(angle)
 		var bullet_speed = randi_range(min_speed, max_speed)
 		shoot_bullet(direction, bullet_speed)
+	$shoot_projectile_sfx.play()
 
 
 func shoot_bullet(direction : Vector2, bullet_speed : int) -> void:
@@ -228,6 +229,7 @@ func shoot_bullet(direction : Vector2, bullet_speed : int) -> void:
 	b.speed = bullet_speed * difficulty
 	b.attacking_group = "ally"
 	get_tree().current_scene.add_child(b)
+	$shoot_projectile_sfx.play()
 	
 func wait(time : float) -> void:
 	await get_tree().create_timer(time).timeout

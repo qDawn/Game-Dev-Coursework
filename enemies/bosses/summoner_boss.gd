@@ -98,6 +98,7 @@ func shoot(direction: Vector2) -> void:
 	bullet.attacking_group = "ally"
 	bullet.add_to_group("boss_bullet")
 	get_tree().current_scene.add_child(bullet)
+	$shoot_projectile_sfx.play()
 
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	if shield_up: 
