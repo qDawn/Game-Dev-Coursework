@@ -9,11 +9,6 @@ var kills: int = 0
 var possessions: int = 0
 var time_taken: float = 0
 
-## Scoring points
-const POINTS_PER_SECOND: int = 10
-const WAVE_BASE_POINTS: int = 200
-const WAVE_BONUS_POINT_PER_WAVE: int = 50
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	connect("gameover",_on_gameover)
