@@ -11,7 +11,6 @@ func _on_return_pressed() -> void:
 	if get_parent().has_node("PauseMenu"):
 		get_parent().get_node("PauseMenu").show()
 	else:
-		
 		get_tree().paused = false
 		get_parent().get_node("MainMenu").show()
 		

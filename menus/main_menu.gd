@@ -1,6 +1,8 @@
 extends Control
 
 const OPTION_MENU = preload("uid://dbtsqrdnhsgin")
+const CREDIT_MENU = preload("uid://f7wuo864jk2b")
+
 var unlock_all_press_count: int = 0
 var last_level: int = 21
 
@@ -55,6 +57,7 @@ func difficulty_to_index(difficulty : float) -> int:
 	return -1
 
 func _on_settings_button_pressed() -> void:
+	#Scene is not changed so there is no need to load the bgm again when returning to main menu
 	get_tree().paused = true
 	var menu = OPTION_MENU.instantiate()
 	get_parent().add_child(menu)
@@ -80,7 +83,11 @@ func _on_compendium_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://menus/compendium_stage.tscn")
 
 func _on_credits_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://menus/credit_menu.tscn")
+	#Scene is not changed so there is no need to load the bgm again when returning to main menu
+	get_tree().paused = true
+	var menu = CREDIT_MENU.instantiate()
+	get_parent().add_child(menu)
+	visible = false
 
 func _on_level_selector_item_selected(index: int) -> void:
 	PlayerInfo.current_level = index
@@ -98,6 +105,16 @@ func _on_unlock_all_button_pressed() -> void:
 
 
 func _on_erase_save_button_pressed() -> void:
+	%confirmation.visible = true
+
+
+
+func _on_confirmation_button_pressed() -> void:
 	PlayerInfo.delete_save()
 	PlayerInfo.load_save()
 	get_tree().reload_current_scene()
+	%confirmation.visible = false
+
+
+func _on_cancel_button_pressed() -> void:
+	%confirmation.visible = false

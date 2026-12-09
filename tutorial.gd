@@ -38,6 +38,8 @@ var progression_hints: Array[Dictionary] = [{"hint": "Welcome back! Try moving a
 										{"hint": "So, if your ride is breaking down, it might be a good idea to ditch it.", "continuous": true, "fill_scale": 20},
 										{"hint": "If you ever need a break, you can press Esc to pause!", "continuous": true, "fill_scale": 20},
 										{"hint": "You're doing pretty well for someone who just got transmigrated to another world!", "continuous": true, "fill_scale": 20},
+										{"hint": "But one last thing. Sometimes after you defeat the enemy, it will leave it's soul behind.", "continuous": true, "fill_scale": 20},
+										{"hint": "When you are on low health, you can go close to it and devour the soul to heal you.", "continuous": true, "fill_scale": 20},
 										{"hint": "So, it's time to put it all to the test!", "continuous": true, "fill_scale": 20, "wave_spawn_flag": true},
 										{"hint": "I hope you're ready, protagonist from another world!", "continuous": true, "fill_scale": 20},
 										{"hint": "Try and take all the enemies down!", "step": 9},

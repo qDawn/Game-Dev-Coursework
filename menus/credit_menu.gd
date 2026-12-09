@@ -1,9 +1,6 @@
 extends CanvasLayer
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
 func _on_return_pressed() -> void:
-	get_tree().change_scene_to_file("res://menus/main_menu.tscn")
+	get_tree().paused = false
+	get_parent().get_node("MainMenu").show()
+	queue_free()

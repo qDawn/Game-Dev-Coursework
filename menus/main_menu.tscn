@@ -142,6 +142,44 @@ text = "Erase save"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="confirmation" type="ColorRect" parent="erase_save_button" unique_id=1542027424]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 2.5
+offset_top = 1.2500005
+offset_right = 1437.4999
+offset_bottom = 228.74998
+color = Color(0.51718444, 0.5171845, 0.51718444, 1)
+
+[node name="confirmation_button" type="Button" parent="erase_save_button/confirmation" unique_id=1273341733]
+layout_mode = 0
+offset_left = 253.74998
+offset_top = 116.25
+offset_right = 556.75
+offset_bottom = 212.25003
+theme_override_font_sizes/font_size = 64
+text = "CONFIRM"
+
+[node name="Label" type="Label" parent="erase_save_button/confirmation" unique_id=1409442130]
+layout_mode = 0
+offset_left = 9.999998
+offset_top = 21.250015
+offset_right = 1403.0
+offset_bottom = 88.25002
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Press Confirm if you really want to erase all your saves data."
+
+[node name="cancel_button" type="Button" parent="erase_save_button/confirmation" unique_id=1506798308]
+layout_mode = 0
+offset_left = 861.25
+offset_top = 116.25
+offset_right = 1113.25
+offset_bottom = 212.25
+theme_override_font_sizes/font_size = 64
+text = "CANCEL"
+
 [node name="credits_button" type="TextureButton" parent="." unique_id=490678726]
 layout_mode = 0
 offset_left = 40.0
@@ -232,6 +270,8 @@ bus = &"bgm"
 [connection signal="item_selected" from="story_button/level_selector" to="." method="_on_level_selector_item_selected"]
 [connection signal="pressed" from="endless_button" to="." method="_on_endless_button_pressed"]
 [connection signal="pressed" from="erase_save_button" to="." method="_on_erase_save_button_pressed"]
+[connection signal="pressed" from="erase_save_button/confirmation/confirmation_button" to="." method="_on_confirmation_button_pressed"]
+[connection signal="pressed" from="erase_save_button/confirmation/cancel_button" to="." method="_on_cancel_button_pressed"]
 [connection signal="pressed" from="credits_button" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="settings_button" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="exit_button" to="." method="_on_exit_button_pressed"]
