@@ -166,6 +166,9 @@ func _finish_wave() -> void:
 		$"..".emit_signal("victory")
 		return
 	wave += 1
+	# In endless mode extra score is given if the wave has been cleared faster than the time limit
+	if PlayerInfo.endless:
+		$"..".emit_signal("extra_endless_score", floor(time_left))
 	_begin_intermission()
 
 func _boss_defeated() -> void:

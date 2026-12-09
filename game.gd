@@ -2,6 +2,7 @@ extends Node2D
 
 signal gameover
 signal victory
+signal extra_endless_score
 
 var score: int = 0
 var kills: int = 0
@@ -17,6 +18,7 @@ const WAVE_BONUS_POINT_PER_WAVE: int = 50
 func _ready() -> void:
 	connect("gameover",_on_gameover)
 	connect("victory", _on_victory)
+	connect("extra_endless_score", add_score)
 
 ## Method for when the player is defeated
 func _on_gameover() -> void:
