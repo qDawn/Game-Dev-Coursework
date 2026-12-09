@@ -4,7 +4,7 @@ var bosses: Array[Dictionary]
 var enemies: Array[Dictionary]
 const ENEMY_SPAWNER = "res://spawnables/enemy_spawner.tscn"
 
-const BOSS_EVERY: int = 1
+const BOSS_EVERY: int = 6
 var intermission_time: float = 3
 var wave_time_limit: float = 45
 
