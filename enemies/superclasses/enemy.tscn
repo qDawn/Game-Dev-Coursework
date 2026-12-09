@@ -132,7 +132,9 @@ local_coords = true
 
 [node name="nav" type="NavigationAgent2D" parent="." unique_id=1534320941]
 path_postprocessing = 1
+avoidance_enabled = true
 radius = 100.0
+avoidance_priority = 0.49
 
 [connection signal="timeout" from="ability_cooldown" to="." method="_on_ability_cooldown_timeout"]
 [connection signal="timeout" from="ability_visual_effect" to="." method="_on_ability_visual_effect_timeout"]
@@ -142,3 +144,4 @@ radius = 100.0
 [connection signal="timeout" from="effect_timer" to="." method="_on_effect_timer_timeout"]
 [connection signal="timeout" from="hesitation_timer" to="." method="_on_hesitation_timer_timeout"]
 [connection signal="timeout" from="retarget_cooldown" to="." method="_on_retarget_cooldown_timeout"]
+[connection signal="velocity_computed" from="nav" to="." method="_on_nav_velocity_computed"]

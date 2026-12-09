@@ -4,7 +4,6 @@ const HOMING_BULLET = preload("uid://opb7dv63vy0u")
 var bullet_piercing: int = 2
 
 func _ready() -> void:
-	super()
 	max_health = 20
 	current_health = 20
 	speed = 200
@@ -15,9 +14,8 @@ func _ready() -> void:
 	damage = 15
 	ability_duration = 7
 	ability_cooldown = 12
-	
 	score = 20
-	
+	super()
 	
 ##This method describes how the enemy attacks
 func _on_attack(direction: Vector2) -> bool:

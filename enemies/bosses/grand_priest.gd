@@ -18,7 +18,6 @@ var target_pos : Vector2 = Vector2(0,0)
 var abilities_left : Dictionary = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6, 7:7}
 
 func _ready() -> void:
-	super()
 	difficulty = PlayerInfo.difficulty
 	max_health = 300 * difficulty
 	current_health = max_health
@@ -32,6 +31,7 @@ func _ready() -> void:
 	ability_duration = min(5 * difficulty, 7)
 	$CrossAreaParticle.set_sphere_radius($collision_shape.shape.get_rect().size.y)
 	score = 1000
+	super()
 	
 func _process(delta: float) -> void:
 	super(delta)

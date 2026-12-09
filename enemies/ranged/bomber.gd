@@ -10,7 +10,6 @@ var ability_scale: float = 1.8
 var ability_fuse: float = 1.0
 
 func _ready() -> void:
-	super()
 	max_health = 35
 	current_health = 35
 	speed = 150
@@ -20,6 +19,7 @@ func _ready() -> void:
 	damage = 8
 	ability_cooldown = 8
 	score = 20
+	super()
 
 func _process(delta: float) -> void:
 	if state == "alive" and is_instance_valid(target) and not effects.has("stun"):

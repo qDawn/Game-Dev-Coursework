@@ -8,7 +8,6 @@ var default_sprite: Resource = load("res://assets/sprites/enemies/sword_taoist.p
 var ability_sprite: Resource = load("res://assets/sprites/enemies/sword_taoist_ability.png")
 
 func _ready() -> void:
-	super()
 	max_health = 22
 	current_health = 22
 	speed = 230
@@ -21,6 +20,7 @@ func _ready() -> void:
 	ability_cooldown = 8
 	$sprite.texture = default_sprite
 	score = 40
+	super()
 
 func _process(delta: float) -> void:
 	super(delta)

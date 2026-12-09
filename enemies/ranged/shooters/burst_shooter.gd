@@ -14,7 +14,6 @@ var sprites: Array[CompressedTexture2D] = [load("res://assets/sprites/enemies/mo
 											load("res://assets/sprites/enemies/monk_ability_2.png"), load("res://assets/sprites/enemies/monk_ability_3.png")]
 
 func _ready() -> void:
-	super()
 	max_health = 20
 	current_health = 20
 	speed = 220
@@ -28,6 +27,7 @@ func _ready() -> void:
 	inaccuracy = BASE_INACCURACY
 	default_bullet = load("res://projectiles/basic_bullet_bead.tscn")
 	score = 20
+	super()
 
 func _on_attack(direction: Vector2) -> bool:
 	if not super(direction): return false

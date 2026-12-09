@@ -7,7 +7,6 @@ var attack_count: int = 0
 var attack_max_count: int = 1
 
 func _ready() -> void:
-	super()
 	max_health = $"..".max_health
 	current_health = $"..".current_health
 	base_speed = 100
@@ -18,6 +17,7 @@ func _ready() -> void:
 	damage = 8
 	attack_cooldown = 3
 	possessable = false
+	super()
 
 func _on_attack(direction: Vector2) -> bool:
 	if get_tree().current_scene.get_node('%Player').possession_target and get_tree().current_scene.get_node('%Player').possession_target.is_in_group("hero_party"): 

@@ -8,8 +8,6 @@ var bullet_qty: int = 3
 var attack_count: int = 0
 
 func _ready() -> void:
-
-	super()
 	max_health = 30
 	current_health = 30
 	#how fast it moves
@@ -28,6 +26,7 @@ func _ready() -> void:
 	bullet_speed = 500
 	default_bullet = load("res://projectiles/basic_bullet_fire.tscn")
 	score = 20
+	super()
 
 ##This method describes how the enemy attacks
 func _on_attack(direction: Vector2) -> bool:

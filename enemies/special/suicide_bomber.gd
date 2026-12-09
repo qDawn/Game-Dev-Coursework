@@ -11,7 +11,6 @@ var exploded : bool = false
 
 
 func _ready() -> void:
-	super()
 	max_health = 20
 	current_health = 20
 	speed = 220
@@ -19,6 +18,7 @@ func _ready() -> void:
 	damage = 10
 	possessable = false
 	$explosion_area/CollisionShape2D.shape.radius = blast_radius
+	super()
 
 func _process(delta: float) -> void:
 	super(delta)

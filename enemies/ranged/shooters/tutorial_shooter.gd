@@ -3,7 +3,6 @@ extends "res://enemies/ranged/shooters/basic_shooter.gd"
 class_name TutorialShooter
 
 func _ready() -> void:
-	super()
 	max_health = 25
 	current_health = 25
 	#how close it gets to the player
@@ -15,6 +14,7 @@ func _ready() -> void:
 	#how long the ability lasts
 	ability_duration = 2
 	used_ability = true
+	super()
 
 func _on_defeat() -> void:
 	if possessable:

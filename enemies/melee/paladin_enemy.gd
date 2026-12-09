@@ -25,7 +25,6 @@ var default_sprite: Resource = load("res://assets/sprites/enemies/knight.png")
 var mounted_sprite: Resource = load("res://assets/sprites/enemies/knight_mounted.png")
 
 func _ready() -> void:
-	super()
 	max_health = 35
 	current_health = 35
 	speed = base_speed
@@ -36,6 +35,7 @@ func _ready() -> void:
 	ability_duration = 4
 	$sprite.texture = default_sprite
 	score = 50
+	super()
 
 func _process(delta: float) -> void:
 	super(delta)

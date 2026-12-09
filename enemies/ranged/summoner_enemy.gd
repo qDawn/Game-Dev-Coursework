@@ -11,7 +11,6 @@ var summons: Array[Enemy] = []
 var boost: float = 1
 
 func _ready() -> void:
-	super()
 	max_health = 25
 	current_health = 25
 	speed = 240
@@ -19,13 +18,13 @@ func _ready() -> void:
 	attack_range = 600
 	ability_cooldown = 10.0
 	ability_duration = 1.0
-	
 	damage = 4
 	attack_cooldown = 1.5
 	default_bullet = load("res://projectiles/basic_bullet_spirit.tscn")
 	#Particle area radius is changed to match summon_circle radius
 	$SummonAreaParticle.set_sphere_radius($summon_circle.texture.get_height() / 8)
 	score = 30
+	super()
 
 func _physics_process(delta: float) -> void:
 	if not $ability_active.is_stopped(): return

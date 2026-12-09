@@ -6,5 +6,8 @@
 [node name="training_dummy" unique_id=1378295628 instance=ExtResource("1_hl8r8")]
 script = ExtResource("2_3xjdp")
 
-[node name="weapon" parent="." index="12" unique_id=911033185]
+[node name="weapon" parent="." index="14" unique_id=911033185]
 visible = false
+
+[node name="nav" parent="." index="20" unique_id=1534320941]
+avoidance_enabled = false

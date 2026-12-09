@@ -12,7 +12,6 @@ var winding_up: bool = false
 var held_scale: Vector2 = Vector2.ONE
 
 func _ready() -> void:
-	super()
 	max_health = 40
 	current_health = 40
 	speed = 90
@@ -22,6 +21,7 @@ func _ready() -> void:
 	damage = 8
 	ability_cooldown = 8
 	held_scale = $weapon/spr.scale
+	super()
 
 func _process(delta: float) -> void:
 	if state == "alive" and is_instance_valid(target) and not winding_up and not effects.has("stun"):

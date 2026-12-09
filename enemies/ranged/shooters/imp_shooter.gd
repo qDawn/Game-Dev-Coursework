@@ -3,7 +3,6 @@ extends "res://enemies/superclasses/enemy_shooter.gd"
 var boost: float = 1
 
 func _ready() -> void:
-	super()
 	max_health = 5*boost
 	current_health = max_health
 	speed = 80*boost
@@ -14,6 +13,7 @@ func _ready() -> void:
 	bullet_speed = 200*min(boost,1.5)
 	default_bullet = load("res://projectiles/basic_bullet_spirit.tscn")
 	score = 5
+	super()
 
 func _on_attack(_direction: Vector2) -> bool:
 	if not super(_direction): return false

@@ -18,8 +18,8 @@ func _ready() -> void:
 	# The bat recovers in 0.5 seconds. This swing is slower, so the pause is longer.
 	attack_cooldown = 1.5
 	_build_stun_circle()
-	super()
 	score = 50
+	super()
 
 func _process(delta: float) -> void:
 	if state != "dead" and state != "possessed" and target:

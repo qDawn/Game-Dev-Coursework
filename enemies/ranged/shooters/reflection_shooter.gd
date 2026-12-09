@@ -4,7 +4,6 @@ const SPARK_PARTICLE = preload("uid://2xaovhhue8xj")
 const BARRIER_BREAK_PARTICLE = preload("uid://drm25mgtuv5nn")
 		
 func _ready() -> void:
-	super()
 	max_health = 30
 	current_health = 30
 	speed = 250
@@ -17,6 +16,7 @@ func _ready() -> void:
 	attack_cooldown = 1.5
 	default_bullet = load("res://projectiles/basic_bullet_reflector.tscn")
 	score = 30
+	super()
 
 func _process(delta : float) -> void:
 	super(delta)

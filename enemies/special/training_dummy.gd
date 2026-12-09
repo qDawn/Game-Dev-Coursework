@@ -10,5 +10,11 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
+func _physics_process(_delta: float) -> void:
+	pass
+
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	super(d, pos)
+
+func _on_nav_velocity_computed(safe_velocity: Vector2) -> void:
+	pass

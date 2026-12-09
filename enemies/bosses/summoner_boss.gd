@@ -24,7 +24,6 @@ var spiral_angle: float = 0
 var fire_clock: float = 0
 
 func _ready() -> void:
-	super()
 	possessable = false
 	speed = 0
 	min_range = 0
@@ -32,13 +31,13 @@ func _ready() -> void:
 	damage = 0
 	difficulty = PlayerInfo.difficulty
 	max_health = 300 * difficulty
-	
 	current_health = max_health
 	score = 600
 	$weapon.hide()
 	state = "shielded"
 	global_position = Vector2.ZERO
 	shield_on()
+	super()
 
 func shield_on() -> void:
 	shield_up = true

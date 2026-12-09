@@ -20,7 +20,6 @@ var sprite_base_scale: Vector2
 var squash_tween: Tween
 
 func _ready() -> void:
-	super()
 	max_health = 30
 	current_health = 30
 	damage = 3
@@ -29,9 +28,9 @@ func _ready() -> void:
 	attack_range = 0
 	sprite_base_scale = $sprite.scale
 	score = 20
-
 	roll_velocity = Vector2.from_angle(randf() * TAU) * roll_speed
 	hit_particle = preload("uid://2xaovhhue8xj")
+	super()
 	
 func _on_possession() -> void:
 	super()

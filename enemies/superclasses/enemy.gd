@@ -61,11 +61,11 @@ func _ready() -> void:
 	connect("heal",_on_heal)
 	connect("take_effect",_on_take_effect)
 	connect("possession",_on_possession)
-	if not possessable:
-		$aura.visible = true
+	if not possessable: $aura.visible = true
 	_on_retarget_cooldown_timeout()
 	
 	$nav.target_desired_distance = min_range
+	$nav.max_speed = speed
 	difficulty_scale()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -92,27 +92,27 @@ func _physics_process(_delta: float) -> void:
 	# Skip if enemy is dead or stunned in effects
 	if state == "dead" or (not target and state != 'possessed'): return
 	if effects.has("stun"): return
-	velocity = Vector2.ZERO
 	var direction: Vector2 = Vector2.ZERO
 	if state == 'alive':
 		var distance: float = global_position.distance_to(target.global_position)
-		if abs(distance - min_range) < 10: 
-			return
-		if distance > min_range:
+		if abs(distance - min_range) < 10: pass
+		elif distance > min_range:
 			$nav.target_position = target.global_position
 			var next_position: Vector2 = $nav.get_next_path_position()
 			direction = global_position.direction_to(next_position)
-			velocity = direction*speed
 		elif distance < min_range:
-			direction = global_position.direction_to(target.global_position) * -1
-			velocity = direction*speed*0.5
-
+			direction = global_position.direction_to(target.global_position) * -0.5
+		if $nav.avoidance_enabled:
+			$nav.set_velocity(direction*speed)
+		else:
+			velocity = direction*speed
+			move_and_slide()
+			
 	elif state == 'possessed':
 		#move in the direction the player moves
 		velocity = get_tree().current_scene.get_node('%Player').get_player_direction()*speed
-	if effects.has("slow"): velocity *= 0.5
-	
-	move_and_slide()
+		if effects.has("slow"): velocity *= 0.5
+		move_and_slide()
 
 ##This method describes how the enemy attacks. Returns true if successful. False otherwise.
 func _on_attack(_direction: Vector2) -> bool:
@@ -200,6 +200,7 @@ func _on_possession() -> void:
 	add_to_group("ally")
 	#hide the corpse timer bar
 	$corpse_timer.hide()
+	$nav.avoidance_enabled = false
 	
 	var theme_player: ThemePlayer = get_tree().current_scene.get_node_or_null("theme_player")
 	if theme and theme_player:
@@ -388,3 +389,8 @@ func _on_ability_visual_effect_timeout() -> void:
 		after_image.self_modulate = Color(1,0.6,0.6,0.2)
 		after_image.z_index = -1
 		get_tree().current_scene.call_deferred("add_child", after_image)
+
+func _on_nav_velocity_computed(safe_velocity: Vector2) -> void:
+	if state != "alive": return
+	velocity = safe_velocity
+	move_and_slide()

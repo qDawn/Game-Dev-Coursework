@@ -4,7 +4,6 @@ var base_speed: float = 200
 const base_attack_cooldown: float = 1
 var used_ability: bool = false
 func _ready() -> void:
-	super()
 	max_health = 25
 	current_health = 25
 	#how fast it moves
@@ -23,6 +22,7 @@ func _ready() -> void:
 	ability_duration = 2
 	default_bullet = load("res://projectiles/basic_bullet_salt.tscn")
 	score = 10
+	super()
 
 ##This method describes how the enemy attacks
 func _on_attack(direction: Vector2) -> bool:

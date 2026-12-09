@@ -4,7 +4,6 @@ const AOE_DOT_BULLET = preload("uid://48j178s0vo16")
 var dot_damage: float = 0.5
 
 func _ready() -> void:
-	super()
 	max_health = 20
 	current_health = 20
 	#how fast it moves
@@ -20,6 +19,7 @@ func _ready() -> void:
 	#damage
 	damage = 4
 	score = 20
+	super()
 
 ##This method describes how the enemy attacks
 func _on_attack(direction: Vector2) -> bool:

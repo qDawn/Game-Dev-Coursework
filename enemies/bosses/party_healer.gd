@@ -4,7 +4,6 @@ const BASE_SPEED: float = 200
 const BASE_DAMAGE: float = 5
 
 func _ready() -> void:
-	super()
 	max_health = BASE_MAX_HEALTH
 	current_health = max_health
 	speed = BASE_SPEED
@@ -14,6 +13,7 @@ func _ready() -> void:
 	bullet_speed = 500
 	damage = BASE_DAMAGE
 	ability_cooldown = 5
+	super()
 
 func _process(_delta: float) -> void:
 	super(_delta)

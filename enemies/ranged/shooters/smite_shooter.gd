@@ -6,7 +6,6 @@ var smite_range : int = 700
 var smite_scale: Vector2 = Vector2.ONE
 
 func _ready() -> void:
-	super()
 	max_health = 25
 	current_health = 25
 	#how fast it moves
@@ -19,15 +18,13 @@ func _ready() -> void:
 	attack_cooldown = 1.5
 	#how fast its projectiles move
 	bullet_speed = 500
-	
 	ability_cooldown = 5
 	ability_duration = 1.5
-
 	#how much damage the projectiles do
 	damage = 3
 	default_bullet = load("res://projectiles/basic_bullet_paper_doll.tscn")
-	
 	score = 20
+	super()
 	
 
 func _process(delta : float) -> void:
