@@ -124,9 +124,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="shoot_bind" type="Panel" parent="." unique_id=464770843]
-offset_left = 640.0
+offset_left = 768.0
 offset_top = 64.0
-offset_right = 960.0
+offset_right = 1088.0
 offset_bottom = 128.0
 
 [node name="shoot" type="Button" parent="shoot_bind" unique_id=512069892]
@@ -148,9 +148,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="possess_bind" type="Panel" parent="." unique_id=1694557510]
-offset_left = 640.0
+offset_left = 768.0
 offset_top = 192.0
-offset_right = 960.0
+offset_right = 1088.0
 offset_bottom = 256.0
 
 [node name="possess" type="Button" parent="possess_bind" unique_id=213225421]
@@ -172,9 +172,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="cancel_possess_bind" type="Panel" parent="." unique_id=1330184073]
-offset_left = 640.0
+offset_left = 768.0
 offset_top = 320.0
-offset_right = 960.0
+offset_right = 1088.0
 offset_bottom = 384.0
 
 [node name="cancel_possession" type="Button" parent="cancel_possess_bind" unique_id=1572963108]
@@ -197,9 +197,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ability_bind" type="Panel" parent="." unique_id=18824340]
-offset_left = 640.0
+offset_left = 768.0
 offset_top = 448.0
-offset_right = 960.0
+offset_right = 1088.0
 offset_bottom = 512.0
 
 [node name="ability" type="Button" parent="ability_bind" unique_id=1477135631]
