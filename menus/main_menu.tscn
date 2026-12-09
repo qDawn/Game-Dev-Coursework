@@ -132,9 +132,9 @@ text = "Credits"
 [node name="settings_button" type="TextureButton" parent="." unique_id=713196321]
 layout_mode = 0
 offset_left = -576.0
-offset_top = -176.0
+offset_top = -88.0
 offset_right = -116.0
-offset_bottom = 224.0
+offset_bottom = 242.0
 texture_normal = ExtResource("5_a63lr")
 texture_hover = ExtResource("6_pwbes")
 
