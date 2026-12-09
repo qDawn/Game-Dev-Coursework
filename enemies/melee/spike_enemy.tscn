@@ -20,6 +20,7 @@ streams_count = 1
 stream_0/stream = ExtResource("5_cxtja")
 
 [node name="spike_enemy" unique_id=1378295628 instance=ExtResource("1_2quno")]
+collision_mask = 128
 script = ExtResource("2_jxsrh")
 theme = ExtResource("3_qstu6")
 

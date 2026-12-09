@@ -5,12 +5,14 @@ var last_level: int = 21
 
 func _ready() -> void:
 	Options.load_options()
-	#highscore loading
+	#load the save
 	PlayerInfo.load_save()
-	var highscore_str: String = "Top highscores\n"
-	for highscore in PlayerInfo.highscores:
-		highscore_str += "%s\n" % highscore
-	$highscores_label.text = highscore_str
+	if PlayerInfo.highscores:
+		var highscore_str: String = "Top highscores\n"
+		for highscore in PlayerInfo.highscores:
+			highscore_str += "%s\n" % highscore
+		$highscores_label.text = highscore_str
+	else: $highscores_label.text = ""
 	
 	#difficulty loading
 	%difficulty_button.select(difficulty_to_index(PlayerInfo.difficulty))

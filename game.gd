@@ -24,9 +24,9 @@ func _on_gameover() -> void:
 	bgm_tween.tween_callback(func(): get_tree().call_deferred("change_scene_to_file","res://menus/death_menu.tscn"))
 
 func _on_victory() -> void:
-	set_player_statistics(true)
 	PlayerInfo.last_level = PlayerInfo.current_level
 	PlayerInfo.increment_level()
+	set_player_statistics(true)
 	
 	var bgm_tween: Tween = create_tween()
 	bgm_tween.tween_property($bgm,"volume_db",-50,2)
