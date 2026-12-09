@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://jncbhl761aci" path="res://menus/credit_menu.gd" id="1_cx0q0"]
 
 [node name="CreditMenu" type="CanvasLayer" unique_id=1067917003]
+process_mode = 3
 script = ExtResource("1_cx0q0")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=373321370]
