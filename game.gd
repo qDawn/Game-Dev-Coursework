@@ -17,7 +17,6 @@ func _ready() -> void:
 
 ## Method for when the player is defeated
 func _on_gameover() -> void:
-	clear_screen_projectiles()
 	set_player_statistics(false)
 	
 	var bgm_tween: Tween = create_tween()
@@ -25,7 +24,6 @@ func _on_gameover() -> void:
 	bgm_tween.tween_callback(func(): get_tree().call_deferred("change_scene_to_file","res://menus/death_menu.tscn"))
 
 func _on_victory() -> void:
-	clear_screen_projectiles()
 	set_player_statistics(true)
 	PlayerInfo.last_level = PlayerInfo.current_level
 	PlayerInfo.increment_level()
