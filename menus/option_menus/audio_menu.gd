@@ -15,7 +15,7 @@ func _on_value_changed(val : float, slider : HSlider):
 	# skip if invalid index 
 	if bus_index == -1: return
 	#Store the change
-	Options.set_option_float("audio", slider.name, val*2)
+	Options.set_option_float("audio", slider.name, val)
 	Options.audio_option[slider.name] = val
 	#Change volume
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(slider.name), linear_to_db(val))
