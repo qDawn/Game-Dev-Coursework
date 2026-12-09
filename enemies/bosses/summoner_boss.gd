@@ -67,6 +67,7 @@ func summon_minions(qty: int) -> void:
 	for i in range(qty):
 		var minion: Enemy = load(minion_types.pick_random()).instantiate()
 		minion.global_position = Vector2(global_position.x + randf_range(-200,200), global_position.y + randf_range(-200,200))
+		minion.effects["stun"] = 0.5
 		get_tree().current_scene.call_deferred("add_child", minion)
 		current_minions.append(minion)
 

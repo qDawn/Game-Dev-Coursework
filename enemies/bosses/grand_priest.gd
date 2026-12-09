@@ -107,7 +107,7 @@ func summon_enemy() -> void:
 	var enemy: Enemy = load(enemy_types.pick_random()).instantiate()
 	enemy.global_position = Vector2(global_position.x + randf_range(-200,200), global_position.y + randf_range(-200,200))
 	#Enemy spawned is stunned for a brief moment
-	enemy.emit_signal("take_effect", "stun", 0.5)
+	enemy.effects["stun"] = 0.5
 	get_tree().current_scene.call_deferred("add_child", enemy)
 	
 #spawns lasers. Originates from the enemy centre

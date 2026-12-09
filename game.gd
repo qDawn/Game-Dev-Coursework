@@ -22,14 +22,16 @@ func _ready() -> void:
 
 ## Method for when the player is defeated
 func _on_gameover() -> void:
-	_set_player_statistics(false)
+	clear_screen_projectiles()
+	set_player_statistics(false)
 	
 	var bgm_tween: Tween = create_tween()
 	bgm_tween.tween_property($bgm,"pitch_scale",0.01,2)
 	bgm_tween.tween_callback(func(): get_tree().call_deferred("change_scene_to_file","res://menus/death_menu.tscn"))
 
 func _on_victory() -> void:
-	_set_player_statistics(true)
+	clear_screen_projectiles()
+	set_player_statistics(true)
 	PlayerInfo.last_level = PlayerInfo.current_level
 	PlayerInfo.increment_level()
 	
@@ -37,7 +39,7 @@ func _on_victory() -> void:
 	bgm_tween.tween_property($bgm,"volume_db",-50,2)
 	bgm_tween.tween_callback(func(): get_tree().call_deferred("change_scene_to_file","res://menus/victory_menu.tscn"))
 
-func _set_player_statistics(win: bool) -> void:
+func set_player_statistics(win: bool) -> void:
 	if %Player: 
 		score += %Player.current_health*200*PlayerInfo.difficulty
 		%ui.emit_signal("score_changed")
@@ -50,6 +52,13 @@ func _set_player_statistics(win: bool) -> void:
 	else:
 		PlayerInfo.last_final_score = (score + kills*5 + possessions*10) * PlayerInfo.difficulty
 	PlayerInfo.add_high_score(round(PlayerInfo.last_final_score))
+
+func clear_screen_projectiles() -> void:
+	for projectile: Node2D in get_tree().get_nodes_in_group("projectile"):
+		projectile.queue_free()
+	for spawnable: Node2D in get_tree().get_nodes_in_group("spawnable"):
+		spawnable.queue_free()
+
 
 ## Method to add to the total score
 func add_score(qty: int) -> void:

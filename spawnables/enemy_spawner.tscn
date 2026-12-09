@@ -6,3 +6,8 @@
 [node name="enemy_spawner" type="Sprite2D" unique_id=1409523981 groups=["enemy_spawner"]]
 texture = ExtResource("1_5km2p")
 script = ExtResource("2_c012j")
+
+[node name="spawn_timer" type="Timer" parent="." unique_id=1184443416]
+one_shot = true
+
+[connection signal="timeout" from="spawn_timer" to="." method="_on_spawn"]
