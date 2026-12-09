@@ -3,12 +3,17 @@ extends CanvasLayer
 const SECTION : String = "controls"
 var cur_button : Button
 var binds : Dictionary = {}
-
+var buttons: Array
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	buttons = [$left_bind/move_left, $right_bind/move_right, 
+					$up_bind/move_up, $down_bind/move_down, 
+					$shoot_bind/shoot, $possess_bind/possess,
+					$cancel_possess_bind/cancel_possession, $ability_bind/ability]
+	
 	# Every button that can be mapped to input is connected to a function
-	for button in $Control.get_children():
+	for button in buttons:
 		button.pressed.connect(_on_control_button_pressed.bind(button))
 		#shows which key is binded to that action
 		var bind = get_bind(button)
