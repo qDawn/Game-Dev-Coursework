@@ -6,4 +6,5 @@ func _on_resume_pressed() -> void:
 	
 func _on_skip_tutorial_button_pressed() -> void:
 	if PlayerInfo.highest_level == 0: PlayerInfo.increment_level()
+	_on_resume_pressed()
 	get_tree().change_scene_to_file("res://menus/main_menu.tscn")

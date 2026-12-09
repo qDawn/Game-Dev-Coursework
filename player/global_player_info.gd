@@ -19,6 +19,7 @@ func increment_level() -> void:
 	if current_level == highest_level:
 		highest_level += 1
 		current_level = highest_level
+		save()
 
 ## Function for adding a new high score to the array of highscores
 func add_high_score(new_score: int) -> void:
