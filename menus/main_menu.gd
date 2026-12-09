@@ -6,9 +6,9 @@ var last_level: int = 21
 func _ready() -> void:
 	Options.load_options()
 	#highscore loading
-	PlayerInfo.load_high_scores()
+	PlayerInfo.load_save()
 	var highscore_str: String = "Top highscores\n"
-	for highscore in PlayerInfo.high_scores:
+	for highscore in PlayerInfo.highscores:
 		highscore_str += "%s\n" % highscore
 	$highscores_label.text = highscore_str
 	
@@ -81,4 +81,5 @@ func _on_unlock_all_button_pressed() -> void:
 	unlock_all_press_count += 1
 	if unlock_all_press_count == 10:
 		PlayerInfo.highest_level = 100
+		PlayerInfo.save()
 		get_tree().reload_current_scene()

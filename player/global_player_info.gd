@@ -11,31 +11,36 @@ var last_possessions: int = 0
 var last_time_taken: float = 0
 var last_final_score: float = 0
 
-var high_scores: Array[int] = []
-const SAVE_FILE_PATH: String = "user://high_scores.save"
+var highscores: Array[int] = []
+const SAVE_FILE_PATH: String = "user://player_progress.save"
 
+## Function for incrementing the highest level reached by the player.
 func increment_level() -> void:
 	if current_level == highest_level:
 		highest_level += 1
 		current_level = highest_level
 
-##Function for adding a new high score to the array of highscores
+## Function for adding a new high score to the array of highscores
 func add_high_score(new_score: int) -> void:
-	high_scores.append(new_score)
-	high_scores.sort()
-	high_scores.reverse()
-	while high_scores.size() > 3:high_scores.pop_back()
-	save_high_scores()
+	highscores.append(new_score)
+	highscores.sort()
+	highscores.reverse()
+	while highscores.size() > 3:highscores.pop_back()
+	save()
 
-##Function for loading highscores
-func load_high_scores() -> void:
+## Function for loading highscores
+func load_save() -> void:
 	if not FileAccess.file_exists(SAVE_FILE_PATH): return
 	var f = FileAccess.open(SAVE_FILE_PATH, FileAccess.READ)
-	high_scores = f.get_var()
+	var save_info: Dictionary = f.get_var()
+	highscores = save_info.get("highscores",[])
+	highest_level = save_info.get("progress",0)
 	f.close()
 
-##Function for saving highscores
-func save_high_scores() -> void:
+## Function for saving highscores
+func save() -> void:
 	var f = FileAccess.open(SAVE_FILE_PATH, FileAccess.WRITE)
-	f.store_var(high_scores)
+	var save_info: Dictionary = {"progress": highest_level,
+								"highscores": highscores}
+	f.store_var(save_info)
 	f.close()
