@@ -53,3 +53,4 @@ func delete_save() -> void:
 	difficulty = 1
 	highest_level = 0
 	current_level = highest_level
+	highscores = []
