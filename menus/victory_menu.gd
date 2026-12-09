@@ -10,7 +10,7 @@ func _ready() -> void:
 	$Panel/possessions_label.text = "Enemies possessed: %s" % PlayerInfo.last_possessions
 	$Panel/time_label.text = "Time taken: %s" % PlayerInfo.last_time_taken
 	
-	if PlayerInfo.current_level < 21: $next_level_button.text = "Next level"
+	if PlayerInfo.current_level <= 21: $next_level_button.text = "Next level"
 	else: $next_level_button.visible = false
 	
 
