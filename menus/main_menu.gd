@@ -82,7 +82,7 @@ func _on_credits_button_pressed() -> void:
 func _on_level_selector_item_selected(index: int) -> void:
 	PlayerInfo.current_level = index
 	if index in PlayerInfo.story_highscores:
-		$story_highscore.text = "Level %s highest score:\n%s" % [index, PlayerInfo.story_highscores[index]]
+		$story_highscore.text = "Level %s highest score\n%s" % [index, PlayerInfo.story_highscores[index]]
 	else:
 		$story_highscore.text = ""
 	

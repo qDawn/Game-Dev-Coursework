@@ -38,7 +38,8 @@ rotation = -0.06981317
 scale = Vector2(0.9, 1)
 theme_override_colors/font_color = Color(1, 0.5411765, 0, 1)
 theme_override_font_sizes/font_size = 24
-text = "Endless highscores:"
+text = "Endless highscores
+0"
 horizontal_alignment = 1
 
 [node name="story_highscore" type="Label" parent="." unique_id=650961708]
@@ -51,7 +52,8 @@ rotation = -0.06981317
 scale = Vector2(0.9, 1)
 theme_override_colors/font_color = Color(1, 0.5411765, 0, 1)
 theme_override_font_sizes/font_size = 24
-text = "Level 1 highest score:"
+text = "Level 1 highest score
+0"
 horizontal_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2083926560]
