@@ -22,6 +22,7 @@ func increment_level() -> void:
 
 ## Function for adding a new high score to the array of highscores
 func add_high_score(new_score: int) -> void:
+	if new_score == 0: return
 	highscores.append(new_score)
 	highscores.sort()
 	highscores.reverse()
