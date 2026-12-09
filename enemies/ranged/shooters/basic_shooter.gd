@@ -4,6 +4,7 @@ var base_speed: float = 200
 const base_attack_cooldown: float = 1
 var used_ability: bool = false
 func _ready() -> void:
+	
 	max_health = 25
 	current_health = 25
 	#how fast it moves

@@ -102,6 +102,7 @@ func _physics_process(_delta: float) -> void:
 			direction = global_position.direction_to(next_position)
 		elif distance < min_range:
 			direction = global_position.direction_to(target.global_position) * -0.5
+		if effects.has("slow"): direction *= 0.5
 		if $nav.avoidance_enabled:
 			$nav.set_velocity(direction*speed)
 		else:
