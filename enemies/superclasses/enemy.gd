@@ -201,7 +201,6 @@ func _on_possession() -> void:
 	add_to_group("ally")
 	#hide the corpse timer bar
 	$corpse_timer.hide()
-	$nav.avoidance_enabled = false
 	
 	var theme_player: ThemePlayer = get_tree().current_scene.get_node_or_null("theme_player")
 	if theme and theme_player:
@@ -337,7 +336,7 @@ func _on_defeat() -> void:
 		$ability_sfx.emit_signal("finished")
 
 	get_tree().current_scene.increment_kills()
-	
+	$nav.avoidance_enabled = false
 	if not possessable: queue_free()
 	elif state == 'alive':
 		get_tree().current_scene.add_score(score)
