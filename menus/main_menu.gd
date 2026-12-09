@@ -50,8 +50,7 @@ func difficulty_to_index(difficulty : float) -> int:
 func _on_settings_button_pressed() -> void:
 	get_tree().paused = true
 	get_tree().change_scene_to_file("res://menus/option_menus/option_menu.tscn")
-	
-	pass # Replace with function body.
+
 
 func _on_story_button_pressed() -> void:
 	if PlayerInfo.current_level == 0:
@@ -83,3 +82,9 @@ func _on_unlock_all_button_pressed() -> void:
 		PlayerInfo.highest_level = 100
 		PlayerInfo.save()
 		get_tree().reload_current_scene()
+
+
+func _on_erase_save_button_pressed() -> void:
+	PlayerInfo.delete_save()
+	PlayerInfo.load_save()
+	get_tree().reload_current_scene()

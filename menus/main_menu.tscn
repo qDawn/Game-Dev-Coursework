@@ -92,6 +92,24 @@ theme_override_colors/font_color = Color(1, 0.5529412, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Endless"
 
+[node name="erase_save_button" type="Button" parent="." unique_id=1461901937]
+layout_mode = 0
+offset_left = -576.0
+offset_top = -328.0
+offset_right = -416.0
+offset_bottom = -278.0
+scale = Vector2(0.8, 0.8)
+
+[node name="Label" type="Label" parent="erase_save_button" unique_id=244762355]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 50.000008
+theme_override_colors/font_color = Color(1, 0.5529412, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Erase save"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="credits_button" type="TextureButton" parent="." unique_id=490678726]
 layout_mode = 0
 offset_left = 40.0
@@ -176,6 +194,7 @@ stream = ExtResource("13_rx1ud")
 [connection signal="pressed" from="story_button" to="." method="_on_story_button_pressed"]
 [connection signal="item_selected" from="story_button/level_selector" to="." method="_on_level_selector_item_selected"]
 [connection signal="pressed" from="endless_button" to="." method="_on_endless_button_pressed"]
+[connection signal="pressed" from="erase_save_button" to="." method="_on_erase_save_button_pressed"]
 [connection signal="pressed" from="credits_button" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="settings_button" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="exit_button" to="." method="_on_exit_button_pressed"]

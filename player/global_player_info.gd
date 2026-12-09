@@ -45,3 +45,10 @@ func save() -> void:
 								"highscores": highscores}
 	f.store_var(save_info)
 	f.close()
+
+func delete_save() -> void:
+	if not FileAccess.file_exists(SAVE_FILE_PATH): return
+	DirAccess.remove_absolute(SAVE_FILE_PATH)
+	difficulty = 1
+	highest_level = 0
+	current_level = highest_level
