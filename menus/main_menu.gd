@@ -20,10 +20,11 @@ func _ready() -> void:
 	for i in range(1, min(PlayerInfo.highest_level+1,last_level+1)):
 		%level_selector.add_item("Level %s" % i, i)
 	
-	var current_level: int = %level_selector.item_count-1
-	%level_selector.select(current_level)
-	_on_level_selector_item_selected(current_level)
-	PlayerInfo.current_level = current_level
+	# Select the current level
+	if !PlayerInfo.current_level:
+		PlayerInfo.current_level= %level_selector.item_count-1
+	%level_selector.select(PlayerInfo.current_level)
+	_on_level_selector_item_selected(PlayerInfo.current_level)
 	
 	#first play
 	if PlayerInfo.highest_level < 1:
@@ -99,7 +100,7 @@ func _on_level_selector_item_selected(index: int) -> void:
 func _on_unlock_all_button_pressed() -> void:
 	unlock_all_press_count += 1
 	if unlock_all_press_count == 10:
-		PlayerInfo.highest_level = 100
+		PlayerInfo.highest_level = last_level
 		PlayerInfo.save()
 		get_tree().reload_current_scene()
 
