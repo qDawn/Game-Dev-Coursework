@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
-	if attacking and not effects.has("silence"):
+	if attacking:#If an opponent is killed while attacking, reset the ability.
 		for body: Node2D in $weapon_collision/melee_collision_area.get_overlapping_bodies():
 			if body.is_in_group("ally") and is_in_group("enemy") or body.is_in_group("enemy") and is_in_group("ally"):
 				if not $ability_active.is_stopped():

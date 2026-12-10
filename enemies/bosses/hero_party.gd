@@ -22,6 +22,7 @@ func _physics_process(_delta: float) -> void:
 func _on_take_damage(d: float, _pos : Vector2 = global_position) -> void:
 	self.current_health -= d
 	if self.current_health < 0:
+		#Force the player out of possession- the hero's party is going to be deleted.
 		if get_tree().current_scene.get_node('Player').possession_target:
 			get_tree().current_scene.get_node('Player').emit_signal("cancel_possession")
 		get_tree().current_scene.add_score(score)

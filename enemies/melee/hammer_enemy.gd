@@ -6,6 +6,7 @@ var stun_duration: float = 2
 var winding_up: bool = false
 var wind_up_time: float = 1.5
 var weapon_directed_right : bool = true
+
 func _ready() -> void:
 	# Keep whatever position was set on weapon/spr in the editor.
 	max_health = 50

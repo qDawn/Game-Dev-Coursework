@@ -161,7 +161,7 @@ func _on_heal(h: float) -> void:
 		damage_ui.text = "+%s" % h
 		damage_ui.global_position = Vector2(global_position.x+20,global_position.y-20)
 		damage_ui.add_theme_color_override("font_color",Color(0,1,0,1))
-		get_tree().current_scene.add_child(damage_ui)
+		get_tree().root.add_child(damage_ui)
 
 func _on_ability_active_timeout() -> void:
 	$ability_cooldown.start(ability_cooldown)

@@ -31,6 +31,7 @@ func _on_cancel_possession() -> void:
 func _on_possession_window_timeout() -> void:
 	revive()
 
+## Special targeting logic- targets the party member with the least health.
 func _on_retarget_cooldown_timeout() -> void:
 	var target_group: String = 'hero_party'
 	var lowest: Enemy = null
@@ -41,6 +42,7 @@ func _on_retarget_cooldown_timeout() -> void:
 	target = lowest
 	if not target: super()
 
+## Method to revive after the player stops possessing them.
 func revive():
 	remove_from_group("ally")
 	add_to_group("enemy")

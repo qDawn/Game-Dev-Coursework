@@ -128,7 +128,7 @@ func _on_defeat() -> void:
 		_on_ability_active_timeout()
 
 
-# Returns true if the barrier absorbed the damage. False otherwise
+## Method to check if the barrier absorbed damage. Returns true if the barrier absorbed the damage. False otherwise
 func barrier_take_damage(d : float, pos : Vector2 = global_position) -> bool:
 	if $ability_active.is_stopped() or barrier_health <= 0: return false
 	barrier_health = barrier_health - d

@@ -39,12 +39,14 @@ func _ready() -> void:
 	shield_on()
 	super()
 
+## Method to disable the shield and spawn minions
 func shield_on() -> void:
 	shield_up = true
 	$shield_spr.visible = true
 	$collision_shape.call_deferred("set_disabled",true)
 	summon_minions(minion_spawn_count)
 
+## Method to enable the shield
 func shield_off() -> void:
 	shield_up = false
 	$shield_spr.visible = false
@@ -73,14 +75,14 @@ func summon_minions(qty: int) -> void:
 		minion.call_deferred("emit_signal", "take_effect", "stun", 0.5)
 		current_minions.append(minion)
 
-##Method to get the surviving minions
+## Method to get the current surviving minions
 func get_surviving_minions() -> int:
 	var count: int = 0
 	for minion in current_minions:
 		if minion and minion.state == "alive": count += 1
 	return count
 
-##Method to fire bullets
+## Method to fire projectiles in a spiral pattern
 func fire_spiral(delta: float) -> void:
 	spiral_angle += turn_speed * delta
 	fire_clock += delta
@@ -90,6 +92,7 @@ func fire_spiral(delta: float) -> void:
 			var direction: Vector2 = Vector2.from_angle(spiral_angle + i * TAU / bullet_arms)
 			shoot(direction)
 
+## Method to fire a projectile
 func shoot(direction: Vector2) -> void:
 	var bullet = BASIC_BULLET.instantiate()
 	bullet.expiry_time = 8
@@ -104,7 +107,11 @@ func shoot(direction: Vector2) -> void:
 
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	if shield_up: 
-		_show_blocked()
+		var label: Label = preload("res://ui/damage_ui.tscn").instantiate()
+		label.text = "BLOCKED"
+		label.global_position = global_position
+		label.add_theme_color_override("font_color", Color.YELLOW)
+		get_tree().root.add_child(label)
 		return
 	super(d, pos)
 	var segment_floor: float = max_health / segments * (segment - 1)
@@ -113,12 +120,3 @@ func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 		minion_spawn_count += 1
 		bullet_arms += 1
 		shield_on()
-	
-	if state == 'dead': $'../cam/ui'.show_message("THE BOSS HAS FALLEN", 3.0)
-
-func _show_blocked() -> void:
-	var label: Label = preload("res://ui/damage_ui.tscn").instantiate()
-	label.text = "BLOCKED"
-	label.global_position = global_position
-	label.add_theme_color_override("font_color", Color.YELLOW)
-	get_tree().root.add_child(label)

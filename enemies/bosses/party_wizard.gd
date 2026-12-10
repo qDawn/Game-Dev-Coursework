@@ -4,7 +4,6 @@ const BASE_SPEED: float = 150
 const BASE_DAMAGE: float = 5
 
 func _ready() -> void:
-	
 	max_health = BASE_MAX_HEALTH
 	current_health = max_health
 	speed = BASE_SPEED
@@ -32,6 +31,7 @@ func _on_cancel_possession() -> void:
 func _on_possession_window_timeout() -> void:
 	revive()
 
+
 func fire_bullet(direction: Vector2, b_speed: float, b_damage: float, bullet_type: Resource) -> Area2D:
 	var b: HomingBullet = bullet_type.instantiate()
 	b.global_position = $weapon/spr/origin.global_position
@@ -44,6 +44,7 @@ func fire_bullet(direction: Vector2, b_speed: float, b_damage: float, bullet_typ
 	get_tree().current_scene.add_child(b)
 	return b
 
+## Method to revive after the player stops possessing them.
 func revive():
 	remove_from_group("ally")
 	add_to_group("enemy")

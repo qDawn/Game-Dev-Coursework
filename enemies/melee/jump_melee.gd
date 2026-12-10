@@ -12,7 +12,6 @@ func _ready() -> void:
 	damage = 6
 	attack_cooldown = 1
 	ability_duration = 1
-	
 	score = 30
 	super()
 
@@ -27,9 +26,9 @@ func _on_attack(direction: Vector2) -> bool:
 	return super(direction)
 
 func _on_possession() -> void:
-	super()
 	base_speed *= 1.5
 	$aoe.scale *= 1.1
+	super()
 
 func _on_ability() -> bool:
 	if not super(): return false
@@ -58,11 +57,13 @@ func _on_ability_active_timeout() -> void:
 	$weapon.visible = true
 	set_collision_layer_value(1,true)
 	speed = base_speed
-	
+	#If died during jump somehow
 	if current_health <= 0: return
 	
 	spawn_particle(DIRT_PARTICLE, global_position + Vector2(0,$collision_shape.shape.get_rect().size.y / 1.8), "Environment")
 	$ground_slam.play()
+	
+	#deal damage to all opponents and stun
 	for body: Node2D in $aoe.get_overlapping_bodies():
 		if body.is_in_group("ally") and is_in_group("enemy") or body.is_in_group("enemy") and is_in_group("ally"):
 			body.emit_signal("take_damage", damage + ability_damage_bonus)
