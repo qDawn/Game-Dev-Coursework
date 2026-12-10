@@ -49,5 +49,8 @@ texture = ExtResource("4_oi2bk")
 stream = SubResource("AudioStreamRandomizer_ncer4")
 bus = &"sfx"
 
+[node name="nav" parent="." index="22" unique_id=1534320941]
+radius = 10.0
+
 [connection signal="area_entered" from="weapon_collision/melee_collision_area" to="." method="_on_melee_collision_area_area_entered"]
 [connection signal="body_entered" from="weapon_collision/melee_collision_area" to="." method="_on_melee_collision_area_body_entered"]
