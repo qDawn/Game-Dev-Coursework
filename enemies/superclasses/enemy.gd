@@ -100,14 +100,18 @@ func _physics_process(_delta: float) -> void:
 			$nav.target_position = target.global_position
 			var next_position: Vector2 = $nav.get_next_path_position()
 			direction = global_position.direction_to(next_position)
+			if effects.has("slow"): direction *= 0.5
+			if $nav.avoidance_enabled:
+				$nav.set_velocity(direction*speed)
+			else:
+				velocity = direction*speed
+				move_and_slide()
+			
 		elif distance < min_range:
 			direction = global_position.direction_to(target.global_position) * -0.5
-		if effects.has("slow"): direction *= 0.5
-		if $nav.avoidance_enabled:
-			$nav.set_velocity(direction*speed)
-		else:
 			velocity = direction*speed
 			move_and_slide()
+		
 			
 	elif state == 'possessed':
 		#move in the direction the player moves
