@@ -14,15 +14,15 @@ size = Vector2(56, 47.5)
 [node name="imp_melee" unique_id=107408206 instance=ExtResource("1_dcn2p")]
 script = ExtResource("2_dcn2p")
 
-[node name="aura" parent="." index="0" unique_id=50160462]
-position = Vector2(1, -6)
-scale = Vector2(0.5, 0.5)
-
-[node name="sprite" parent="." index="1" unique_id=1078032425]
+[node name="sprite" parent="." index="0" unique_id=1078032425]
 position = Vector2(4, -9)
 texture = ExtResource("3_l4su5")
 
-[node name="collision_shape" parent="." index="4" unique_id=1561700062]
+[node name="aura" parent="sprite" index="0" unique_id=50160462]
+position = Vector2(-3, 2)
+scale = Vector2(0.5, 0.5)
+
+[node name="collision_shape" parent="." index="3" unique_id=1561700062]
 position = Vector2(1.5, -1)
 shape = SubResource("RectangleShape2D_y63fh")
 
@@ -39,5 +39,5 @@ texture = ExtResource("4_hsk0x")
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(-17, 1.4285717)
 
-[node name="nav" parent="." index="22" unique_id=1534320941]
+[node name="nav" parent="." index="21" unique_id=1534320941]
 avoidance_enabled = false

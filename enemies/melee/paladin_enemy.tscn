@@ -25,10 +25,10 @@ radius = 80.024994
 script = ExtResource("2_ybtxm")
 theme = ExtResource("8_ypct2")
 
-[node name="sprite" parent="." index="1" unique_id=1078032425]
+[node name="sprite" parent="." index="0" unique_id=1078032425]
 texture = ExtResource("3_fjn44")
 
-[node name="collision_shape" parent="." index="4" unique_id=1561700062]
+[node name="collision_shape" parent="." index="3" unique_id=1561700062]
 position = Vector2(-1, 2.5)
 shape = SubResource("RectangleShape2D_xwp62")
 
@@ -40,6 +40,13 @@ disabled = true
 [node name="CollisionShape2D" parent="weapon_collision/melee_collision_area" parent_id_path=PackedInt32Array(1046232765) index="0" unique_id=733389090]
 position = Vector2(-1.0000024, -56)
 shape = SubResource("RectangleShape2D_0gwwa")
+
+[node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]
+position = Vector2(66, 0)
+texture = ExtResource("4_fjn44")
+
+[node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
+position = Vector2(3.5762787e-07, 9)
 
 [node name="barrier" type="Area2D" parent="." index="16" unique_id=955388788]
 visible = false
@@ -53,14 +60,7 @@ position = Vector2(1.4999981, -22.999987)
 scale = Vector2(5.59375, 6.8125005)
 texture = ExtResource("4_0gwwa")
 
-[node name="spr" parent="weapon" parent_id_path=PackedInt32Array(911033185) index="0" unique_id=2048158550]
-position = Vector2(66, 0)
-texture = ExtResource("4_fjn44")
-
-[node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
-position = Vector2(3.5762787e-07, 9)
-
-[node name="ability_sfx" parent="." index="22" unique_id=377031304]
+[node name="ability_sfx" parent="." index="20" unique_id=377031304]
 stream = ExtResource("6_xwp62")
 volume_db = -3.0
 

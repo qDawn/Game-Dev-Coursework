@@ -61,7 +61,7 @@ func _ready() -> void:
 	connect("heal",_on_heal)
 	connect("take_effect",_on_take_effect)
 	connect("possession",_on_possession)
-	if not possessable: $aura.visible = true
+	if not possessable: $sprite/aura.visible = true
 	_on_retarget_cooldown_timeout()
 	
 	$nav.target_desired_distance = min_range

@@ -36,13 +36,13 @@ collision_mask = 128
 input_pickable = true
 script = ExtResource("1_orwns")
 
-[node name="aura" type="Sprite2D" parent="." unique_id=50160462]
+[node name="sprite" type="Sprite2D" parent="." unique_id=1078032425]
+texture = ExtResource("2_a6vjd")
+
+[node name="aura" type="Sprite2D" parent="sprite" unique_id=50160462]
 visible = false
 position = Vector2(2, 0)
 texture = ExtResource("2_a3iqw")
-
-[node name="sprite" type="Sprite2D" parent="." unique_id=1078032425]
-texture = ExtResource("2_a6vjd")
 
 [node name="exclamation" type="Sprite2D" parent="." unique_id=1048159492]
 visible = false
