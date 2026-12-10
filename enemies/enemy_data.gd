@@ -77,7 +77,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Monk",
 									"weight": 3, 
 									'weapon_desc': "Mala beads- fires a burst of shots from a medium range.",
-									'ability_desc': "Increases burst count, and attack speed; can stack up to 3 times\nPassive: Enlightenment- rvery attack has a 10% chance to activate the ability.",
+									'ability_desc': "Increases burst count, and attack speed; can stack up to 3 times\nPassive: Enlightenment- every attack has a 10% chance to activate the ability.",
 									'desc': "A special hire from the secluded mountains in China.\nHe spends his time sitting on a mat meditating.\nHe doesn't actually care about the prophecy of the 'evil spirit'.\nHe's just helping because he's bored out of his mind from meditating.",
 									'theme': "res://assets/sounds/themes/monk_theme.ogg"},
 									
