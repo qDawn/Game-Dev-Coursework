@@ -26,6 +26,7 @@ func _process(_delta: float) -> void:
 			_on_resume_pressed()
 
 func _on_main_menu_pressed() -> void:
+	$"../bgm".stop()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MAIN_MENU)
 

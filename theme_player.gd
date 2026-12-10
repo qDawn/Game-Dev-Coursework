@@ -19,6 +19,7 @@ func play_theme(theme: AudioStream):
 	theme_tween = create_tween()
 	volume_db = 0
 	theme_tween.tween_property($".", "volume_db",-20,4)
+	theme_tween.tween_callback(stop)
 	bgm_tween = create_tween()
 	$"../bgm".volume_db = -20
 	bgm_tween.tween_property($"../bgm", "volume_db",-5,4)

@@ -16,5 +16,5 @@ func _physics_process(_delta: float) -> void:
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 	super(d, pos)
 
-func _on_nav_velocity_computed(safe_velocity: Vector2) -> void:
+func _on_nav_velocity_computed(_safe_velocity: Vector2) -> void:
 	pass
