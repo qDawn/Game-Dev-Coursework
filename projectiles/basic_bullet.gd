@@ -34,6 +34,7 @@ func _on_body_entered(body: Node2D) -> void:
 			for effect in effects: 
 				body.emit_signal("take_effect", effect, effects[effect])
 		pierce_count += 1
+		#If not available to pierce more, remove the bullet
 		if pierce_count == piercing:
 			_on_expiry_timer_timeout()
 		body.emit_signal('take_damage',damage, global_position)
@@ -43,6 +44,7 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_add_effect(effect_name: String, duration: float) -> void:
 	effects[effect_name] = duration
 
+##Bullet breaking particles are spawned
 func spawn_break_particle() -> void:
 	if break_particle and Options.particle_toggled("Impact"):
 		var p : GPUParticles2D = break_particle.instantiate()

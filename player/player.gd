@@ -79,13 +79,16 @@ func _on_heal(h : int) -> void:
 	current_health = min(current_health + h, max_health)
 	$AbsorbingSoulParticle.restart()
 	$'../cam/ui'.emit_signal("health_changed")
-	
+
+## If the player is possessing an enemy, that enemy will attack. If not the player shoots a bullet
 func _on_attack(direction: Vector2) -> bool:
 	if $attack_cooldown.is_stopped(): 
 		$attack_cooldown.start()
 		if possession_target:
+			#Possessed enemy attacks
 			possession_target.emit_signal('attack', direction)
 		else:
+			#Spawns a bullet
 			var bullet: Area2D = PLAYER_BULLET.instantiate()
 			bullet.global_position = global_position
 			bullet.direction = direction
@@ -96,6 +99,8 @@ func _on_attack(direction: Vector2) -> bool:
 		return true
 	return false
 	
+## If the player is possessing an enemy, the enemy's ability will be tried to used
+##Otherwise player's invincibility ability will be tried to use
 func _on_ability() -> bool: 
 	if possession_target:
 		if possession_target.get_ability_cooldown() >= 1:
@@ -112,12 +117,14 @@ func _on_ability() -> bool:
 
 func _on_possession():
 	var available_hosts: Array[Node2D] = []
+	# Only dead enemies that are in a certain range can be possessed
 	for body in $possession_range.get_overlapping_bodies():
 		if body.get("state") == "dead" and body.get("possessable"):
 			available_hosts.append(body)
 
 	if available_hosts:
 		var selected_host: Node2D = available_hosts[0]
+		# The host that is located the closest to the mouse position will be selected
 		for host in available_hosts:
 			if get_global_mouse_position().distance_to(host.global_position) < get_global_mouse_position().distance_to(selected_host.global_position):
 				selected_host = host

@@ -11,6 +11,7 @@ func _ready() -> void:
 
 func _on_expiry_timer_timeout() -> void:
 	if is_inside_tree():
+		#Spawns an area that attacks enemies and heals allies
 		var area: Area2D = AOE_DOT.instantiate()
 		area.scale *= size
 		area.global_position = global_position
@@ -18,6 +19,7 @@ func _on_expiry_timer_timeout() -> void:
 		area.damage = dot_damage
 		get_tree().current_scene.call_deferred("add_child",area)
 		
+		#Play custom sound
 		var player: AudioStreamPlayer = AudioStreamPlayer.new()
 		player.bus = &"sfx"
 		player.stream = load("res://assets/sounds/sfx/shatter.ogg")
