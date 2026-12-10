@@ -25,11 +25,11 @@ func _process(delta : float) -> void:
 			var distance: float = global_position.distance_to(target.global_position)
 			if distance <= ability_range and $ability_cooldown.is_stopped():
 				_on_ability()
-		# Enemies that enter the reflection area receive the slow effect
-		if not $ability_active.is_stopped():
-			for body in $reflect_area.get_overlapping_bodies():
-				if body != self and body.is_in_group("enemy"):
-					body.emit_signal("take_effect", "slow", 0.5)
+	# Enemies that enter the reflection area receive the slow effect
+	if not $ability_active.is_stopped():
+		for body in $reflect_area.get_overlapping_bodies():
+			if body != self and body.is_in_group("enemy"):
+				body.emit_signal("take_effect", "slow", 0.5)
 		
 func _on_possession() -> void:
 	super()
