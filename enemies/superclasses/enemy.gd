@@ -133,6 +133,7 @@ func _on_ability() -> bool:
 	return false
 
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
+	d = round(d*10)/10
 	current_health -= d
 	$damage_sfx.play()
 	if immortal and current_health <= 0: current_health = 1

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bdi38dxkr4swh" path="res://spawnables/enemy_spawner.gd" id="2_c012j"]
 
 [node name="enemy_spawner" type="Sprite2D" unique_id=1409523981 groups=["enemy_spawner"]]
+z_index = -1
 texture = ExtResource("1_5km2p")
 script = ExtResource("2_c012j")
 
