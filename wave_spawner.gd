@@ -20,6 +20,7 @@ var stage: Stage = Stage.INTERMISSION
 var status_text: String = ""
 
 var wave: int = 1
+var enemies_per_wave : int = 5
 
 var battle_music: Array[String] = ["res://assets/sounds/music/basic_battle.ogg", 
 									"res://assets/sounds/music/basic_battle_alt.ogg", 
@@ -74,15 +75,16 @@ func alive_enemy_count() -> int:
 
 ## Method for determining what types of enemies to spawn
 func generate_enemies() -> void:
-	var max_wave_total : int = wave + 2
-	var current_wave_total : int = 0
+	var max_weight : int = wave + 2
+	var current_weight : int = 0
 	var count: int = 0
 	var available_enemies: Array[Dictionary] = enemies.filter(func(e: Dictionary): return e.get("endless_appearance") <= wave)
-	while current_wave_total < max_wave_total and count <= 5:
+	#Tries to spawn random enemies until weight limit or maximum number of enemies are spawned
+	while current_weight < max_weight and count <= enemies_per_wave:
 		var random_enemy: Dictionary = available_enemies.pick_random()
-		var endless_appearance : int = random_enemy["endless_appearance"]
-		if endless_appearance + current_wave_total <= max_wave_total: 
-			current_wave_total += endless_appearance
+		var weight : int = random_enemy["weight"]
+		if weight + current_weight <= max_weight: 
+			current_weight += weight
 			spawn_spawner(load(random_enemy["resource"]))
 
 ## Method for spawning spawner
@@ -114,7 +116,11 @@ func get_valid_enemy_spawn_position() -> Vector2:
 	
 func _on_timeout() -> void:
 	match stage:
+		Stage.ACTIVE: 
+			_finish_wave()
+			
 		Stage.INTERMISSION:
+			#Play a bgm if its not endless mode
 			if not PlayerInfo.endless:
 				if current_wave.custom_song:
 					if $"../bgm".stream != current_wave.custom_song:
@@ -137,17 +143,21 @@ func _on_timeout() -> void:
 			activate_spawners()
 			stage = Stage.ACTIVE
 			
-		Stage.ACTIVE: 
-			_finish_wave()
 
 func _begin_intermission() -> void:
 	stage = Stage.INTERMISSION
 	if PlayerInfo.endless:
+		#Spawns random number of enemies or a boss 
+		#Boss spawned every BOSS_EVERY waves
 		if wave % BOSS_EVERY == 0: 
 			var random_boss: Dictionary = bosses[get_random_boss()]
 			spawn_spawner(load(random_boss["resource"]))
+			if wave % 3 * BOSS_EVERY == 0:
+				#Every time 3 bosses are killed, increase the number of enemies that can be spawned in a wave
+				enemies_per_wave += 1
 		else: generate_enemies()
 	else:
+		#Spawns the level specific enemies for the wave
 		current_wave = waves.pop_front()
 		if current_wave.is_boss: boss_prepped = true
 		for enemy: PackedScene in current_wave.enemies:
@@ -175,6 +185,7 @@ func _boss_defeated() -> void:
 	$"../cam/ui".show_message("BOSS DEFEATED", 3.0, Color.YELLOW)
 	_finish_wave()
 
+#Returns an index which is used to select a random boss
 func get_random_boss() -> int:
 	while true:
 		#Reset abilites remaining if its empty

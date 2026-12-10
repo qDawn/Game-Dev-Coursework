@@ -19,7 +19,7 @@ var abilities_left : Dictionary = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6, 7:7}
 
 func _ready() -> void:
 	difficulty = PlayerInfo.difficulty
-	max_health = 300 * difficulty
+	max_health = min(350 * difficulty, 300)
 	current_health = max_health
 	speed = 70 * difficulty
 	min_range = 300
@@ -27,7 +27,7 @@ func _ready() -> void:
 	attack_cooldown = 1
 	damage = 4
 	possessable = false
-	$ability_cooldown.wait_time = 10
+	$ability_cooldown.wait_time = 6.5
 	ability_duration = min(5 * difficulty, 7)
 	$CrossAreaParticle.set_sphere_radius($collision_shape.shape.get_rect().size.y)
 	score = 1000
@@ -64,11 +64,11 @@ func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 		$'../cam/ui'.show_message("WARNING. ENEMY ENRAGED", 3.0)
 		
 #Choose a random ability to perform. Phase 1 have more easier abilities compared to phase 2
-#Some abilities may last longer than the original ability time
 func _on_ability() -> bool:
 	if super():
 		ability_on = true
 		var rand : int = get_random_ability_index()
+		#Some abilities may last longer than the original ability time 
 		while !$ability_active.is_stopped():
 			var smite_gap : int = max(280,320 / difficulty)
 			match rand:

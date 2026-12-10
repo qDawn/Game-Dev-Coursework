@@ -32,7 +32,7 @@ func _ready() -> void:
 		$compendium_button.hide()
 		%difficulty_button.hide()
 		%level_selector.hide()
-	if PlayerInfo.highest_level < last_level+1:
+	if PlayerInfo.highest_level < last_level:
 		$endless_button.hide()
 		
 	#The player's endless highscores
