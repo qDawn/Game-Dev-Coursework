@@ -20,7 +20,7 @@ var abilities_left : Dictionary = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6, 7:7}
 
 func _ready() -> void:
 	difficulty = PlayerInfo.difficulty
-	max_health = min(350 * difficulty, 300)
+	max_health = max(350 * difficulty, 300)
 	current_health = max_health
 	speed = 70 * difficulty
 	min_range = 300

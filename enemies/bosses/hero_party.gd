@@ -3,8 +3,8 @@ extends "res://enemies/superclasses/enemy.gd"
 
 func _ready() -> void:
 	super()
-	max_health = 500
-	current_health = 500
+	max_health = max(400 * difficulty, 350)
+	current_health = max_health
 	speed = 0
 	min_range = 0
 	attack_range = 0

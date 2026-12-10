@@ -30,7 +30,7 @@ func _ready() -> void:
 	attack_range = 0
 	damage = 0
 	difficulty = PlayerInfo.difficulty
-	max_health = 300 * difficulty
+	max_health = max(250 * difficulty, 200)
 	current_health = max_health
 	score = 600
 	$weapon.hide()
