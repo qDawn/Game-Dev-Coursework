@@ -119,7 +119,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'weapon_desc': "Holy water bottle- Throws bottles that shatter and leave pools of holy water that deal damage over time.",
 									'ability_desc': "Throws an extra large pool of holy water.",
 									'desc': "Ever since the hunt for the 'Prophesized evil spirit' began, their business has been booming.\nIt's just a shame that the CRS (Church's Revenue Service) has been continuously taxing them 'in the name of the lord'.",
-									'theme': "res://assets/sounds/themes/priest_theme.ogg"},
+									'theme': "res://assets/sounds/themes/peddler_theme.ogg"},
 
 									{"resource": "res://enemies/ranged/summoner_enemy.tscn", 
 									"endless_appearance": 9, 
