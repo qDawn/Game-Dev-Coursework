@@ -48,7 +48,9 @@ func fire_bullet(direction: Vector2, b_speed: float, b_damage: float, bullet_typ
 	return b
 
 func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
-	if get_tree().current_scene.get_node('%Player').possession_target and get_tree().current_scene.get_node('%Player').possession_target.is_in_group("hero_party"): d *= 2
+	#Take double damage if player is possessing a party member
+	var player = get_tree().current_scene.get_node('%Player')
+	if player and player.possession_target and player.possession_target.is_in_group("hero_party"): d *= 2
 	
 	var tween_damage: Tween = get_tree().create_tween()
 	tween_damage.tween_property($sprite,"self_modulate",Color(1,0,0),0.1)
