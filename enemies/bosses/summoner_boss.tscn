@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://i1ywnqje7llw" path="res://assets/sprites/ui/summoner_boss_shield.png" id="4_aw6pg"]
 [ext_resource type="AudioStream" uid="uid://batqpia8j7346" path="res://assets/sounds/sfx/summoner_shoot_sfx.ogg" id="5_i8o0j"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i8o0j"]
+load_path = "res://.godot/imported/aura.png-fa3d89134289d549117b60fe7d9f647f.ctex"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aw6pg"]
 size = Vector2(40, 144)
 
@@ -18,11 +21,17 @@ stream_0/stream = ExtResource("5_i8o0j")
 [node name="summoner_boss" unique_id=1378295628 groups=["boss"] instance=ExtResource("1_sqtb1")]
 script = ExtResource("2_brsc6")
 
-[node name="sprite" parent="." index="1" unique_id=1078032425]
+[node name="sprite" parent="." index="0" unique_id=1078032425]
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("3_brsc6")
 
-[node name="collision_shape" parent="." index="4" unique_id=1561700062]
+[node name="aura" parent="sprite" index="0" unique_id=50160462]
+visible = true
+position = Vector2(-10.000004, 1.1444092e-05)
+scale = Vector2(1.5625001, 1.796875)
+texture = SubResource("CompressedTexture2D_i8o0j")
+
+[node name="collision_shape" parent="." index="3" unique_id=1561700062]
 position = Vector2(-4, 24)
 shape = SubResource("RectangleShape2D_aw6pg")
 
@@ -31,7 +40,7 @@ visible = false
 scale = Vector2(0.5, 0.6)
 texture = ExtResource("4_aw6pg")
 
-[node name="shoot_projectile_sfx" type="AudioStreamPlayer2D" parent="." index="22" unique_id=855785600]
+[node name="shoot_projectile_sfx" type="AudioStreamPlayer2D" parent="." index="21" unique_id=855785600]
 stream = SubResource("AudioStreamRandomizer_i8o0j")
 volume_db = -5.0
 bus = &"sfx"
