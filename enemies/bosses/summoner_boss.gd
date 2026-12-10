@@ -54,7 +54,8 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 	if shield_up:
 		var remaining: int = get_surviving_minions()
-		$'../cam/ui'.show_message("%d minion%s left" % [remaining, "" if remaining == 1 else "s"], 2)
+		if get_tree().current_scene.get_node_or_null('ui'):
+			$'../cam/ui'.show_message("%d minion%s left" % [remaining, "" if remaining == 1 else "s"], 2)
 		if remaining == 0:
 			shield_off()
 	else:
@@ -62,6 +63,7 @@ func _physics_process(delta: float) -> void:
 
 ## Method to summon minions
 func summon_minions(qty: int) -> void:
+	if not get_tree().current_scene.get_node_or_null('ui'): return
 	$'../cam/ui'.show_message("Take down the minions to break her shield!", 2)
 	for i in range(qty):
 		var minion: Enemy = load(minion_types.pick_random()).instantiate()

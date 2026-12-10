@@ -16,14 +16,30 @@ func _ready() -> void:
 		if enemy["first_appearance"] < PlayerInfo.highest_level:
 			enemy_list.add_item(enemy["title"])
 			enemy_list.set_item_metadata(enemy_list.item_count - 1, enemy["title"])
+	
+	for boss: Dictionary in bosses:
+		if boss["first_appearance"] < PlayerInfo.highest_level:
+			enemy_list.add_item(boss["title"] + "- BOSS")
+			enemy_list.set_item_metadata(enemy_list.item_count - 1, boss["title"])
 		
 	if enemy_list.item_count > 0:
 		enemy_list.select(0)
 		_on_enemy_selected(0)
 
 func _on_enemy_selected(index: int) -> void:
-	var enemy_info: Dictionary = enemies[index]
-	var desc: String = "%s\nWeapon: %s\nAbility: %s\n\n%s" % [enemy_info["title"], enemy_info["weapon_desc"], enemy_info["ability_desc"], enemy_info["desc"]]
+	var enemy_info: Dictionary
+	if index < enemies.size():
+		enemy_info = enemies[index]
+	else:
+		index -= enemies.size()
+		enemy_info = bosses[index]
+	
+	var desc: String = enemy_info.get("title","")
+	var weapon_desc: String = enemy_info.get("weapon_desc","")
+	if weapon_desc: desc += "\nWeapon: %s" % weapon_desc
+	var ability_desc: String = enemy_info.get("ability_desc","")
+	if ability_desc: desc += "\nAbility: %s" % ability_desc
+	desc += "\n\n%s" % enemy_info.get("desc","")
 	description.text = desc
 	current_id = index
 	
@@ -33,12 +49,12 @@ func _on_enemy_selected(index: int) -> void:
 		$theme_player.stream = null
 		
 	#spawn the enemy
-	if enemies[index].has("spawn_repeat"):
+	if enemy_info.has("spawn_repeat"):
 		#Enemy spawned again when it despawns
 		spawn_repeat = true
-		spawn_repeated(load(enemies[index]["resource"]), index)
+		spawn_repeated(load(enemy_info["resource"]), index)
 	else:
-		spawn_preview(load(enemies[index]["resource"]))
+		spawn_preview(load(enemy_info["resource"]))
 
 func spawn_repeated(packed: PackedScene, index : int) -> void:
 	clear_preview()

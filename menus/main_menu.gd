@@ -100,7 +100,7 @@ func _on_level_selector_item_selected(index: int) -> void:
 func _on_unlock_all_button_pressed() -> void:
 	unlock_all_press_count += 1
 	if unlock_all_press_count == 10:
-		PlayerInfo.highest_level = last_level
+		PlayerInfo.highest_level = last_level + 1
 		PlayerInfo.save()
 		get_tree().reload_current_scene()
 

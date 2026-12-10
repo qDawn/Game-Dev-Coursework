@@ -1,8 +1,25 @@
 extends Resource
 
-const bosses: Array[Dictionary] = [{"resource": "res://enemies/bosses/summoner_boss.tscn", "first_appearance": 7}, 
-									{"resource": "res://enemies/bosses/hero_party.tscn", "first_appearance": 14}, 
-									{"resource": "res://enemies/bosses/grand_priest.tscn", "first_appearance": 22}]
+const bosses: Array[Dictionary] = [{"resource": "res://enemies/bosses/summoner_boss.tscn", "first_appearance": 7, 
+									'title': "Magical maiden",
+									'weapon_desc': "Holy sorcery- Inherited from her old man, she fires waves of projectiles and summons other priests.",
+									'desc': "An extraordinary young girl who was born and raised in the Holy church.\nMuch to her father's dismay, being raised with so much spoiling has lead to her developping a rather... petulant attitude.\nDespite this, however, the people at the church still continue to spoil her. Whether due to fear of her father, or her powers.",
+									'theme': "res://assets/sounds/music/summoner_boss.ogg",
+									'boss': true}, 
+									
+									{"resource": "res://enemies/bosses/hero_party.tscn", "first_appearance": 14, 
+									'title': "The hero's party",
+									'weapon_desc': "Sword/Staff/Holy water- The trio each wield a unique weapon to assist each other in combat.",
+									'desc': "A renowned party of adventurers, specially recruited by the church.\n'I-I'm telling you! We should have just accepted that other job!'- Says one of them.\n'And miss out on that sweet reward? You know we're still in debt... right?'- Replies the other.\n'Hm-hm! Just leave it to me! I'll knock this outta the park with just one spell!'- Chimes the last.\n It's a miracle, how far they've made it...",
+									'theme': "res://assets/sounds/music/hero_party_boss.ogg",
+									'boss': true}, 
+									
+									{"resource": "res://enemies/bosses/grand_priest.tscn", "first_appearance": 21, 
+									'title': "The grand priest",
+									'weapon_desc': "Holy sorcery- The ultimate magic, bestowed by the holy lord themselves",
+									'desc': "Ah, so you made it this far. The effort is recognised.\nI suppose I should introduce myself.\nI am the Grand Priest of the holy church, and a devoted servant to the holy lord.\nYou don't need to concern yourself with the details.\nYour journey will end here; I will see to it myself.\n\n...Ah, on that note,\nI sincerely apologise for my daughter's behaviour; she's just in her rebellious phase, so please forgive her.",
+									'theme': "res://assets/sounds/music/grand_priest_boss.ogg",
+									'boss': true}]
 
 const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/basic_shooter.tscn", 
 									"endless_appearance": 1, 
@@ -31,7 +48,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "Priest",
 									'weapon_desc': "Silver cross- fires a single powerful shot from long range",
 									'ability_desc': "Increased piercing and homing bullets.",
-									'desc':'They run a youth group for young followers every Thursday,\noften spending money from their own income to treat them.\nThey hope that those followers will one day follow in their footsteps.',
+									'desc': 'They run a youth group for young followers every Thursday,\noften spending money from their own income to treat them.\nThey hope that those followers will one day follow in their footsteps.',
 									'theme': "res://assets/sounds/themes/priest_theme.ogg"},
 									
 									{"resource": "res://enemies/special/suicide_bomber.tscn", 

@@ -20,7 +20,8 @@ func _ready() -> void:
 	super()
 
 func _on_attack(direction: Vector2) -> bool:
-	if get_tree().current_scene.get_node('%Player').possession_target and get_tree().current_scene.get_node('%Player').possession_target.is_in_group("hero_party"): 
+	var player = get_tree().current_scene.get_node_or_null('%Player')
+	if player and player.possession_target and player.possession_target.is_in_group("hero_party"): 
 		$dialogue.visible = true
 		return false
 	$dialogue.visible = false
@@ -28,7 +29,9 @@ func _on_attack(direction: Vector2) -> bool:
 	return super(direction)
 
 func _on_ability() -> bool:
-	if get_tree().current_scene.get_node('%Player').possession_target and get_tree().current_scene.get_node('%Player').possession_target.is_in_group("hero_party"): return false
+	var player = get_tree().current_scene.get_node_or_null('%Player')
+	if player and player.possession_target and player.possession_target.is_in_group("hero_party"): 
+		return false
 	if not super(): return false
 	speed *= 3
 	return true
