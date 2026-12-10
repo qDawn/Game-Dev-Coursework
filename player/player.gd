@@ -128,13 +128,16 @@ func _on_possession():
 		for host in available_hosts:
 			if get_global_mouse_position().distance_to(host.global_position) < get_global_mouse_position().distance_to(selected_host.global_position):
 				selected_host = host
-				
+		
+		#Check if host is still valid
+		if !selected_host:	return
 		#if the player was using ability
 		if not $ability_active.is_stopped():
 			_on_ability_active_timeout()
 		#if the player was invincible
 		if not $invincible_timer.is_stopped():
 			_on_invincible_timer_timeout()
+		
 		
 		#make player invisible and disable hitbox
 		$sprite.visible = false
