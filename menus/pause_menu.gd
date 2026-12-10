@@ -21,9 +21,6 @@ func _process(_delta: float) -> void:
 			$MenuButtons.visible = true
 			$ColorRect.visible = true
 			paused = true
-		#Unpauses if it was already paused
-		else:
-			_on_resume_pressed()
 
 func _on_main_menu_pressed() -> void:
 	$"../bgm".stop()
