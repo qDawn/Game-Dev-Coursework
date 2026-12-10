@@ -73,7 +73,8 @@ func _physics_process(delta: float) -> void:
 	velocity = motion
 	var collision: KinematicCollision2D = move_and_collide(motion)
 	if collision: _bounce(collision, cruise)
-	
+
+## Method that describes what happens when the enemy bounces.
 func _bounce(collision: KinematicCollision2D, cruise: float) -> void:
 	roll_velocity = roll_velocity.bounce(collision.get_normal())
 
@@ -86,7 +87,8 @@ func _bounce(collision: KinematicCollision2D, cruise: float) -> void:
 	squash_tween.tween_property($sprite, "scale", sprite_base_scale, 0.4)
 	spawn_hit_particle(collision.get_position())
 	$bounce_sfx.play()
-	
+
+## Method that checks for close opponents to deal damage to them.
 func _touch_damage() -> void:
 	for body in $damage_area.get_overlapping_bodies():
 		if is_in_group("enemy") and body.is_in_group("ally") or is_in_group("ally") and body.is_in_group("enemy"):
@@ -94,7 +96,7 @@ func _touch_damage() -> void:
 				body.emit_signal("take_damage", damage)
 				spawn_hit_particle(global_position)
 
-#Spark hit particles uses local coordinates hence drawn near the player at all times
+## Method to spawn particle effects.
 func spawn_hit_particle(pos : Vector2) -> void:
 	if Options.particle_toggled("Impact"):
 		$SparkParticle.global_position = pos

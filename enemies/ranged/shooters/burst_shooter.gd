@@ -8,7 +8,7 @@ var burst_max_count: int = 3
 var burst_current_count: int = 0
 var enhance_count: int = 0
 ## Probability that the ability automatically activates
-var activation_chance: float = 0.1
+var activation_chance: float = 0.05
 
 var sprites: Array[CompressedTexture2D] = [load("res://assets/sprites/enemies/monk.png"), load("res://assets/sprites/enemies/monk_ability_1.png"),
 											load("res://assets/sprites/enemies/monk_ability_2.png"), load("res://assets/sprites/enemies/monk_ability_3.png")]
@@ -50,6 +50,7 @@ func _on_ability() -> bool:
 	enhance()
 	return true
 
+## Method that enhances the basic attack. Up to 3 times.
 func enhance() -> void:
 	if enhance_count < 3:
 		$ability_active.start(ability_cooldown)

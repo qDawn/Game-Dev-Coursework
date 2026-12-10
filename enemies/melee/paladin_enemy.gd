@@ -104,7 +104,7 @@ func _on_ability_active_timeout() -> void:
 	$weapon_collision/melee_collision_area/CollisionShape2D.scale = Vector2(1,1)
 	super()
 
-# If a projectile entered the barier and is not in the same enemy/ally group, it is removed if barrier is present.
+## Method that describes the interaction of projectiles when entering the barrier.
 func _on_barrier_area_entered(area: Node2D) -> void:
 	if $ability_active.is_stopped() or barrier_health <= 0: return
 	if area.is_in_group("projectile") and ((is_in_group("enemy") and area.attacking_group == "enemy") or (is_in_group("ally") and area.attacking_group == "ally")):

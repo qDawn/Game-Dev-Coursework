@@ -14,35 +14,34 @@ var current_health: float = 10
 
 @export var theme: AudioStream
 
-##how fast the enemy moves
+## how fast the enemy moves
 var speed: float = 200
-##how close the enemy moves to the player
+## how close the enemy moves to the player
 var min_range: float = 200
-##how far the enemy attacks from
+## how far the enemy attacks from
 var attack_range: float = 500
-##how long the attack cooldown is
+## how long the attack cooldown is
 var attack_cooldown: float = 1
-##how much damage the enemy does
+## how much damage the enemy does
 var damage: float = 5
-##How long the ability cooldown is
+## How long the ability cooldown is
 var ability_cooldown: float = 6
-##how long the ability lasts
+## how long the ability lasts
 var ability_duration: float = 0.01
-##maximum time the enemy hesitates before attacking
+## maximum time the enemy hesitates before attacking
 var max_hesitation: float = 1.25
-##valid states include: 'alive', 'dead', 'possessed'
+## valid states include: 'alive', 'dead', 'possessed'
 var state: String = 'alive'
-##Whether the enemy is possessable or not
+## Whether the enemy is possessable or not
 var possessable: bool = true
-##How much the enemy is worth, score-wise
+## How much the enemy is worth, score-wise
 var score: int = 10
-##How difficult the enemy is
+## How difficult the enemy is
 var difficulty : float = 1
-##if the enemy is immortal
+## if the enemy is immortal
 var immortal: bool = false
 
 ## Stores effects of the enemy. Format: {name: duration}
-## current effects include: slow, bleed, stun, silence.
 var effects : Dictionary[String,float] = {}
 #whether the enemy is currently attacking
 var attacking : bool = false
@@ -52,7 +51,7 @@ var aim_speed : float = 5
 var target: CharacterBody2D
 #particle effect for when enemy dies
 var hit_particle = preload("uid://dhb54tnq2tis2")
-
+#The rate that which health packs spawn.
 var health_pack_spawn_rate : float = 0.05
 func _ready() -> void:
 	connect("attack",_on_attack)
@@ -124,7 +123,7 @@ func _on_attack(_direction: Vector2) -> bool:
 		return true
 	return false
 
-#This method describes what the enemy does for its ability. Returns true if successful. False otherwise.
+##This method describes what the enemy does for its ability. Returns true if successful. False otherwise.
 func _on_ability() -> bool: 
 	if $ability_cooldown.is_stopped() and $ability_active.is_stopped() and not effects.has("silence"):
 		$ability_sfx.play()
@@ -133,9 +132,10 @@ func _on_ability() -> bool:
 		return true
 	return false
 
-func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
-	d = round(d*10)/10
-	current_health -= d
+##This method describes the interaction when an enemy takes damage. Damage is rounded to one decimal place.
+func _on_take_damage(qty: float, pos : Vector2 = global_position) -> void:
+	qty = round(qty*10)/10
+	current_health -= qty
 	$damage_sfx.play()
 	if immortal and current_health <= 0: current_health = 1
 	#Death particle spawns when enemy dies. Normal blood particle otherwise
@@ -150,29 +150,35 @@ func _on_take_damage(d: float, pos : Vector2 = global_position) -> void:
 		tween_damage.tween_property($sprite,"self_modulate",Color(1,0,0),0.1)
 		tween_damage.tween_property($sprite,"self_modulate",Color(1,1,1),0.1)
 	var damage_ui: Label = preload("res://ui/damage_ui.tscn").instantiate()
-	damage_ui.text = str(d)
+	damage_ui.text = str(qty)
 	damage_ui.global_position = Vector2(global_position.x+20,global_position.y-20)
 	get_tree().current_scene.add_child(damage_ui)
 
-func _on_heal(h: float) -> void:
+##This method describes the interaction when an enemy heals. heal is rounded to one decimal place.
+func _on_heal(qty: float) -> void:
 	if not state == "dead":
-		current_health = min(current_health+h,max_health)
+		qty = round(qty*10)/10
+		current_health = min(current_health+qty,max_health)
 		var damage_ui: Label = preload("res://ui/damage_ui.tscn").instantiate()
-		damage_ui.text = "+%s" % h
+		damage_ui.text = "+%s" % qty
 		damage_ui.global_position = Vector2(global_position.x+20,global_position.y-20)
 		damage_ui.add_theme_color_override("font_color",Color(0,1,0,1))
 		get_tree().root.add_child(damage_ui)
 
+##This method describes what happens when the enemy's ability runs out.
 func _on_ability_active_timeout() -> void:
 	$ability_cooldown.start(ability_cooldown)
 	$ability_visual_effect.stop()
 
+##This method describes what happens when the enemy's ability cooldown ends.
 func _on_ability_cooldown_timeout() -> void:
 	pass
-	
+
+##This method describes what happens when the enemy's possession window timer runs out.
 func _on_possession_window_timeout() -> void:
 	queue_free()
 
+##This method describes what happens when the enemy is possessed.
 func _on_possession() -> void:
 	#stop the deletion from not being possessed.
 	$possession_window.stop()
@@ -211,7 +217,8 @@ func _on_possession() -> void:
 	#add to score
 	get_tree().current_scene.add_score(score*1.2*PlayerInfo.difficulty)
 	get_tree().current_scene.increment_possessions()
-	
+
+##This method describes what happens if the player cancels possessing this enemy.
 func _on_cancel_possession() -> void:
 	if $ability_sfx.playing:
 		$ability_sfx.stop()
@@ -221,18 +228,21 @@ func _on_cancel_possession() -> void:
 			theme_player.stop_theme()
 	queue_free()
 
+##This method describes what happens when the enemy decays while possessed.
 func _on_decay_timer_timeout() -> void:
 	#lose 5% health 
 	current_health -= int(max_health*0.05)
 	if immortal and current_health <= 0: current_health = 1
 	if current_health <= 0: _on_defeat()
 
+##This method is repeatedly called to check the current effects and update their remaining time.
 func _on_effect_timer_timeout() -> void:
 	for effect in effects:
 		effects[effect] -= 0.5
 		if effects[effect] <= 0: effects.erase(effect)
 	update_status_label()
-	
+
+##This method updates the status label according to any effects in the effects array.
 func update_status_label() -> void:
 	if effects:
 		var first_effect: String = effects.keys()[0]
@@ -244,11 +254,12 @@ func update_status_label() -> void:
 	else:
 		$status_label.text = ''
 
+##This method adds a given effect with a duration to the effect array.
 func _on_take_effect(effect: String, duration: float) -> void:
 	effects[effect] = max(effects.get(effect,0),duration)
 	update_status_label()
 
-#Method for aiming the weapon
+##This method aims the weapon.
 func aim(direction: Vector2):
 	if !attacking and not effects.has("stun"):
 		if direction.x < 0: 
@@ -258,13 +269,14 @@ func aim(direction: Vector2):
 			$weapon.scale.y = 1
 			$sprite.flip_h = true
 		$weapon.rotation = direction.angle()
-		
+
+##This method describes what happens after the hesitation.
 func _on_hesitation_timer_timeout() -> void:
 	$exclamation.visible = false
 	if state == "alive":
 		_on_attack(Vector2.from_angle($weapon.rotation))
 
-#Method to get the current ability cooldown/active remaining time.
+##This Method gets the remaining cooldown time/active time of an ability.
 func get_ability_cooldown() -> float:
 	if not $ability_active.is_stopped():
 		return $ability_active.time_left/$ability_active.wait_time
@@ -272,13 +284,14 @@ func get_ability_cooldown() -> float:
 		return 1-$ability_cooldown.time_left/$ability_cooldown.wait_time
 	return 1
 
-## Method to get the attack cooldown remaining time.
+## This Method gets the remaining cooldown time of the attack.
 func get_attack_cooldown() -> float:
 	if not $attack_cooldown.is_stopped():
 		return ($attack_cooldown.wait_time - $attack_cooldown.time_left)/$attack_cooldown.wait_time
 	else:
 		return 1
 
+##This method is repeatedly called for the enemy to retarget to the closest opponent.
 func _on_retarget_cooldown_timeout() -> void:
 	var target_group: String = 'ally'
 	if is_in_group('ally'): 
@@ -293,7 +306,7 @@ func _on_retarget_cooldown_timeout() -> void:
 			best = distance
 			target = t
 
-#Tries to spawns a health pack where the enemy is at
+## This method spawns a health pack at the enemy's location.
 func spawn_health_pack() -> void:
 	# Spawned more often on easy difficulty and less often on hard difficulty
 	# Health pack only spawns if the enemy is possessable, no summoned or bosses
@@ -303,7 +316,7 @@ func spawn_health_pack() -> void:
 		health_pack.global_position = global_position
 		get_tree().current_scene.call_deferred("add_child",health_pack)
 		
-# Spawns a particle at given position
+##This method Spawns a particle at given position
 func spawn_particle(particle : PackedScene, pos : Vector2, type : String) -> void:
 	if Options.particle_toggled(type):
 		var p : GPUParticles2D = particle.instantiate()
@@ -311,12 +324,13 @@ func spawn_particle(particle : PackedScene, pos : Vector2, type : String) -> voi
 		p.restart()
 		get_tree().current_scene.add_child(p)	
 	
-#Blood particles uses local coordinates hence drawn near the player at all times
+## This method spawns particles for when the enemy is hit
 func spawn_hit_particle(pos : Vector2) -> void:
 	if Options.particle_toggled("Blood"):
 		$BloodParticle.global_position = pos
 		$BloodParticle.restart()
-	
+
+##This method scales the enemy's stats according to difficulty.
 func difficulty_scale() -> void:
 	#changes some stats of the enemy to scale with difficulty
 	difficulty = PlayerInfo.difficulty
@@ -329,6 +343,7 @@ func difficulty_scale() -> void:
 	# Increased score with difficulty
 	score = round(difficulty * score)
 
+##This method describes what happens when the enemy is defeated.
 func _on_defeat() -> void:
 	if not $ability_active.is_stopped():
 		$ability_active.stop()
@@ -380,6 +395,7 @@ func _on_defeat() -> void:
 		get_tree().get_first_node_in_group('player').emit_signal('break_possession')
 		queue_free()
 
+##This method is repeatedly called to spawn in after-images of the enemy while they use their ability.
 func _on_ability_visual_effect_timeout() -> void:
 	if not $ability_active.is_stopped():
 		var after_image: VisualEffect = load("res://ui/visual_effect.tscn").instantiate()

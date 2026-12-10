@@ -55,7 +55,7 @@ func _on_ability_active_timeout() -> void:
 	spawn_particle(BARRIER_BREAK_PARTICLE, $reflect_area.global_position, "Impact")
 	$ability_down.play()
 
-# Reflects projectiles that enters the reflect_area by reversing the direction.
+## Method that describes what happens to projectiles that enter the reflect_area.
 func _on_reflect_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("projectile"):
 		if is_in_group("ally") and area.attacking_group == "ally" or is_in_group("enemy") and area.attacking_group == "enemy":

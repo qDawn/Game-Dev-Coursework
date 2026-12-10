@@ -45,6 +45,7 @@ func _aim_point(direction: Vector2) -> Vector2:
 		return target.global_position
 	return global_position + direction * 240
 
+## Method that throws a bomb in the direction of the given point.
 func _throw_bomb(aim_point: Vector2, is_ability: bool) -> void:
 	var origin: Vector2 = $weapon/spr/origin.global_position
 	var to_point: Vector2 = aim_point - origin
