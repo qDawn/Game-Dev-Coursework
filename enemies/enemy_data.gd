@@ -17,7 +17,7 @@ const bosses: Array[Dictionary] = [{"resource": "res://enemies/bosses/summoner_b
 									{"resource": "res://enemies/bosses/grand_priest.tscn", "first_appearance": 21, 
 									'title': "The grand priest",
 									'weapon_desc': "Holy sorcery- The ultimate magic, bestowed by the holy lord themselves",
-									'desc': "Ah, so you made it this far. The effort is recognised.\nI suppose I should introduce myself.\nI am the Grand Priest of the holy church, and a devoted servant to the holy lord.\nYou don't need to concern yourself with the details.\nYour journey will end here; I will see to it myself.\n\n...Ah, on that note,\nI sincerely apologise for my daughter's behaviour; she's just in her rebellious phase, so please forgive her.",
+									'desc': "Ah... so you made it this far? The effort is recognised- well fought.\nI suppose I should introduce myself.\nI am the Grand Priest of the holy church, and a devoted servant to the holy lord.\nYou don't need to concern yourself with the details.\nYour journey will end here; I will see to it myself.\n...Before I forget,\nI sincerely apologise for my daughter's behaviour; she's just in her rebellious phase, so please forgive her.",
 									'theme': "res://assets/sounds/music/grand_priest_boss.ogg",
 									'boss': true}]
 
