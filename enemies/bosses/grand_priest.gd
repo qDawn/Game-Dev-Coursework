@@ -105,6 +105,7 @@ func get_random_ability_index() -> int:
 	
 func summon_enemy() -> void:
 	await wait(3)
+	if get_tree().get_nodes_in_group("enemy").size() > 3: return
 	var enemy: Enemy = load(enemy_types.pick_random()).instantiate()
 	enemy.global_position = Vector2(global_position.x + randf_range(-200,200), global_position.y + randf_range(-200,200))
 	#Enemy spawned is stunned for a brief moment
