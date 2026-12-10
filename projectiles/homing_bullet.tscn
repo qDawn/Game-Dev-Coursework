@@ -2,9 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://mq4hucp4nyfe" path="res://projectiles/basic_bullet.tscn" id="1_5msfl"]
 [ext_resource type="Script" uid="uid://hhnc0kv1dydr" path="res://projectiles/homing_bullet.gd" id="2_6l85f"]
+[ext_resource type="PackedScene" uid="uid://d3l4juuoabvxg" path="res://particles/bullet_break_particle/homing_bullet_break_particle.tscn" id="3_6l85f"]
 
 [node name="homing_bullet" unique_id=2096292205 instance=ExtResource("1_5msfl")]
 script = ExtResource("2_6l85f")
+break_particle = ExtResource("3_6l85f")
 
 [node name="follow_timer" type="Timer" parent="." index="3" unique_id=861861611]
 wait_time = 0.5

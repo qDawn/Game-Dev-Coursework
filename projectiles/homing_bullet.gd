@@ -17,7 +17,7 @@ func _physics_process(delta: float) -> void:
 			if abs(direction.x) > abs(direction.y): direction.y = lerp(direction.y, direction_to_target.y,0.1)
 			else: direction.x = lerp(direction.x, direction_to_target.x,0.2)
 
-##Returns an entity in ally group that is closest to the bullet
+##Returns an entity that the bullet targets and is closest to the bullet
 func seek_closest_target() -> Node2D:
 	var closest: Node2D = get_tree().get_first_node_in_group(attacking_group)
 	for target: Node2D in get_tree().get_nodes_in_group(attacking_group):
