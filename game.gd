@@ -44,9 +44,9 @@ func set_player_statistics(win: bool) -> void:
 	
 	#Extra score given to story mode levels if beaten under 200 seconds
 	if win and !PlayerInfo.endless:
-		PlayerInfo.last_final_score = (score + kills*5 + (max(200-time_taken,0))*10 + possessions*10) * PlayerInfo.difficulty
+		PlayerInfo.last_final_score = score + (kills*5 + (max(200-time_taken,0))*10) * PlayerInfo.difficulty
 	else:
-		PlayerInfo.last_final_score = (score + kills*5 + possessions*10) * PlayerInfo.difficulty
+		PlayerInfo.last_final_score = score + (kills*5) * PlayerInfo.difficulty
 	PlayerInfo.add_high_score(round(PlayerInfo.last_final_score))
 
 func clear_screen_projectiles() -> void:
