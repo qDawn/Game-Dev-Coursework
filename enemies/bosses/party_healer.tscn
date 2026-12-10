@@ -15,6 +15,9 @@ random_volume_offset_db = 0.5
 script = ExtResource("2_8pnvq")
 theme = null
 
+[node name="sign" parent="." index="0" unique_id=636634654]
+visible = false
+
 [node name="sprite" parent="." index="1" unique_id=1078032425]
 position = Vector2(-2, 49)
 texture = ExtResource("3_unru8")
