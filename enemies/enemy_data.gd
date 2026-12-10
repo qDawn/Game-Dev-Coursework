@@ -148,7 +148,7 @@ const enemies: Array[Dictionary] = [{"resource": "res://enemies/ranged/shooters/
 									'title': "The 'messiah'",
 									'weapon_desc': "Holy sorcery- fire projectiles from a long range.",
 									'ability_desc': "Reflects and buffs opponent's projectiles for a period.",
-									'desc': "Born and raised by the holy church as the next messiah?\n'It's not easy being the strongest, you know?', he says, arrogant as ever. 'People just couldn't keep up with me ever since I was born~'.\nHe gets on the nerves of almost everyone in the holy church.",
+									'desc': "Born and raised by the holy church as a candidate for the next messiah?\n'It's not easy being the strongest, you know?', he says, arrogant as ever. 'People just couldn't keep up with me ever since I was born~'.\nHe gets on the nerves of almost everyone in the holy church.",
 									'theme': "res://assets/sounds/themes/reflector_theme.ogg"},
 									
 									{"resource": "res://enemies/melee/paladin_enemy.tscn", 
