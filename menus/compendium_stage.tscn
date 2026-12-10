@@ -489,7 +489,7 @@ scale = Vector2(11.52, 1)
 shape = SubResource("RectangleShape2D_5xxlj")
 
 [node name="training_dummy" parent="." unique_id=1378295628 instance=ExtResource("2_w0xom")]
-position = Vector2(160, 128)
+position = Vector2(192, 0)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=244419282]
 show_behind_parent = true

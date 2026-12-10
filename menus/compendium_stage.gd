@@ -59,7 +59,7 @@ func _on_enemy_selected(index: int) -> void:
 func spawn_repeated(packed: PackedScene, index : int) -> void:
 	clear_preview()
 	current_enemy = packed.instantiate()
-	current_enemy.position = Vector2(0, 128)
+	current_enemy.position = Vector2(0, 0)
 	add_child(current_enemy)
 	# Spawns the enemy again if it doesn't exist anymore. Stop when the selected enemy is changed
 	while spawn_repeat and index == current_id:
@@ -73,7 +73,7 @@ func spawn_repeated(packed: PackedScene, index : int) -> void:
 func spawn_preview(packed: PackedScene) -> void:
 	clear_preview()
 	current_enemy = packed.instantiate()
-	current_enemy.position = Vector2(0, 128)
+	current_enemy.position = Vector2(0, 0)
 	add_child(current_enemy)
 
 ## Drops the previous enemy and anything it left in the room: shots, rocks, pools, beams, summons, damage numbers.
