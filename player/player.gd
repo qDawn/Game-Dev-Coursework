@@ -21,7 +21,6 @@ var ability_duration: float = 3
 
 func _ready() -> void:
 	connect("take_damage",_on_take_damage)
-	connect("heal",_on_heal)
 	connect("break_possession",_on_break_possession)
 	connect("cancel_possession", _on_cancel_possession)
 	difficulty_scale()
