@@ -391,6 +391,6 @@ func _on_ability_visual_effect_timeout() -> void:
 		get_tree().current_scene.call_deferred("add_child", after_image)
 
 func _on_nav_velocity_computed(safe_velocity: Vector2) -> void:
-	if state != "alive": return
+	if state != "alive" or "stun" in effects: return
 	velocity = safe_velocity
 	move_and_slide()

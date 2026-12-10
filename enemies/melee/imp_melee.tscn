@@ -22,7 +22,7 @@ scale = Vector2(0.5, 0.5)
 position = Vector2(4, -9)
 texture = ExtResource("3_l4su5")
 
-[node name="collision_shape" parent="." index="3" unique_id=1561700062]
+[node name="collision_shape" parent="." index="4" unique_id=1561700062]
 position = Vector2(1.5, -1)
 shape = SubResource("RectangleShape2D_y63fh")
 
@@ -38,3 +38,6 @@ texture = ExtResource("4_hsk0x")
 
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(-17, 1.4285717)
+
+[node name="nav" parent="." index="22" unique_id=1534320941]
+avoidance_enabled = false

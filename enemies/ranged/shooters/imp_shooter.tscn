@@ -25,11 +25,11 @@ texture = SubResource("CompressedTexture2D_2liud")
 [node name="sprite" parent="." index="1" unique_id=1078032425]
 texture = ExtResource("3_v8yki")
 
-[node name="collision_shape" parent="." index="4" unique_id=1561700062]
+[node name="collision_shape" parent="." index="5" unique_id=1561700062]
 position = Vector2(-2.5, 8.5)
 shape = SubResource("RectangleShape2D_2liud")
 
-[node name="weapon" parent="." index="13" unique_id=911033185]
+[node name="weapon" parent="." index="15" unique_id=911033185]
 visible = false
 
 [node name="spr" parent="weapon" index="0" unique_id=2048158550]
@@ -37,3 +37,6 @@ texture = SubResource("CompressedTexture2D_v8yki")
 
 [node name="origin" parent="weapon/spr" index="0" unique_id=2068338303]
 position = Vector2(-14, 0)
+
+[node name="nav" parent="." index="22" unique_id=1534320941]
+avoidance_enabled = false
