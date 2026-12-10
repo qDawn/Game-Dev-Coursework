@@ -94,6 +94,8 @@ func _physics_process(_delta: float) -> void:
 	if effects.has("stun"): return
 	var direction: Vector2 = Vector2.ZERO
 	if state == 'alive':
+		$nav.max_speed = speed
+		
 		var distance: float = global_position.distance_to(target.global_position)
 		$nav.target_position = target.global_position
 		if abs(distance - min_range) < 10: pass
