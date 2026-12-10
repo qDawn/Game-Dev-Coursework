@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const DEFAULT_VOL: float = 0.5
 var sliders: Array
+
 func _ready() -> void:
 	sliders = [$bgm, $sfx, $theme]
 	#Every slider is connected to on_value_changed and sets sound volume values as the value stored in config
@@ -11,6 +12,10 @@ func _ready() -> void:
 			slider.value = Options.audio_option[slider.name]
 		else: slider.value = DEFAULT_VOL
 
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("pause"):
+		_on_return_pressed()
+		
 ## Changes volume to given value. Current volume stored in config
 func _on_value_changed(val : float, slider : HSlider):
 	var bus_index = AudioServer.get_bus_index(slider.name)
@@ -24,6 +29,7 @@ func _on_value_changed(val : float, slider : HSlider):
 	
 func _on_return_pressed() -> void:
 	get_parent().get_node("OptionMenu").show()
+	get_parent().get_node("OptionMenu").set_process(true)
 	queue_free()
 
 func _on_bgm_reset_pressed() -> void:

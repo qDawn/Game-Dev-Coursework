@@ -12,6 +12,10 @@ func _ready() -> void:
 			button.button_pressed = Options.particle_option[button.name]
 		else: button.button_pressed = true
 
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("pause"):
+		_on_return_pressed()
+		
 func _on_check_button_pressed(button : CheckButton):
 	var val = button.button_pressed
 	#Change saved in config
@@ -20,4 +24,5 @@ func _on_check_button_pressed(button : CheckButton):
 	
 func _on_return_pressed() -> void:
 	get_parent().get_node("OptionMenu").show()
+	get_parent().get_node("OptionMenu").set_process(true)
 	queue_free()

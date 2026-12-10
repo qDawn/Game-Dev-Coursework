@@ -20,6 +20,10 @@ func _ready() -> void:
 		button.get_node("bind").text = bind
 		is_duplicate(bind)
 
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("pause"):
+		_on_return_pressed()
+		
 ## Returns true if the bind is already being used and false otherwise
 func is_duplicate(bind : String) -> bool:
 	if binds.has(bind):
@@ -68,4 +72,5 @@ func get_bind(button : Button) -> String:
 
 func _on_return_pressed() -> void:
 	get_parent().get_node("OptionMenu").show()
+	get_parent().get_node("OptionMenu").set_process(true)
 	queue_free()
