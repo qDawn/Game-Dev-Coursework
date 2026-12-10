@@ -63,6 +63,9 @@ func add_score(qty: int) -> void:
 
 ## Method to increment the kill count
 func increment_kills() -> void:
+	Engine.time_scale = 0.1
+	await get_tree().create_timer(0.08).timeout
+	Engine.time_scale = 1
 	kills += 1
 	
 ## Method to increment the possession count

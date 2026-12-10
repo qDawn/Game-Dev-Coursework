@@ -382,9 +382,6 @@ func _on_defeat() -> void:
 		
 		$death_sfx.play()
 		
-		Engine.time_scale = 0.1
-		await get_tree().create_timer(0.08).timeout
-		Engine.time_scale = 1
 		spawn_health_pack()
 
 	elif state == 'possessed':
