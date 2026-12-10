@@ -1,7 +1,7 @@
 extends Node2D
 
-var bosses: Array[Dictionary] = EnemyData.bosses
-var enemies: Array[Dictionary] = EnemyData.enemies
+var bosses: Array[Dictionary] = []
+var enemies: Array[Dictionary] = []
 
 var current_enemy: Enemy
 var spawn_repeat : = false
@@ -12,15 +12,16 @@ var current_id: int = 0
 
 func _ready() -> void:
 	#Only enemies that has appeared in story mode levels are shown in compendium
-	for enemy: Dictionary in enemies:
+	for enemy: Dictionary in EnemyData.enemies:
 		if enemy["first_appearance"] < PlayerInfo.highest_level:
 			enemy_list.add_item(enemy["title"])
 			enemy_list.set_item_metadata(enemy_list.item_count - 1, enemy["title"])
-	
-	for boss: Dictionary in bosses:
+			enemies.append(enemy)
+	for boss: Dictionary in EnemyData.bosses:
 		if boss["first_appearance"] < PlayerInfo.highest_level:
 			enemy_list.add_item(boss["title"] + "- BOSS")
 			enemy_list.set_item_metadata(enemy_list.item_count - 1, boss["title"])
+			bosses.append(boss)
 		
 	if enemy_list.item_count > 0:
 		enemy_list.select(0)
