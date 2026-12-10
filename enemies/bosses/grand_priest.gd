@@ -109,10 +109,9 @@ func summon_enemy() -> void:
 	if get_tree().get_nodes_in_group("enemy").size() > 3: return
 	var enemy: Enemy = load(enemy_types.pick_random()).instantiate()
 	enemy.global_position = Vector2(global_position.x + randf_range(-200,200), global_position.y + randf_range(-200,200))
-	#Enemy spawned is stunned for a brief moment
-	enemy.effects["stun"] = 0.5
 	get_tree().current_scene.call_deferred("add_child", enemy)
-	
+	#Enemy spawned is stunned for a brief moment
+	enemy.call_deferred("emit_signal", "take_effect", "stun", 0.5)
 ##spawns multiple lasers. Originates from the enemy centre and spreads
 func spawn_lasers(count : int):
 	ability_type = "laser"
