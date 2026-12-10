@@ -27,7 +27,7 @@ func _on_take_damage(_damage: int, _pos : Vector2 = global_position) -> void:
 func _on_possession():
 	super()
 	$"..".emit_signal("possession")
-	if $"..".current_hint.get("step") in [3,4]:
+	if $"..".current_hint.get("step") in [3,4] and possession_target:
 		possession_target.immortal = true
 
 func _on_cancel_possession():
