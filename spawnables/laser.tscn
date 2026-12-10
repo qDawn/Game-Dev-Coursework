@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bqa3wjbpwh3yv"]
 
-[ext_resource type="Script" uid="uid://nqvtxck56moi" path="res://spawnables/lazer.gd" id="1_4iejr"]
+[ext_resource type="Script" uid="uid://nqvtxck56moi" path="res://spawnables/laser.gd" id="1_nqfic"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_4iejr"]
 
 [node name="lazer" type="Node2D" unique_id=937874381]
-script = ExtResource("1_4iejr")
+script = ExtResource("1_nqfic")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1561669724]
 width = 2.0
