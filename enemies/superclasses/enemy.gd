@@ -352,7 +352,6 @@ func _on_defeat() -> void:
 		$ability_sfx.stop()
 		$ability_sfx.emit_signal("finished")
 
-	get_tree().current_scene.increment_kills()
 	$nav.avoidance_enabled = false
 	if not possessable: queue_free()
 	elif state == 'alive':
@@ -383,6 +382,8 @@ func _on_defeat() -> void:
 		$death_sfx.play()
 		
 		spawn_health_pack()
+		
+		get_tree().current_scene.increment_kills()
 
 	elif state == 'possessed':
 		var theme_player: ThemePlayer = get_tree().current_scene.get_node_or_null("theme_player")
