@@ -11,7 +11,9 @@ func _ready() -> void:
 	$Panel/time_label.text = "Time taken: %s" % PlayerInfo.last_time_taken
 	
 	if PlayerInfo.current_level <= 21: $next_level_button.text = "Next level"
-	else: $next_level_button.visible = false
+	else: 
+		$next_level_button.visible = false
+		$difficulty_button.visible = false
 	
 
 func _on_next_level_button_pressed() -> void:

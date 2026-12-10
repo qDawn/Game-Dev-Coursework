@@ -2,11 +2,11 @@
 
 [sub_resource type="AudioEffectHardLimiter" id="AudioEffectHardLimiter_j3pel"]
 resource_name = "HardLimiter"
-ceiling_db = -5.14
 
 [sub_resource type="AudioEffectHardLimiter" id="AudioEffectHardLimiter_g28q7"]
 resource_name = "HardLimiter"
-ceiling_db = -10.0
+pre_gain_db = 5.0
+ceiling_db = -5.0
 
 [resource]
 bus/0/effect/0/effect = SubResource("AudioEffectHardLimiter_j3pel")
@@ -30,4 +30,4 @@ bus/3/solo = false
 bus/3/mute = false
 bus/3/bypass_fx = false
 bus/3/volume_db = 0.0
-bus/3/send = &"sfx"
+bus/3/send = &"Master"
