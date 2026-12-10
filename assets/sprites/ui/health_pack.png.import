@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crw2v6erywbfd"
-path="res://.godot/imported/health_pack.png-adecd9667f106c583952e418e2614e75.ctex"
+path="res://.godot/imported/health_pack.png-25dddc52f65710e8d2ad7657c41d784c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/health_pack.png"
-dest_files=["res://.godot/imported/health_pack.png-adecd9667f106c583952e418e2614e75.ctex"]
+source_file="res://assets/sprites/ui/health_pack.png"
+dest_files=["res://.godot/imported/health_pack.png-25dddc52f65710e8d2ad7657c41d784c.ctex"]
 
 [params]
 

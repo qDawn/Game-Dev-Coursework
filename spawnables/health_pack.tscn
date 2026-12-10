@@ -1,17 +1,14 @@
 [gd_scene format=3 uid="uid://slm6cejn2k5d"]
 
 [ext_resource type="Script" uid="uid://8fvjfb2a1x5" path="res://spawnables/health_pack.gd" id="1_drx10"]
-[ext_resource type="Texture2D" uid="uid://crw2v6erywbfd" path="res://assets/sprites/health_pack.png" id="2_0oste"]
+[ext_resource type="Texture2D" uid="uid://crw2v6erywbfd" path="res://assets/sprites/ui/health_pack.png" id="2_0oste"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lgns8"]
-size = Vector2(67.0625, 56.4375)
+size = Vector2(58, 54)
 
 [node name="HealthPack" type="Area2D" unique_id=1355333140]
 collision_mask = 5
 script = ExtResource("1_drx10")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=743461006]
-shape = SubResource("RectangleShape2D_lgns8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=996384171]
 position = Vector2(-2.999998, 1.4999962)
@@ -30,6 +27,10 @@ offset_top = -52.0
 offset_right = 40.0
 offset_bottom = -25.0
 show_percentage = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=743461006]
+position = Vector2(-3, 3)
+shape = SubResource("RectangleShape2D_lgns8")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="ExpiryTimer" to="." method="_on_expiry_timer_timeout"]

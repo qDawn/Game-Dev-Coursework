@@ -25,7 +25,6 @@ func _ready() -> void:
 	connect("possession_health_changed", on_possession_health_changed)
 	connect("score_changed",on_score_changed)
 	connect("ability_changed",on_ability_changed)
-	emit_signal("health_changed")
 
 func _process(_delta: float) -> void:
 	if not get_tree().current_scene.has_node("Player"): return
@@ -111,6 +110,7 @@ func flash_vignette(colour: Color = Color.YELLOW) -> void:
 
 ## method to adjust the health ui
 func on_health_changed() -> void:
+	flash_vignette(Color.GREEN)
 	player_health_bar.value = player_health_bar.max_value * (%Player.current_health / %Player.max_health)
 
 ## method to adjust the possession health ui
