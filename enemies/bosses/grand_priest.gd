@@ -13,6 +13,7 @@ var ability_on : bool = false
 #Ability type can be bullet, smite or laser
 var ability_type : String = ""
 var phase : int = 1
+var segments = 2
 var min_long_attack_range : int = min(int(600 / difficulty), 600)
 var target_pos : Vector2 = Vector2(0,0)
 var abilities_left : Dictionary = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6, 7:7}

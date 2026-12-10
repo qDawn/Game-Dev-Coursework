@@ -13,6 +13,7 @@ func _process(_delta :float ) -> void:
 	$ProgressBar.value = $ExpiryTimer.time_left
 
 func _on_body_entered(body: Node2D) -> void:
+	#Only heals the player if the player is not at max health and is currently not posessing
 	if body.is_in_group("player"):
 		if body.max_health == body.current_health: return
 		body.emit_signal("heal", heal)

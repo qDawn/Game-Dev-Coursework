@@ -64,8 +64,8 @@ func load_audio() -> void:
 		audio_option[audio] = val	
 		var bus_index = AudioServer.get_bus_index(audio)
 		
+		#change audio volume if valid index
 		if bus_index >= 0: 
-			#change audio volume if valid index
 			AudioServer.set_bus_volume_db(AudioServer.get_bus_index(audio), linear_to_db(val))
 		
 # Returns false if particle is toggled off. True otherwise
@@ -73,9 +73,3 @@ func particle_toggled(particle : String) -> bool:
 	if !particle_option.has(particle):
 		return true
 	return particle_option[particle]
-
-# Returns false if audio is toggled off. True otherwise
-func audio_toggled(audio: String) -> bool:
-	if !audio_option.has(audio):
-		return true
-	return audio_option[audio]

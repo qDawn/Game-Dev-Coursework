@@ -40,7 +40,8 @@ var progression_hints: Array[Dictionary] = [{"hint": "Welcome back! Try moving a
 										{"hint": "You're doing pretty well for someone who just got transmigrated to another world!", "continuous": true, "fill_scale": 20},
 										{"hint": "But one last thing. Sometimes after you defeat the enemy, it will leave it's soul behind.", "continuous": true, "fill_scale": 20},
 										{"hint": "When you are on low health, you can go close to it and devour the soul to heal you.", "continuous": true, "fill_scale": 20},
-										{"hint": "So, it's time to put it all to the test!", "continuous": true, "fill_scale": 20, "wave_spawn_flag": true},
+										{"hint": "But to absorb the soul of enemies, you must be in your original form!", "continuous": true, "fill_scale": 20},
+										{"hint": "Enough talking, it's now time to put it all to the test!", "continuous": true, "fill_scale": 20, "wave_spawn_flag": true},
 										{"hint": "I hope you're ready, protagonist from another world!", "continuous": true, "fill_scale": 20},
 										{"hint": "Try and take all the enemies down!", "step": 9},
 										{"hint": "There might be hope for this world after all...", "continuous": true, "fill_scale": 20},
@@ -63,9 +64,10 @@ func _ready() -> void:
 	connect("failed_possession", _on_failed_possession)
 	connect("cancel_possession", _on_cancel_possession)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func _process(delta: float) -> void:
 	if not $next_action_timer.is_stopped(): return
+	#If the hint is continuous, it is shown until it is filled
 	if current_hint.has("continuous"): 
 		progression += current_hint.get("fill_scale", 30) * delta
 
@@ -73,10 +75,12 @@ func _process(delta: float) -> void:
 	%ui.emit_signal("progression_change", progression)
 
 func _on_next_action_timer_timeout() -> void:
+	#Show the next hint if it exists
 	if progression_level < progression_hints.size():
 		current_hint = progression_hints[progression_level]
 		%ui.emit_signal("hint_change", current_hint.get("hint"))
-		if current_hint.get("step") in [3,7,9]: 
+		if current_hint.get("step") in [3,7,9]:
+			#Spawn enemies 
 			if get_tree().get_nodes_in_group("enemy_spawner"):
 				activate_spawners()
 			else:

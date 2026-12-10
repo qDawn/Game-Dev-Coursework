@@ -130,10 +130,10 @@ vertical_alignment = 1
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(260, 28)
-offset_left = 448.0
-offset_top = 88.0
-offset_right = 708.0
-offset_bottom = 216.0
+offset_left = 449.0
+offset_top = 47.0
+offset_right = 709.0
+offset_bottom = 175.0
 texture_under = ExtResource("2_ag0dx")
 texture_progress = ExtResource("3_atbq8")
 

@@ -4,7 +4,7 @@ var bosses: Array[Dictionary]
 var enemies: Array[Dictionary]
 const ENEMY_SPAWNER = "res://spawnables/enemy_spawner.tscn"
 
-const BOSS_EVERY: int = 6
+const BOSS_EVERY: int = 1
 var intermission_time: float = 3
 var wave_time_limit: float = 45
 
@@ -34,15 +34,18 @@ func _ready() -> void:
 	$"../bgm".stream.loop = true
 	$"../bgm".play()
 	
+	#Loads enemy data for endless mode
 	if PlayerInfo.endless:
 		bosses = EnemyData.bosses
 		enemies = EnemyData.enemies
+	#Lodes level and wave data for selected level
 	else:
 		var all_levels: LevelData = load("res://levels/level_data.gd").new()
 		level = all_levels.levels[PlayerInfo.current_level - 1]
 		waves = level.waves
 		await get_tree().create_timer(0.1).timeout
 		$"../cam/ui".show_message("Level %d- %s" % [PlayerInfo.current_level, level.title], 3.0, Color.RED)
+	#Starts the wave
 	_begin_intermission()
 
 func _process(_delta: float) -> void:
@@ -81,8 +84,10 @@ func generate_enemies() -> void:
 	var available_enemies: Array[Dictionary] = enemies.filter(func(e: Dictionary): return e.get("endless_appearance") <= wave)
 	#Tries to spawn random enemies until weight limit or maximum number of enemies are spawned
 	while current_weight < max_weight and count <= enemies_per_wave:
+		#Picks a random enemy
 		var random_enemy: Dictionary = available_enemies.pick_random()
 		var weight : int = random_enemy["weight"]
+		#Enemy is only spawned if weight is within max limit
 		if weight + current_weight <= max_weight: 
 			current_weight += weight
 			spawn_spawner(load(random_enemy["resource"]))
@@ -129,7 +134,8 @@ func _on_timeout() -> void:
 				elif $"../bgm".stream != chosen_song:
 					$"../bgm".stream = chosen_song
 					$"../bgm".play()
-			
+					
+			#Warn the player that a boss will spawn soon 
 			if wave % BOSS_EVERY == 0 and PlayerInfo.endless or boss_prepped:
 					activate_spawners()
 					$"../cam/ui".show_message("THE BOSS AWAKENS", 4.0, Color.YELLOW)
@@ -168,6 +174,7 @@ func _begin_intermission() -> void:
 
 func _finish_wave() -> void:
 	if not PlayerInfo.endless and waves.is_empty():
+		#Player cleared the level. Transitions to vicotry screen
 		stage = Stage.END
 		$"..".clear_screen_projectiles()
 		Engine.time_scale = 0.25
@@ -185,7 +192,7 @@ func _boss_defeated() -> void:
 	$"../cam/ui".show_message("BOSS DEFEATED", 3.0, Color.YELLOW)
 	_finish_wave()
 
-#Returns an index which is used to select a random boss
+##Returns an index which is used to select a random boss
 func get_random_boss() -> int:
 	while true:
 		#Reset abilites remaining if its empty

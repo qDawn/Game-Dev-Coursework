@@ -48,6 +48,8 @@ func _process(_delta: float) -> void:
 	else: on_attack_changed(%Player.possession_target.get_attack_cooldown())
 		
 	var boss: Enemy = get_tree().get_first_node_in_group("boss")
+	
+	#Display time until next wave and hide boss health bar
 	if not boss:
 		wave_label.text = "Wave: %s" % %wave_spawner.wave
 		next_wave_ui.visible = true
@@ -55,26 +57,35 @@ func _process(_delta: float) -> void:
 		var spawner: Node = get_node_or_null("../../wave_spawner")
 		next_wave_ui.text = spawner.status_text if spawner else ""
 	else:
+	#Display boss health bar
 		next_wave_ui.visible = false
 		wave_label.text = "BOSS"
 		boss_health_bar.visible = true
 		boss_health_bar.value = boss_health_bar.max_value * (boss.current_health/boss.max_health)
 		_update_boss_extras(boss)
 
+#Divides the boss's health bar into segments. 
 func _update_boss_extras(boss: Enemy) -> void:
 	var segments: int = boss.get("segments") if boss.get("segments") else 1
+	
 	if boss_dividers.size() != segments - 1:
+		#Remove all dividers
 		for divider in boss_dividers: divider.queue_free()
 		boss_dividers.clear()
+		
+		#Gets the boss's health bar size
+		var bar_size: Vector2 = boss_health_bar.texture_progress.get_size() if boss_health_bar.texture_progress else boss_health_bar.size
+		#Creates divider rects and add them to the health bar
 		for i in segments - 1:
 			var divider := ColorRect.new()
 			divider.color = Color(0, 0, 0, 0.9)
 			boss_health_bar.add_child(divider)
 			boss_dividers.append(divider)
-	var bar_size: Vector2 = boss_health_bar.texture_progress.get_size() if boss_health_bar.texture_progress else boss_health_bar.size
-	for i in boss_dividers.size():
-		boss_dividers[i].position = Vector2(bar_size.x * float(i + 1) / segments - 1, bar_size.y * 0.29)
-		boss_dividers[i].size = Vector2(3, bar_size.y * 0.27)
+			#Sets the position of each divider so they are equally spaced out
+			boss_dividers[i].position = Vector2(bar_size.x * float(i + 1) / segments - 1, bar_size.y * 0.29)
+			boss_dividers[i].size = Vector2(3, bar_size.y * 0.27)
+			
+	#Shield indicator is shown in health bar if the boss is invulnerable
 	var shielded: bool = boss.get("invulnerable") == true
 	boss_health_bar.tint_progress = Color(0.45, 0.65, 1.0) if shielded else Color(1, 1, 1)
 

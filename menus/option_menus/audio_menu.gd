@@ -4,12 +4,14 @@ const DEFAULT_VOL: float = 0.5
 var sliders: Array
 func _ready() -> void:
 	sliders = [$bgm, $sfx, $theme]
+	#Every slider is connected to on_value_changed and sets sound volume values as the value stored in config
 	for slider in sliders:
 		slider.value_changed.connect(_on_value_changed.bind(slider))
 		if Options.audio_option.has(slider.name):
 			slider.value = Options.audio_option[slider.name]
 		else: slider.value = DEFAULT_VOL
-	
+
+## Changes volume to given value. Current volume stored in config
 func _on_value_changed(val : float, slider : HSlider):
 	var bus_index = AudioServer.get_bus_index(slider.name)
 	# skip if invalid index 

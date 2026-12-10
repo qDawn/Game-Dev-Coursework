@@ -20,6 +20,7 @@ func _ready() -> void:
 		button.get_node("bind").text = bind
 		is_duplicate(bind)
 
+## Returns true if the bind is already being used and false otherwise
 func is_duplicate(bind : String) -> bool:
 	if binds.has(bind):
 		cur_button.get_node("bind").text = "Selected bind is already used"
@@ -37,7 +38,8 @@ func _input(event: InputEvent) -> void:
 	# Only keyboard and mouse button presses are valid
 	if event is InputEventKey or event is InputEventMouseButton:
 		change_bind(event)
-			
+
+##Changes bind to the given input. If same input is used for a different key, it is ignored.
 func change_bind(event : InputEvent)-> void:
 	var old_bind : String = get_bind(cur_button)
 	# Only updated if the old bind and new bind is different

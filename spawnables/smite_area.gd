@@ -11,9 +11,12 @@ func _process(_delta: float) -> void:
 	$Sprite2D.self_modulate = Color(1,1,1,($timer.wait_time-$timer.time_left)/$timer.wait_time)
 
 func _on_timer_timeout() -> void:
+	#Sends damage signal to all target group entities colliding with the smite
 	for body in get_overlapping_bodies():
 		if body.is_in_group(attack_group):
 			body.emit_signal('take_damage', damage)
+			
+	#Plays smite explosion sound
 	var player: AudioStreamPlayer = AudioStreamPlayer.new()
 	player.bus = &"sfx"
 	player.stream = load("res://assets/sounds/sfx/smite_explosion.ogg")

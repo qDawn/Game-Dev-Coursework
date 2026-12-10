@@ -41,7 +41,9 @@ func set_player_statistics(win: bool) -> void:
 	PlayerInfo.last_kills = kills
 	PlayerInfo.last_possessions = possessions
 	PlayerInfo.last_time_taken = time_taken
-	if win:
+	
+	#Extra score given to story mode levels if beaten under 200 seconds
+	if win and !PlayerInfo.endless:
 		PlayerInfo.last_final_score = (score + kills*5 + (max(200-time_taken,0))*10 + possessions*10) * PlayerInfo.difficulty
 	else:
 		PlayerInfo.last_final_score = (score + kills*5 + possessions*10) * PlayerInfo.difficulty

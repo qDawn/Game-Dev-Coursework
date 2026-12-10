@@ -15,11 +15,13 @@ func _process(_delta: float) -> void:
 	if not get_tree().current_scene.has_node("Player"): return
 
 	if Input.is_action_just_pressed("pause"):
+		#Pauses the game if it wasn't paused. Also show pause menu
 		if !paused:
 			get_tree().paused = true
 			$MenuButtons.visible = true
 			$ColorRect.visible = true
 			paused = true
+		#Unpauses if it was already paused
 		else:
 			_on_resume_pressed()
 
